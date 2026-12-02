@@ -4,19 +4,19 @@ Déposez ici les photos (JPG) avec EXACTEMENT ces noms de fichiers : elles s'aff
 automatiquement sur le site (section « L'équipe »). Tant qu'une photo manque, les initiales
 de la personne la remplacent.
 
-  groupe.jpg                        photo de groupe, format paysage (2100 × 900 px conseillé)
-  ndje-man.jpg                      M. NDJE MAN (format paysage, 1600 × 1000 px conseillé)
+  groupe.jpeg                        photo de groupe, format paysage (2100 × 900 px conseillé)
+  ndje-man.jpeg                      M. NDJE MAN (format paysage, 1600 × 1000 px conseillé)
 
-  bangfofack-bryand-rayol.jpg       portraits : format vertical 4:5 (800 × 1000 px conseillé)
-  eko-yannick-louis-philippe.jpg
-  ngamkam-kamgang-lindsay.jpg
-  tayouo-yan-coling.jpg
-  zuteu-henry-william.jpg
-  essome-ngwethe-espoir.jpg
-  kamdem-fotso-alan.jpg
-  mekueko-wilfried.jpg
-  ngounga-mounpou-farida.jpg
-  obioyo-boulou-rosalie.jpg
+  bangfofack-bryand-rayol.jpeg       portraits : format vertical 4:5 (800 × 1000 px conseillé)
+  eko-yannick-louis-philippe.jpeg
+  ngamkam-kamgang-lindsay.jpeg
+  tayouo-yan-coling.jpeg
+  zuteu-henry-william.jpeg
+  essome-ngwethe-espoir.jpeg
+  mekueko-wilfried.jpeg
+  mouofo-kamla-georges-miguel.jpeg
+  ngounga-mounpou-farida.jpeg
+  obioyo-boulou-rosalie.jpeg
 
 Conseils : visage centré, fond neutre, moins de 300 Ko par photo (https://squoosh.app).
 Les portraits s'affichent en noir et blanc et passent en couleur au survol.
