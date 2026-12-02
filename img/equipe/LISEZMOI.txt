@@ -4,7 +4,7 @@ Déposez ici les photos (JPG) avec EXACTEMENT ces noms de fichiers : elles s'aff
 automatiquement sur le site (section « L'équipe »). Tant qu'une photo manque, les initiales
 de la personne la remplacent.
 
-  groupe.jpeg                        photo de groupe, format paysage (2100 × 900 px conseillé)
+
   ndje-man.jpeg                      M. NDJE MAN (format paysage, 1600 × 1000 px conseillé)
 
   bangfofack-bryand-rayol.jpeg       portraits : format vertical 4:5 (800 × 1000 px conseillé)
