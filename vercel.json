@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/telecharger/windows", "destination": "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe", "permanent": false },
+    { "source": "/telecharger/mac-arm", "destination": "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-arm64.zip", "permanent": false },
+    { "source": "/telecharger/mac-intel", "destination": "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-x64.zip", "permanent": false }
+  ],
   "headers": [
     { "source": "/telechargements/(.*)", "headers": [ { "key": "Content-Disposition", "value": "attachment" }, { "key": "X-Robots-Tag", "value": "noindex" } ] },
     { "source": "/(css|js)/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },

@@ -17,15 +17,11 @@ window.ALGOCRAFT_CONFIG = {
   // Adresse e-mail de l'équipe (utilisée si FORMULAIRE_ENDPOINT est vide).
   CONTACT_EMAIL: "zuteuhenrywilliam@gmail.com",
 
-  // Lien de téléchargement de l'installateur. Il pointe vers la dernière « Release » GitHub :
-  // publiez une nouvelle Release avec un fichier nommé exactement Setup_AlgoCraft.exe et le lien suit tout seul.
-
-  LIEN_TELECHARGEMENT: "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe",
-
-  // Liens de téléchargement de la version macOS (archives produites par AlgoCraft.Mac/macOS/publier-mac.sh,
-  // ou par le workflow GitHub « AlgoCraft », artefact AlgoCraft-macOS). Joignez-les à la même Release
-  // avec exactement ces noms, et changez le numéro ici à chaque nouvelle version.
-  LIEN_MAC_ARM: "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-arm64.zip",
-  LIEN_MAC_INTEL: "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-x64.zip"
+  // Liens de téléchargement : des adresses du site, redirigées dans vercel.json (« redirects »)
+  // vers les fichiers réels. Le site ne montre ainsi aucune adresse de dépôt. Pour une nouvelle
+  // version, changez la destination dans vercel.json, pas ici.
+  LIEN_TELECHARGEMENT: "/telecharger/windows",
+  LIEN_MAC_ARM: "/telecharger/mac-arm",
+  LIEN_MAC_INTEL: "/telecharger/mac-intel"
 
 };

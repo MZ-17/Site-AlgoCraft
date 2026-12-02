@@ -159,7 +159,7 @@ Algorithme Factorielle
 <h3>Version macOS</h3>
 <p>Une application Mac native partage le même cœur : même langage, mêmes messages, mêmes traductions. Voir <a href="#install-mac">Installer sur macOS</a> et <a href="#mac">AlgoCraft sur macOS</a>.</p>
 <h3>Signaler un problème</h3>
-<p><b>Aide › Signaler un problème…</b> (ou le bouton proposé après une erreur) prépare un rapport et ouvre un ticket GitHub pré-rempli, que vous relisez avant de l'envoyer. Le code de l'algorithme n'est jamais joint.</p>
+<p><b>Aide › Signaler un problème…</b> (ou le bouton proposé après une erreur) prépare un rapport et ouvre une page de signalement pré-remplie, que vous relisez avant de l'envoyer. Le code de l'algorithme n'est jamais joint.</p>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -233,10 +233,6 @@ Algorithme Factorielle
   puis relancez AlgoCraft.</li>
   <li><b>Gardez-le dans le Dock</b> : pendant qu'AlgoCraft est ouvert, clic droit sur son icône dans le Dock › <b>Options › Garder dans le Dock</b>.</li>
 </ol>
-<div class="mac"><b>Compiler soi-même (facultatif)</b> Avec le <a href="https://dotnet.microsoft.com/download">SDK .NET 8</a> et le code source du <a href="https://github.com/Zut17/Site-AlgoCraft">dépôt GitHub</a> :
-<pre><code>dotnet run --project AlgoCraft.Mac                 <span class="cm"># lance AlgoCraft directement</span>
-./AlgoCraft.Mac/macOS/publier-mac.sh               <span class="cm"># crée AlgoCraft.app et les deux .zip (bin/mac)</span></code></pre>
-Sans Mac, le workflow GitHub Actions « AlgoCraft » compile aussi l'application macOS (artefact <code>AlgoCraft-macOS</code>).</div>
 <p>Les fonctions propres à la version Mac (raccourcis <kbd>⌘</kbd>, menus) sont décrites dans <a href="#mac">AlgoCraft sur macOS</a>.</p>
 
 <h3 id="install-vscode">Extension VS Code (Windows, macOS, Linux)</h3>
@@ -1306,7 +1302,7 @@ Modele :
 <section id="apropos">
 <h2><span class="num">22</span>À propos</h2>
 <p>AlgoCraft a été conçu et développé pendant 3 ans par les étudiants de CDWFS (TI-PAM) et TIPDA de l'IUC dans le cadre du cours de Programmation Multicouches sous .NET, sous la responsabilité de leur enseignant, M. NDJE MAN. La liste complète de l'équipe, avec photos, figure sur le <a href="https://algocraft-wheat.vercel.app/#equipe">site</a> et dans <b>Aide › À propos d'AlgoCraft</b>.</p>
-<p><b>Signaler un problème.</b> <b>Aide › Signaler un problème…</b> (ou le bouton proposé après une erreur) prépare un rapport (version, système, fin du journal, dossier personnel remplacé par « ~ ») et ouvre un ticket GitHub pré-rempli, que vous relisez avant de l'envoyer. Le code de l'algorithme n'est jamais joint. Vous pouvez aussi écrire à l'équipe depuis le <a href="https://algocraft-wheat.vercel.app/#contact">formulaire de contact</a> du site.</p>
+<p><b>Signaler un problème.</b> <b>Aide › Signaler un problème…</b> (ou le bouton proposé après une erreur) prépare un rapport (version, système, fin du journal, dossier personnel remplacé par « ~ ») et ouvre une page de signalement pré-remplie, que vous relisez avant de l'envoyer. Le code de l'algorithme n'est jamais joint. Vous pouvez aussi écrire à l'équipe depuis le <a href="https://algocraft-wheat.vercel.app/#contact">formulaire de contact</a> du site.</p>
 <p><b>Journal.</b> Les erreurs internes sont enregistrées dans <code>%LOCALAPPDATA%\AlgoCraft\algocraft.log</code> (plafonné à environ 1 Mo).</p>
 <p><b>Crédits.</b> Éditeur : Scintilla / ScintillaNET (Windows), AvaloniaEdit (macOS). Icônes : Codicons de Visual Studio Code (© Microsoft, CC BY 4.0). Export PDF : iTextSharp.</p>
 <p>Site web, téléchargements, exemples et formulaire de contact : <a href="https://algocraft-wheat.vercel.app/">algocraft-wheat.vercel.app</a>.</p>
