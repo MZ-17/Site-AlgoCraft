@@ -61,6 +61,7 @@
     <li><a href="#execution">Exécuter un algorithme</a>
       <ol><li><a href="#console">Console et saisies</a></li><li><a href="#points-arret">Points d'arrêt</a></li><li><a href="#pasapas">Pas à pas</a></li><li><a href="#onglets-pas">Mémoire, tableaux, appels</a></li><li><a href="#problemes">Problèmes</a></li><li><a href="#variables">Variables</a></li></ol></li>
     <li><a href="#exercices">Exercices corrigés</a></li>
+    <li><a href="#enseignant">Espace enseignant</a></li>
     <li><a href="#traduction">Traduction</a></li>
     <li><a href="#algorigramme">Algorigramme</a></li>
     <li><a href="#visualisation">Visualisation des tableaux</a></li>
@@ -982,6 +983,47 @@ Modele :
 <span class="cm">// …</span></code></pre>
 <div class="astuce"><b>Distribuer un exercice</b> Envoyez le fichier <code>.agcexo</code> à vos élèves (e-mail, ENT, clé USB) : un double-clic l'ouvre dans AlgoCraft grâce à l'association de fichiers. Les lignes commençant par <code>#</code> ou <code>//</code> (hors énoncé et modèle) sont des commentaires.</div>
 </section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="enseignant">
+<h2><span class="num">★</span>Espace enseignant</h2>
+<p>Pour le professeur : créer des exercices sans écrire de fichier à la main, ramasser les copies des élèves et suivre la classe. <b>Fichier › Enseignant</b>, ou l'icône <b>Espace enseignant</b> de la barre d'activité (Windows).</p>
+
+<h3>Le circuit d'un exercice</h3>
+<ol class="etapes-install">
+  <li><b>Le professeur crée l'exercice</b> dans l'éditeur d'exercices et l'enregistre : le fichier <code>.agcexo</code> est distribué aux élèves, la solution (<code>.solution.agc</code>) reste chez lui.</li>
+  <li><b>L'élève fait l'exercice</b> (<b>Fichier › Exercices…</b>), le corrige, puis clique sur <b>Rendre le travail…</b> : il donne son nom et sa classe, et AlgoCraft enregistre une copie <code>.agcrendu</code> (par défaut dans <code>Documents\AlgoCraft\Copies</code>), à envoyer au professeur par l'ENT, l'e-mail ou une clé USB.</li>
+  <li><b>Le professeur ouvre le dossier des copies</b> dans le tableau de bord : notes de toute la classe, statistiques, élèves en difficulté. <b>Recorriger avec mes exercices…</b> recalcule toutes les notes avec son propre fichier (tests cachés compris), puis <b>Exporter en CSV…</b> les envoie vers Excel ou le logiciel de notes.</li>
+</ol>
+
+<h3>Créer ou modifier un exercice</h3>
+<table>
+  <tr><th>Zone</th><th>Rôle</th></tr>
+  <tr><td>Titre, Énoncé</td><td>Ce que l'élève lit dans la fenêtre Exercices.</td></tr>
+  <tr><td>Indices</td><td>Un par ligne ; l'élève les dévoile un par un (le nombre d'indices vus figure sur sa copie).</td></tr>
+  <tr><td>Exigences</td><td>Constructions imposées (fonction, procédure, récursivité, paramètre E/S, boucle Pour, TantQue, Répéter, tableau, liste, structure) : 4 points sur 20.</td></tr>
+  <tr><td>Tests</td><td>Une ligne par test : saisies et sortie attendue (plusieurs valeurs ou lignes séparées par <code>|</code>), case <b>Caché</b> pour un test que l'élève ne voit pas.</td></tr>
+  <tr><td>Code de départ</td><td>Le squelette donné à l'élève (« Ouvrir le code de départ »).</td></tr>
+  <tr><td>Solution de référence</td><td>Gardée par le professeur, enregistrée à côté de l'exercice (<code>nom.solution.agc</code>) et jamais dans le fichier distribué.</td></tr>
+</table>
+<ul>
+  <li><b>Calculer les sorties avec la solution</b> : laissez la sortie d'un test vide, AlgoCraft exécute la solution avec ses saisies et remplit la sortie attendue.</li>
+  <li><b>Vérifier avec la solution</b> : la solution est corrigée comme une copie d'élève ; elle doit obtenir <b>20 / 20</b>, sinon un test ou une exigence est mal écrit.</li>
+  <li><b>Essayer comme un élève</b> : ouvre l'exercice dans la fenêtre Exercices, tel que l'élève le verra.</li>
+</ul>
+
+<h3>Tableau de bord de la classe</h3>
+<ul>
+  <li><b>Ouvrir un dossier de copies…</b> lit tous les fichiers <code>.agcrendu</code> du dossier (sous-dossiers compris) ; <b>Ajouter des copies…</b> en ajoute d'autres.</li>
+  <li>Une ligne par élève, une colonne par exercice, sa moyenne et la <b>moyenne de la classe</b>. Si un élève a rendu plusieurs fois, sa meilleure copie est retenue. Notes en vert (16 et plus), en rouge (sous 10).</li>
+  <li>Cliquez sur un exercice : moyenne, médiane, minimum et maximum, <b>réussite de chaque test</b> (barres), exigences non respectées, copies qui ne compilent pas. En bas, les <b>élèves en difficulté</b> (moyenne sous 10).</li>
+  <li>Double-cliquez sur une note : la copie de l'élève (résultats de chaque test et code rendu).</li>
+  <li><b>Recorriger avec mes exercices…</b> : choisissez vos fichiers <code>.agcexo</code> ; chaque copie est corrigée à nouveau avec votre version (reconnue par son titre ou son nom de fichier). La note ne dépend plus de l'ordinateur de l'élève, et une note modifiée à la main dans une copie est remplacée. Les notes recorrigées portent un ✓.</li>
+  <li><b>Exporter en CSV…</b> : un tableau élèves × exercices (séparateur « ; », accents conservés) qui s'ouvre directement dans Excel ou LibreOffice.</li>
+</ul>
+<div class="mac"><b>Sur Mac</b> L'élève peut faire les exercices et <b>rendre son travail</b> (<code>.agcrendu</code>). L'éditeur d'exercices et le tableau de bord sont pour l'instant sur Windows ; les fichiers sont les mêmes sur les deux systèmes.</div>
+</section>
+
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="traduction">

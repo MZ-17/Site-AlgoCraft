@@ -61,6 +61,7 @@
     <li><a href="#execution">Running an algorithm</a>
       <ol><li><a href="#console">Console and input</a></li><li><a href="#points-arret">Breakpoints</a></li><li><a href="#pasapas">Step by step</a></li><li><a href="#onglets-pas">Memory, arrays, calls</a></li><li><a href="#problemes">Problems</a></li><li><a href="#variables">Variables</a></li></ol></li>
     <li><a href="#exercices">Auto-graded exercises</a></li>
+    <li><a href="#enseignant">Teacher space</a></li>
     <li><a href="#traduction">Translation</a></li>
     <li><a href="#algorigramme">Flowchart</a></li>
     <li><a href="#visualisation">Array visualization</a></li>
@@ -991,6 +992,47 @@ Template :
 <span class="cm">// …</span></code></pre>
 <div class="astuce"><b>Handing out an exercise</b> Send the <code>.agcexo</code> file to your students (e-mail, learning platform, USB stick): a double-click opens it in AlgoCraft thanks to the file association. Lines starting with <code>#</code> or <code>//</code> (outside the statement and the template) are comments.</div>
 </section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="enseignant">
+<h2><span class="num">★</span>Teacher space</h2>
+<p>For the teacher: create exercises without writing a file by hand, collect the students' work and follow the class. <b>File › Teacher</b>, or the <b>Teacher space</b> icon in the activity bar (Windows).</p>
+
+<h3>The life of an exercise</h3>
+<ol class="etapes-install">
+  <li><b>The teacher creates the exercise</b> in the exercise editor and saves it: the <code>.agcexo</code> file is handed out to students, the solution (<code>.solution.agc</code>) stays with the teacher.</li>
+  <li><b>The student does the exercise</b> (<b>File › Exercises…</b>), checks it, then clicks <b>Hand in…</b>: they give their name and class, and AlgoCraft saves an <code>.agcrendu</code> submission (by default in <code>Documents\AlgoCraft\Copies</code>), to send to the teacher through the learning platform, e-mail or a USB stick.</li>
+  <li><b>The teacher opens the submissions folder</b> in the dashboard: marks of the whole class, statistics, students who are struggling. <b>Re-grade with my exercises…</b> recomputes every mark with the teacher's own file (hidden tests included), then <b>Export as CSV…</b> sends them to Excel or the gradebook.</li>
+</ol>
+
+<h3>Creating or editing an exercise</h3>
+<table>
+  <tr><th>Area</th><th>Role</th></tr>
+  <tr><td>Title, Statement</td><td>What the student reads in the Exercises window.</td></tr>
+  <tr><td>Hints</td><td>One per line; the student reveals them one by one (the number of hints used appears on the submission).</td></tr>
+  <tr><td>Requirements</td><td>Required constructs (function, procedure, recursion, E/S parameter, For, While, Repeat loop, array, list, struct): 4 points out of 20.</td></tr>
+  <tr><td>Tests</td><td>One row per test: inputs and expected output (several values or lines separated by <code>|</code>), <b>Hidden</b> box for a test the student doesn't see.</td></tr>
+  <tr><td>Starter code</td><td>The skeleton given to the student (“Open the starter code”).</td></tr>
+  <tr><td>Reference solution</td><td>Kept by the teacher, saved next to the exercise (<code>name.solution.agc</code>) and never in the file handed out.</td></tr>
+</table>
+<ul>
+  <li><b>Compute outputs from the solution</b>: leave a test's output empty, AlgoCraft runs the solution with its inputs and fills in the expected output.</li>
+  <li><b>Check with the solution</b>: the solution is graded like a student's submission; it must score <b>20 / 20</b>, otherwise a test or a requirement is wrong.</li>
+  <li><b>Try as a student</b>: opens the exercise in the Exercises window, as the student will see it.</li>
+</ul>
+
+<h3>Class dashboard</h3>
+<ul>
+  <li><b>Open a folder of submissions…</b> reads every <code>.agcrendu</code> file in the folder (subfolders included); <b>Add submissions…</b> adds more.</li>
+  <li>One row per student, one column per exercise, their average and the <b>class average</b>. If a student handed in several times, their best submission counts. Marks in green (16 and above), in red (below 10).</li>
+  <li>Click an exercise: mean, median, minimum and maximum, <b>success of each test</b> (bars), requirements not met, submissions that don't compile. Below, the <b>students who are struggling</b> (average below 10).</li>
+  <li>Double-click a mark: the student's submission (result of each test and submitted code).</li>
+  <li><b>Re-grade with my exercises…</b>: choose your <code>.agcexo</code> files; every submission is graded again with your version (matched by title or file name). The mark no longer depends on the student's computer, and a mark edited by hand in a submission is replaced. Re-graded marks show a ✓.</li>
+  <li><b>Export as CSV…</b>: a students × exercises table that opens directly in Excel or LibreOffice.</li>
+</ul>
+<div class="mac"><b>On Mac</b> Students can do the exercises and <b>hand in</b> their work (<code>.agcrendu</code>). The exercise editor and the dashboard are on Windows for now; the files are the same on both systems.</div>
+</section>
+
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="traduction">
