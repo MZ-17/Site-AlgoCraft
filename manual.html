@@ -40,6 +40,7 @@
   </div>
   <input id="filtre" type="search" placeholder="Search the manual…" aria-label="Search the manual">
   <ol id="sommaire">
+    <li><a href="#version51">★ New in version 5.1</a></li>
     <li><a href="#version5">★ New in version 5</a></li>
     <li class="titre-groupe" aria-hidden="true">Getting started</li>
     <li><a href="#presentation">Overview</a></li>
@@ -90,6 +91,29 @@
 </header>
 
 <div class="note"><b>About the examples in this manual</b> AlgoCraft accepts French and English keywords and you can mix them. The examples below use the English keywords (<code>Algorithm</code>, <code>If … Then</code>, <code>For … from … to</code>…). <b>Edit › Keywords in French</b> converts any algorithm in one click, and the <a href="manuel.html">French manual</a> shows the French spelling.</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="version51">
+<h2><span class="num">★</span>New in version 5.1: a VS Code-style interface</h2>
+<p>The Windows window has been streamlined on the model of Visual Studio Code: fewer buttons, more room for the code, and every tool one click away.</p>
+<div class="zones">
+  <div class="zone"><h4>Activity bar</h4><p>The column of icons on the left chooses what the side bar shows: <b>Explorer</b>, <b>Search</b>, <b>Quick insert</b>. It also opens the <b>Exercises</b> and, at the bottom, the <b>Theme</b> and <b>Settings</b>. Clicking the icon that is already active collapses the side bar.</p></div>
+  <div class="zone"><h4>Explorer</h4><p>Three collapsible sections (chevron ▾ / ▸): <b>Open editors</b>, <b>Folder</b> (the folder tree, with .agc and .agcexo icons; a click opens the file) and <b>Structure</b>. <b>File › Open folder…</b> chooses the folder shown.</p></div>
+  <div class="zone"><h4>Search</h4><p>Looks for a word in every open file and in the algorithms of the folder, with “Match case”. Clicking a result opens the file at the right line.</p></div>
+  <div class="zone"><h4>Editor buttons</h4><p>At the top right of the editor: ▷ Run, Step by step, Stop and Split. The classic toolbar is hidden; <b>View › Toolbar</b> shows it again.</p></div>
+</div>
+<table>
+  <tr><th>Feature</th><th>How</th></tr>
+  <tr><td><b>Choosing the theme</b></td><td>The Theme button (activity bar or toolbar), or <b>View › Theme › Choose the theme…</b>, opens a window with a preview of each theme. A click applies it immediately; <b>Cancel</b> restores the previous one. Two themes in AlgoCraft's colours are added: <b>AlgoCraft light</b> (beige) and <b>AlgoCraft dark</b> (black).</td></tr>
+  <tr><td><b>Settings</b></td><td><kbd>Ctrl</kbd>+<kbd>,</kbd> or <b>File › Settings…</b>: every setting on one page, with a search box (theme, language, checking, auto save, panels, rendering…).</td></tr>
+  <tr><td><b>Breadcrumbs</b></td><td>Above the code: the file and the function where the cursor is. A click opens the list of functions and procedures to jump to one. <b>View › Breadcrumbs</b> hides it.</td></tr>
+  <tr><td><b>Split editor</b></td><td><kbd>Ctrl</kbd>+<kbd>\</kbd>, the Split button or <b>View › Split editor</b>: a second view of the same file on the right, to see the beginning and the end of a long algorithm at the same time.</td></tr>
+  <tr><td><b>Draggable tabs</b></td><td>Drag a tab to move it; the list of open editors follows the same order.</td></tr>
+  <tr><td><b>Notifications</b></td><td>Short messages (empty code, no algorithm…) appear at the bottom right and disappear on their own, without blocking the window.</td></tr>
+  <tr><td><b>Bottom panel</b></td><td>The ⌃ button maximizes the panel (console, problems); a second click restores its size. When the console is empty, it reminds you how to run the algorithm.</td></tr>
+  <tr><td><b>Zen mode</b></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Z</kbd> or <b>View › Zen mode</b>: only the code remains, centred. <kbd>Esc</kbd> to go back.</td></tr>
+</table>
+</section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="version5">
