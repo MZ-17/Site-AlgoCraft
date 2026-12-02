@@ -3,29 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AlgoCraft 5.0 — éditeur d'algorithmes en pseudo-code français, pas à pas et traduction</title>
-<meta name="description" content="AlgoCraft : écrivez vos algorithmes en pseudo-code français, suivez-les pas à pas (mémoire, passage par valeur, récursivité), entraînez-vous avec des exercices corrigés et traduisez-les en Python, C, C++, C#, Java ou JavaScript. Gratuit.">
-<meta name="keywords" content="algorithmique, pseudo-code, pseudo code français, algorigramme, organigramme, apprendre l'algorithmique, passage par valeur, passage par référence, récursivité, exercices d'algorithmique, AlgoBox">
+<title>AlgoCraft 5.0 — éditeur d'algorithmes en pseudo-code, pas à pas et traduction</title>
+<meta name="description" content="AlgoCraft : écrivez vos algorithmes en pseudo-code français ou anglais, suivez-les pas à pas (mémoire, passage par valeur, récursivité), entraînez-vous avec des exercices corrigés et traduisez-les en Python, C, C++, C#, Java ou JavaScript. Gratuit, pour Windows et macOS.">
+<meta name="keywords" content="algorithmique, pseudo-code, pseudocode, algorigramme, organigramme, apprendre l'algorithmique, passage par valeur, passage par référence, récursivité, exercices d'algorithmique, AlgoBox, algorithm editor">
 <meta name="author" content="Équipe AlgoCraft (CDWFS et TIPDA)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://algocraft-wheat.vercel.app/">
 <link rel="alternate" hreflang="fr" href="https://algocraft-wheat.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://algocraft-wheat.vercel.app/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://algocraft-wheat.vercel.app/">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#0f0e0c">
 <meta name="color-scheme" content="light">
-<!-- Partage sur les réseaux (Open Graph, X/Twitter) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AlgoCraft">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="AlgoCraft 5.0 — apprenez l'algorithmique en pseudo-code français">
-<meta property="og:description" content="Exécution pas à pas avec la mémoire, algorigramme, exercices corrigés et traduction en six langages.">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="AlgoCraft 5.0 — apprenez l'algorithmique en l'écrivant comme en cours">
+<meta property="og:description" content="Exécution pas à pas avec la mémoire, algorigramme, exercices corrigés et traduction en six langages. Windows et macOS.">
 <meta property="og:url" content="https://algocraft-wheat.vercel.app/">
 <meta property="og:image" content="https://algocraft-wheat.vercel.app/img/og-algocraft.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AlgoCraft 5.0 : apprenez l'algorithmique en pseudo-code français">
+<meta property="og:image:alt" content="AlgoCraft 5.0 : apprenez l'algorithmique en pseudo-code">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AlgoCraft 5.0 — l'algorithmique en pseudo-code français">
+<meta name="twitter:title" content="AlgoCraft 5.0 — l'algorithmique en pseudo-code">
 <meta name="twitter:description" content="Pas à pas avec la mémoire, algorigramme, exercices corrigés, traduction en Python, C, Java…">
 <meta name="twitter:image" content="https://algocraft-wheat.vercel.app/img/og-algocraft.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -33,8 +34,9 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&amp;family=JetBrains+Mono:wght@400;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=53">
+<script>document.documentElement.classList.add("js");</script>
 <script type="application/ld+json">
 [
  {
@@ -43,21 +45,14 @@
   "name": "AlgoCraft",
   "applicationCategory": "EducationalApplication",
   "applicationSubCategory": "Éditeur de pseudo-code",
-  "operatingSystem": "Windows 10, Windows 11, macOS",
+  "operatingSystem": "Windows 10, Windows 11, macOS 11+",
   "softwareVersion": "5.0",
-  "inLanguage": [
-   "fr",
-   "en"
-  ],
+  "inLanguage": ["fr", "en"],
   "url": "https://algocraft-wheat.vercel.app/",
-  "downloadUrl": "https://github.com/Zut17/AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe",
+  "downloadUrl": "https://github.com/Zut17/AlgoCraft/releases/latest",
   "image": "https://algocraft-wheat.vercel.app/img/og-algocraft.png",
-  "description": "Éditeur pédagogique d'algorithmes en pseudo-code français : exécution pas à pas avec la mémoire, algorigramme, exercices corrigés et traduction en Python, C, C++, C#, Java et JavaScript.",
-  "offers": {
-   "@type": "Offer",
-   "price": "0",
-   "priceCurrency": "EUR"
-  },
+  "description": "Éditeur pédagogique d'algorithmes en pseudo-code : exécution pas à pas avec la mémoire, algorigramme, exercices corrigés et traduction en Python, C, C++, C#, Java et JavaScript.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
   "featureList": [
    "Exécution pas à pas avec retour en arrière",
    "Visualisation de la mémoire et du passage par valeur ou par référence",
@@ -69,360 +64,467 @@
  },
  {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Faut-il une connexion Internet ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Non : l'édition, l'exécution, la traduction et l'algorigramme fonctionnent entièrement hors ligne. Internet ne sert qu'au partage et aux liens vers ce site."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Quelle syntaxe de pseudo-code est acceptée ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "La syntaxe française classique (Algorithme, Variables, Debut, Fin, Si… Alors, Pour… allant de… à, TantQue, Répéter… Jusqu'à, Fonction, Procedure, Structure), plus les listes, piles et files. Majuscules et accents sont ignorés, et les mots-clés anglais sont aussi acceptés."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Comment voir la différence entre passage par valeur et par référence ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Lancez le pas-à-pas (F10) et ouvrez l'onglet Mémoire : chaque appel de routine ajoute un cadre ; un paramètre par valeur est marqué « copie », un paramètre E/S affiche une flèche vers la variable de l'appelant."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Le code traduit est-il vraiment exécutable ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Oui : AlgoCraft génère un programme complet (déclarations, lectures au clavier, fonctions) que l'on peut compiler ou lancer directement. Chaque traduction est vérifiée par des tests automatiques qui la compilent et l'exécutent."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Fonctionne-t-il sur macOS ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Oui, en version bêta : AlgoCraft pour macOS reprend l'éditeur, l'exécution, la vérification et la traduction. La version Windows reste la plus complète (pas-à-pas avec mémoire, exercices, algorigramme)."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Comment créer des exercices pour ma classe ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Un exercice est un fichier texte .agcexo : un titre, un énoncé, des indices, des tests visibles et des tests cachés. AlgoCraft corrige le code de l'élève, donne une note sur 20 et produit un compte rendu PDF."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Mes fichiers sont-ils envoyés sur Internet ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Non. Tout fonctionne hors ligne ; le partage n'a lieu que lorsque vous cliquez sur un bouton de partage."
-    }
-   }
-  ]
- },
- {
-  "@context": "https://schema.org",
   "@type": "Organization",
   "name": "AlgoCraft",
   "url": "https://algocraft-wheat.vercel.app/",
   "logo": "https://algocraft-wheat.vercel.app/img/icone-512.png",
-  "sameAs": [
-   "https://github.com/Zut17/AlgoCraft"
-  ]
+  "sameAs": ["https://github.com/Zut17/AlgoCraft"]
  }
 ]
 </script>
 </head>
 <body>
-<a class="evitement" href="#contenu">Aller au contenu</a>
+<a class="evitement" href="#contenu" data-i18n="nav.evitement">Aller au contenu</a>
 
-<header class="entete">
+<!-- Icônes (sprite SVG, traits de 1,6 px) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-etincelle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></symbol>
+  <symbol id="i-lecture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></symbol>
+  <symbol id="i-alerte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-traduire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M9 4v3M6 7c1 4 4 7 8 8M12 7c-1 4-4 7-7 8M14 20l4-9 4 9M15.5 17h5"/></symbol>
+  <symbol id="i-organigramme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="5" rx="2.5"/><path d="M12 7.5v3M12 10.5l5 3.5-5 3.5-5-3.5zM12 17.5v4"/></symbol>
+  <symbol id="i-pas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h7M4 18h10M18 9l3 3-3 3"/></symbol>
+  <symbol id="i-partage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-memoire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
+  <symbol id="i-telecharger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></symbol>
+  <symbol id="i-vscode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M17 3 21 5v14l-4 2-11-9.5L3 14l-1-1V11l1-1 3 2.5z"/><path d="M17 3v18M6 12l11-9M6 12l11 9"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-livre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></symbol>
+</svg>
+
+<header class="entete" id="entete">
   <div class="cadre entete-int">
-    <a class="marque" href="#accueil" aria-label="AlgoCraft, accueil">AlgoCraft</a>
-    <button class="bouton-menu" id="boutonMenu" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu" aria-label="Navigation principale">
-      <a href="#fonctionnalites">Fonctionnalités</a>
-      <a href="#nouveautes">Nouveautés</a>
-      <a href="#exemples">Exemples</a>
-      <a href="manuel.html">Manuel</a>
-      <a href="#equipe">Équipe</a>
-      <a href="#contact">Contact</a>
-      <a class="lien-telecharger" href="#telecharger">Télécharger</a>
+    <a class="marque" href="#accueil" aria-label="AlgoCraft"><span class="marque-logo" aria-hidden="true">AC</span>AlgoCraft</a>
+    <nav id="menu" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
+      <a href="#fonctionnalites" data-i18n="nav.fonctionnalites">Fonctionnalités</a>
+      <a href="#nouveautes" data-i18n="nav.nouveautes">Nouveautés</a>
+      <a href="#exemples" data-i18n="nav.exemples">Exemples</a>
+      <a href="manuel.html" id="lienManuel" data-i18n="nav.manuel">Manuel</a>
+      <a href="#equipe" data-i18n="nav.equipe">Équipe</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a class="bouton bouton-clair" href="#telecharger"><svg aria-hidden="true"><use href="#i-telecharger"/></svg><span data-i18n="nav.telecharger">Télécharger</span></a>
     </nav>
+    <div class="langues" role="group" aria-label="Langue / Language">
+      <button type="button" data-langue-site="fr" aria-pressed="true" lang="fr">FR</button><button type="button" data-langue-site="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <button class="bouton-menu" id="boutonMenu" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">Menu</button>
   </div>
 </header>
 
 <main id="contenu">
 
-<!-- Accueil : le titre domine, l'extrait de code l'accompagne -->
-<section id="accueil" class="accueil">
-  <div class="cadre grille">
+<!-- ═══ Accueil ═══ -->
+<section id="accueil" class="accueil scene grain">
+  <div class="cadre accueil-grille">
     <div class="accueil-texte">
-      <p class="surtitre">Version 5.0 · Windows 10 et 11 · macOS (bêta)</p>
-      <h1>Apprenez l'algorithmique en l'écrivant comme en cours.</h1>
-      <p class="chapo">AlgoCraft exécute votre pseudo-code français pas à pas, montre la mémoire de chaque appel, le dessine en algorigramme et le traduit en Python, C, C++, C#, Java ou JavaScript.</p>
-      <p class="actions">
-        <a class="bouton" href="#telecharger">Télécharger pour Windows</a>
-        <a class="lien-fleche" href="#exemples">Voir des exemples</a>
-      </p>
+      <p class="pastille apparait"><b>5.0</b><span data-i18n="accueil.pastille">Windows 10 et 11 · macOS 11 et plus · gratuit</span></p>
+      <h1 class="apparait" style="--delai:.08s" data-i18n="accueil.titre">Apprenez l'algorithmique <em>en l'écrivant</em> comme en cours.</h1>
+      <p class="chapo apparait" style="--delai:.16s" data-i18n="accueil.chapo">AlgoCraft exécute votre pseudo-code pas à pas, montre la mémoire de chaque appel, le dessine en algorigramme et le traduit en Python, C, C++, C#, Java ou JavaScript.</p>
+      <div class="actions apparait" style="--delai:.24s">
+        <a class="bouton bouton-clair" href="#telecharger"><svg aria-hidden="true"><use href="#i-telecharger"/></svg><span data-i18n="accueil.telecharger">Télécharger AlgoCraft</span></a>
+        <a class="lien-fleche" href="#exemples" data-i18n="accueil.exemples">Voir des exemples</a>
+      </div>
+      <dl class="chiffres apparait" style="--delai:.32s">
+        <div><dt data-i18n="accueil.c1">langages cibles</dt><dd>6</dd></div>
+        <div><dt data-i18n="accueil.c2">hors ligne</dt><dd>100 %</dd></div>
+        <div><dt data-i18n="accueil.c3">systèmes</dt><dd>Win · Mac</dd></div>
+        <div><dt data-i18n="accueil.c4">langues</dt><dd>FR · EN</dd></div>
+      </dl>
     </div>
-    <figure class="feuille" aria-label="Extrait : l'algorithme Moyenne et sa sortie">
-      <figcaption><img class="icone-fichier" src="img/fichier-agc.svg" alt="" width="16" height="16"> Moyenne.agc</figcaption>
-      <pre class="listing" id="codeAccueil"></pre>
-      <div class="sortie-accueil">
-        <p class="etiquette">Console</p>
-        <pre id="sortieAccueil"></pre>
-      </div>
-    </figure>
+    <div class="accueil-visuel apparait" style="--delai:.2s">
+      <div class="badge-flottant badge-2"><span class="ico"><svg aria-hidden="true"><use href="#i-memoire"/></svg></span><span><span data-i18n="accueil.b2">Mémoire en direct</span><small data-i18n="accueil.b2s">par valeur · par référence</small></span></div>
+      <figure class="fenetre" style="margin:0" aria-label="Extrait : l'algorithme Moyenne et sa sortie" data-i18n-attr="aria-label:accueil.fenetre">
+        <figcaption class="fenetre-barre"><span class="points" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/fichier-agc.svg" alt="" width="14" height="14"> <span id="nomAccueil">Moyenne.agc</span></figcaption>
+        <pre class="listing" id="codeAccueil"></pre>
+        <div class="console-accueil">
+          <p data-i18n="accueil.console">Console</p>
+          <pre id="sortieAccueil"></pre>
+        </div>
+      </figure>
+      <div class="badge-flottant badge-1"><span class="ico"><svg aria-hidden="true"><use href="#i-traduire"/></svg></span><span><span data-i18n="accueil.b1">Traduit en 6 langages</span><small>Python · C · Java…</small></span></div>
+    </div>
   </div>
 </section>
 
-<!-- Fonctionnalités : liste éditoriale, titre à gauche -->
-<section id="fonctionnalites" class="section">
-  <div class="cadre grille">
-    <header class="section-titre">
-      <p class="surtitre">Fonctionnalités</p>
-      <h2>Tout ce qu'il faut pour écrire, comprendre et partager un algorithme.</h2>
-    </header>
-    <dl class="fonctions">
-      <div><dt>Éditeur façon VS Code</dt><dd>Coloration syntaxique, pliage des blocs, recherche flottante (Ctrl+F) avec expressions régulières, minimap, renommage (F2), définition (F12) et références (Maj+F12), mise en forme à l'enregistrement.</dd></div>
-      <div><dt>Autocomplétion selon le contexte</dt><dd>La fermeture du bloc ouvert, vos variables, vos fonctions avec leur signature, les champs de vos structures, et des modèles de code dont on remplit les champs avec Tab.</dd></div>
-      <div><dt>Exécution immédiate</dt><dd>Lancez avec F5 : saisies dans la console, contrôle des types, arrêt à tout moment, valeur finale de chaque variable.</dd></div>
-      <div><dt>Erreurs expliquées</dt><dd>Les erreurs sont soulignées pendant la frappe, à la ligne et à la colonne exactes, et expliquées en français avec un conseil de correction.</dd></div>
-      <div><dt>Traduction en six langages</dt><dd>Python, C, C++, C#, Java et JavaScript, mis à jour en direct, prêts à compiler. Mots-clés anglais en un clic.</dd></div>
-      <div><dt>Algorigramme</dt><dd>Un organigramme construit à partir de l'algorithme : branches des conditions, retours de boucles, un diagramme par fonction. Export PNG et SVG.</dd></div>
-      <div><dt>Pas à pas pédagogique</dt><dd>Avancez ligne par ligne… ou revenez en arrière. Les onglets Mémoire, Tableaux et Appels montrent les cadres de la pile, les cases lues et écrites, et l'arbre des appels récursifs.</dd></div>
-      <div><dt>Partage et export</dt><dd>Envoyez le code ou sa traduction par WhatsApp, Telegram, Gmail ou e-mail, ou exportez-le en PDF, HTML ou LaTeX.</dd></div>
-    </dl>
+<!-- Bandeau défilant -->
+<div class="bandeau" aria-hidden="true">
+  <div class="bandeau-piste">
+    <ul><li>Python</li><li>C</li><li>C++</li><li>C#</li><li>Java</li><li>JavaScript</li><li data-i18n="bandeau.algo">Algorigramme</li><li data-i18n="bandeau.pas">Pas à pas</li><li data-i18n="bandeau.memoire">Mémoire</li><li data-i18n="bandeau.exos">Exercices corrigés</li></ul>
+    <ul><li>Python</li><li>C</li><li>C++</li><li>C#</li><li>Java</li><li>JavaScript</li><li data-i18n="bandeau.algo">Algorigramme</li><li data-i18n="bandeau.pas">Pas à pas</li><li data-i18n="bandeau.memoire">Mémoire</li><li data-i18n="bandeau.exos">Exercices corrigés</li></ul>
   </div>
-</section>
+</div>
 
-<!-- Nouveautés 5.0 : cartes en grille fluide -->
-<section id="nouveautes" class="section section-teinte" aria-labelledby="titre-nouveautes">
+<!-- ═══ Fonctionnalités ═══ -->
+<section id="fonctionnalites" class="section grain">
   <div class="cadre">
-    <header class="section-titre section-titre-ligne">
-      <div>
-        <p class="surtitre">Nouveautés de la version 5</p>
-        <h2 id="titre-nouveautes">Voir ce qui se passe dans la mémoire, enfin.</h2>
-      </div>
-      <p class="note">Pensée avec les enseignants : chaque nouveauté sert à comprendre un point du cours d'algorithmique.</p>
+    <header class="section-titre apparait">
+      <p class="surtitre" data-i18n="fonc.surtitre">Fonctionnalités</p>
+      <h2 data-i18n="fonc.titre">Tout ce qu'il faut pour <em class="accent">écrire, comprendre</em> et partager un algorithme.</h2>
     </header>
-    <ul class="cartes">
-      <li><h3>Passage par valeur ou par référence</h3><p>L'onglet <strong>Mémoire</strong> du pas-à-pas affiche un cadre par appel. Un paramètre par valeur porte l'étiquette « copie » ; un paramètre <code>E/S</code> pointe vers la variable de l'appelant.</p></li>
-      <li><h3>Retour en arrière</h3><p><kbd>Maj</kbd>+<kbd>F10</kbd> revient à l'étape précédente : AlgoCraft rejoue l'algorithme avec les mêmes saisies et le même hasard.</p></li>
-      <li><h3>Récursivité visible</h3><p>L'arbre des appels montre chaque appel avec ses arguments et son résultat : <code>Fact(3) → 6</code>, puis <code>Fact(2) → 2</code>…</p></li>
-      <li><h3>Tableaux animés</h3><p>Pendant un tri, la case lue s'allume en bleu, la case écrite en orange : on voit les bulles remonter.</p></li>
-      <li><h3>Listes, piles et files</h3><p><code>liste de entier</code>, <code>pile de chaine</code>, <code>file de Client</code> : des structures qui grandissent, avec <code>Empiler</code>, <code>Defiler</code>, <code>Inserer</code>…</p></li>
-      <li><h3>Fichiers texte et Importer</h3><p>Lisez et écrivez des fichiers <code>.txt</code> ou <code>.csv</code>, et réutilisez vos fonctions avec <code>Importer "outils.agc"</code>.</p></li>
-      <li><h3>Exercices corrigés</h3><p>Tests visibles et cachés, indices progressifs, note sur 20 et compte rendu PDF à rendre au professeur.</p></li>
-      <li class="carte-fichiers">
-        <h3>Vos fichiers ont leur icône</h3>
-        <p>Comme les extensions d'icônes de VS Code pour <code>.html</code> ou <code>.css</code> : les algorithmes et les exercices se reconnaissent d'un coup d'œil, dans l'Explorateur Windows et dans VS Code.</p>
-        <ul class="explorateur" aria-label="Exemples de fichiers AlgoCraft">
-          <li><img src="img/fichier-agc.svg" alt="" width="20" height="20"> V5_Piles_Files_Listes.agc</li>
-          <li><img src="img/fichier-agc.svg" alt="" width="20" height="20"> V5_Recursivite_Hanoi.agc</li>
-          <li><img src="img/fichier-agc.svg" alt="" width="20" height="20"> V5_BibliothequeOutils.agc</li>
-          <li><img src="img/fichier-agcexo.svg" alt="" width="20" height="20"> 03_Parentheses_Pile.agcexo</li>
+    <div class="bento">
+      <article class="carte carte-large carte-noire apparait">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-traduire"/></svg></span>
+        <h3 data-i18n="fonc.trad.t">Traduction en six langages</h3>
+        <p data-i18n="fonc.trad.p">Votre pseudo-code devient un vrai programme, mis à jour pendant la frappe et prêt à compiler. Chaque traduction est vérifiée par des tests qui la compilent et l'exécutent.</p>
+        <div class="langages"><span>Python</span><span>C</span><span>C++</span><span>C#</span><span>Java</span><span>JavaScript</span></div>
+      </article>
+      <article class="carte apparait" style="--delai:.08s">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-pas"/></svg></span>
+        <h3 data-i18n="fonc.pas.t">Pas à pas pédagogique</h3>
+        <p data-i18n="fonc.pas.p">Avancez ligne par ligne… ou revenez en arrière. Mémoire, tableaux et arbre des appels récursifs.</p>
+      </article>
+      <article class="carte apparait">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-alerte"/></svg></span>
+        <h3 data-i18n="fonc.err.t">Erreurs expliquées</h3>
+        <p data-i18n="fonc.err.p">Soulignées pendant la frappe, à la ligne et à la colonne exactes, avec un conseil et une correction en un geste.</p>
+        <div class="mini-code" aria-hidden="true"><span class="err">Ecrir</span>("Bonjour")<span class="msg" data-i18n="fonc.err.msg">Vouliez-vous dire « Ecrire » ? [Ctrl+. : corriger]</span></div>
+      </article>
+      <article class="carte apparait" style="--delai:.08s">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+        <h3 data-i18n="fonc.edit.t">Éditeur façon VS Code</h3>
+        <p data-i18n="fonc.edit.p">Coloration, pliage, minimap, recherche avec expressions régulières, renommage (F2), définition (F12), palette de commandes.</p>
+      </article>
+      <article class="carte apparait" style="--delai:.16s">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-etincelle"/></svg></span>
+        <h3 data-i18n="fonc.auto.t">Autocomplétion intelligente</h3>
+        <p data-i18n="fonc.auto.p">Fermeture du bloc ouvert, vos variables et fonctions avec leur signature, modèles à champs remplis avec Tab.</p>
+      </article>
+      <article class="carte apparait">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-organigramme"/></svg></span>
+        <h3 data-i18n="fonc.algo.t">Algorigramme</h3>
+        <p data-i18n="fonc.algo.p">L'organigramme normalisé de l'algorithme, un diagramme par fonction, export PNG et SVG.</p>
+      </article>
+      <article class="carte apparait" style="--delai:.08s">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-lecture"/></svg></span>
+        <h3 data-i18n="fonc.exec.t">Exécution immédiate</h3>
+        <p data-i18n="fonc.exec.p">F5 : saisies dans la console, contrôle des types, points d'arrêt, valeur finale de chaque variable.</p>
+      </article>
+      <article class="carte apparait" style="--delai:.16s">
+        <span class="ico"><svg aria-hidden="true"><use href="#i-partage"/></svg></span>
+        <h3 data-i18n="fonc.part.t">Partage et export</h3>
+        <p data-i18n="fonc.part.p">WhatsApp, Telegram, Gmail ou e-mail ; export PDF, HTML ou LaTeX pour vos comptes rendus.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Nouveautés ═══ -->
+<section id="nouveautes" class="section section-teinte grain" aria-labelledby="titre-nouveautes">
+  <div class="cadre">
+    <header class="section-titre section-titre-ligne apparait">
+      <div>
+        <p class="surtitre" data-i18n="nouv.surtitre">Nouveautés de la version 5</p>
+        <h2 id="titre-nouveautes" data-i18n="nouv.titre">Voir ce qui se passe dans la mémoire, <em class="accent">enfin.</em></h2>
+      </div>
+      <p class="note" data-i18n="nouv.note">Pensée avec les enseignants : chaque nouveauté sert à comprendre un point du cours d'algorithmique.</p>
+    </header>
+    <ul class="nouveautes apparait">
+      <li><span class="num">01</span><h3 data-i18n="nouv.1.t">Passage par valeur ou par référence</h3><p data-i18n="nouv.1.p">L'onglet <strong>Mémoire</strong> affiche un cadre par appel. Un paramètre par valeur porte l'étiquette « copie » ; un paramètre <code>E/S</code> pointe vers la variable de l'appelant.</p></li>
+      <li><span class="num">02</span><h3 data-i18n="nouv.2.t">Retour en arrière</h3><p data-i18n="nouv.2.p"><kbd>Maj</kbd>+<kbd>F10</kbd> revient à l'étape précédente : AlgoCraft rejoue l'algorithme avec les mêmes saisies et le même hasard.</p></li>
+      <li><span class="num">03</span><h3 data-i18n="nouv.3.t">Récursivité visible</h3><p data-i18n="nouv.3.p">L'arbre des appels montre chaque appel avec ses arguments et son résultat : <code>Fact(3) → 6</code>, puis <code>Fact(2) → 2</code>…</p></li>
+      <li><span class="num">04</span><h3 data-i18n="nouv.4.t">Tableaux animés</h3><p data-i18n="nouv.4.p">Pendant un tri, la case lue s'allume en bleu, la case écrite en orange : on voit les bulles remonter.</p></li>
+      <li><span class="num">05</span><h3 data-i18n="nouv.5.t">Listes, piles et files</h3><p data-i18n="nouv.5.p"><code>liste de entier</code>, <code>pile de chaine</code>, <code>file de Client</code> : des structures qui grandissent, avec <code>Empiler</code>, <code>Defiler</code>, <code>Inserer</code>…</p></li>
+      <li><span class="num">06</span><h3 data-i18n="nouv.6.t">Fichiers texte et Importer</h3><p data-i18n="nouv.6.p">Lisez et écrivez des fichiers <code>.txt</code> ou <code>.csv</code>, et réutilisez vos fonctions avec <code>Importer "outils.agc"</code>.</p></li>
+      <li><span class="num">07</span><h3 data-i18n="nouv.7.t">Exercices corrigés</h3><p data-i18n="nouv.7.p">Tests visibles et cachés, indices progressifs, note sur 20 et compte rendu PDF à rendre au professeur.</p></li>
+      <li><span class="num">08</span><h3 data-i18n="nouv.8.t">Version macOS</h3><p data-i18n="nouv.8.p">Le même langage, les mêmes messages et les mêmes traductions sur Mac Apple Silicon et Intel.</p></li>
+      <li>
+        <span class="num">09</span><h3 data-i18n="nouv.9.t">Vos fichiers ont leur icône</h3>
+        <p data-i18n="nouv.9.p">Algorithmes et exercices se reconnaissent d'un coup d'œil, dans l'Explorateur Windows et dans VS Code.</p>
+        <ul class="explorateur" aria-label="Exemples de fichiers AlgoCraft" data-i18n-attr="aria-label:nouv.9.aria">
+          <li><img src="img/fichier-agc.svg" alt="" width="16" height="16"> V5_Recursivite_Hanoi.agc</li>
+          <li><img src="img/fichier-agc.svg" alt="" width="16" height="16"> V5_Piles_Files_Listes.agc</li>
+          <li><img src="img/fichier-agcexo.svg" alt="" width="16" height="16"> 03_Parentheses_Pile.agcexo</li>
         </ul>
       </li>
     </ul>
   </div>
 </section>
 
-<!-- Trois étapes : section étroite -->
-<section class="section section-etroite" aria-labelledby="titre-etapes">
-  <div class="cadre colonne-texte">
-    <h2 class="surtitre" id="titre-etapes">De l'énoncé au programme</h2>
+<!-- ═══ Étapes ═══ -->
+<section class="section scene grain" aria-labelledby="titre-etapes">
+  <div class="cadre">
+    <header class="section-titre apparait">
+      <p class="surtitre" data-i18n="etapes.surtitre">De l'énoncé au programme</p>
+      <h2 id="titre-etapes" data-i18n="etapes.titre">Trois gestes, <em class="accent">une méthode.</em></h2>
+    </header>
     <ol class="etapes">
-      <li><strong>Écrivez</strong> en pseudo-code français, comme au tableau. L'éditeur complète les blocs et signale les erreurs au fil de la frappe.</li>
-      <li><strong>Comprenez</strong> : exécutez, avancez pas à pas, regardez l'algorigramme et l'évolution de vos tableaux.</li>
-      <li><strong>Passez au code</strong> : comparez avec la traduction en Python, Java ou C, puis partagez-la avec votre classe.</li>
+      <li class="apparait"><h3 data-i18n="etapes.1.t">Écrivez</h3><p data-i18n="etapes.1.p">En pseudo-code, comme au tableau, en français ou en anglais. L'éditeur complète les blocs et signale les erreurs au fil de la frappe.</p></li>
+      <li class="apparait" style="--delai:.1s"><h3 data-i18n="etapes.2.t">Comprenez</h3><p data-i18n="etapes.2.p">Exécutez, avancez pas à pas, regardez la mémoire, l'algorigramme et l'évolution de vos tableaux.</p></li>
+      <li class="apparait" style="--delai:.2s"><h3 data-i18n="etapes.3.t">Passez au code</h3><p data-i18n="etapes.3.p">Comparez avec la traduction en Python, Java ou C, puis partagez-la avec votre classe.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- Exemples : section large -->
-<section id="exemples" class="section section-large">
+<!-- ═══ Exemples ═══ -->
+<section id="exemples" class="section grain">
   <div class="cadre">
-    <header class="section-titre section-titre-ligne">
+    <header class="section-titre section-titre-ligne apparait">
       <div>
-        <p class="surtitre">Exemples</p>
-        <h2>Des algorithmes réels, exécutés et traduits par AlgoCraft.</h2>
+        <p class="surtitre" data-i18n="ex.surtitre">Exemples</p>
+        <h2 data-i18n="ex.titre">Des algorithmes réels, <em class="accent">exécutés et traduits</em> par AlgoCraft.</h2>
       </div>
-      <p class="note">Chaque résultat a été produit par l'application elle-même : sortie de la console, traductions et algorigramme.</p>
+      <p class="note" data-i18n="ex.note">Chaque résultat a été produit par l'application elle-même : console, traductions et algorigramme. Basculez en EN pour voir le code entièrement en anglais, commentaires compris.</p>
     </header>
 
-    <div class="exemples">
-      <div class="ex-liste" id="exListe" role="tablist" aria-label="Choisir un exemple"></div>
+    <div class="exemples apparait">
+      <div class="ex-liste" id="exListe" role="tablist" aria-label="Choisir un exemple" data-i18n-attr="aria-label:ex.choisir"></div>
 
-      <div class="ex-code">
-        <div class="ex-barre">
-          <span class="ex-fichier"><img class="icone-fichier" src="img/fichier-agc.svg" alt="" width="16" height="16"> <span id="exNom">Algorithme.agc</span></span>
-          <div class="bascule" role="group" aria-label="Langue des mots-clés">
+      <div class="ex-code fenetre">
+        <div class="fenetre-barre">
+          <span class="points" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ex-fichier"><img src="img/fichier-agc.svg" alt="" width="14" height="14"> <span id="exNom">Algorithme.agc</span></span>
+          <div class="bascule" role="group" aria-label="Langue du code" data-i18n-attr="aria-label:ex.langueCode">
             <button type="button" aria-pressed="true" data-langue="fr">FR</button><button type="button" aria-pressed="false" data-langue="en">EN</button>
           </div>
         </div>
-        <pre class="listing" id="exCode" role="tabpanel" tabindex="0" aria-label="Code de l'exemple"></pre>
+        <pre class="listing" id="exCode" role="tabpanel" tabindex="0" aria-label="Code de l'exemple" data-i18n-attr="aria-label:ex.codeAria"></pre>
       </div>
 
-      <div class="ex-resultat">
-        <div class="ex-onglets" role="tablist" aria-label="Résultat">
-          <button type="button" role="tab" aria-selected="true" aria-controls="exVue" id="ongletSortie" data-vue="sortie">Console</button>
+      <div class="ex-resultat fenetre">
+        <div class="ex-onglets" role="tablist" aria-label="Résultat" data-i18n-attr="aria-label:ex.resultat">
+          <button type="button" role="tab" aria-selected="true" aria-controls="exVue" id="ongletSortie" data-vue="sortie" data-i18n="ex.console">Console</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="exVue" id="ongletPython" data-vue="python">Python</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="exVue" id="ongletJava" data-vue="java">Java</button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="exVue" id="ongletAlgo" data-vue="algo">Algorigramme</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="exVue" id="ongletAlgo" data-vue="algo" data-i18n="ex.algo">Algorigramme</button>
         </div>
         <div class="ex-vue" id="exVue" role="tabpanel" tabindex="0" aria-labelledby="ongletSortie"></div>
         <div class="ex-pied">
           <span id="exEntrees"></span>
-          <button type="button" class="lien-bouton" id="exCopier">Copier le code</button>
+          <button type="button" class="lien-bouton" id="exCopier" data-i18n="ex.copier">Copier le code</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Télécharger -->
-<section id="telecharger" class="section">
-  <div class="cadre grille">
-    <header class="section-titre">
-      <p class="surtitre">Télécharger</p>
-      <h2>Installez AlgoCraft en une minute.</h2>
-      <p><a class="bouton" id="lienTelechargement" href="https://github.com/Zut17/AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe">Télécharger l'installateur (.exe, 57 Mo)</a></p>
-      <p class="note">Windows 10 ou 11, 64 bits. Version autonome : .NET est inclus.</p>
+<!-- ═══ Télécharger ═══ -->
+<section id="telecharger" class="section scene grain">
+  <div class="cadre">
+    <header class="section-titre apparait">
+      <p class="surtitre" data-i18n="tel.surtitre">Télécharger</p>
+      <h2 data-i18n="tel.titre">Installez AlgoCraft <em class="accent">en une minute.</em></h2>
+      <p data-i18n="tel.chapo">Gratuit, sans compte, sans connexion Internet. Choisissez votre système.</p>
     </header>
-    <div class="telechargement">
-      <h3>Installation</h3>
-      <ol class="numerotee">
-        <li>Lancez <code>Setup_AlgoCraft.exe</code> et suivez l'assistant d'installation.</li>
-        <li>Ouvrez AlgoCraft depuis le menu Démarrer ou le raccourci du Bureau.</li>
-        <li>Appuyez sur <kbd>F1</kbd> pour ouvrir le manuel.</li>
+
+    <div class="plateformes apparait" role="tablist" aria-label="Système" data-i18n-attr="aria-label:tel.systeme">
+      <button type="button" role="tab" id="ongletWindows" aria-controls="osWindows" aria-selected="true" data-os="windows"><svg aria-hidden="true"><use href="#i-windows"/></svg>Windows</button>
+      <button type="button" role="tab" id="ongletMac" aria-controls="osMac" aria-selected="false" data-os="mac"><svg aria-hidden="true"><use href="#i-apple"/></svg>macOS</button>
+      <button type="button" role="tab" id="ongletVscode" aria-controls="osVscode" aria-selected="false" data-os="vscode"><svg aria-hidden="true"><use href="#i-vscode"/></svg><span data-i18n="tel.vscode">Extension VS Code</span></button>
+    </div>
+
+    <!-- Windows -->
+    <div class="panneau-os" id="osWindows" role="tabpanel" aria-labelledby="ongletWindows">
+      <div class="os-carte apparait">
+        <h3 data-i18n="tel.win.t">AlgoCraft pour Windows</h3>
+        <p class="note" data-i18n="tel.win.n">Installateur autonome : .NET 8 est inclus. Version la plus complète (pas-à-pas avec mémoire, exercices, algorigramme).</p>
+        <a class="bouton bouton-clair" id="lienTelechargement" href="https://github.com/Zut17/AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe"><svg aria-hidden="true"><use href="#i-telecharger"/></svg><span data-i18n="tel.win.b">Télécharger l'installateur (.exe, 57 Mo)</span></a>
+        <ul class="config">
+          <li data-i18n="tel.win.c1">Windows 10 ou 11, 64 bits</li>
+          <li data-i18n="tel.win.c2">Environ 200 Mo d'espace disque, écran 1280 × 720 ou plus</li>
+          <li data-i18n="tel.win.c3">SQL Server LocalDB : facultatif (suggestions enregistrées)</li>
+          <li data-i18n="tel.win.c4">Aucune connexion Internet nécessaire</li>
+        </ul>
+      </div>
+      <ol class="pas-a-pas apparait" style="--delai:.1s">
+        <li><h4 data-i18n="tel.win.e1.t">Téléchargez l'installateur</h4><p data-i18n="tel.win.e1.p">Le fichier <code>Setup_AlgoCraft.exe</code> se trouve dans votre dossier Téléchargements.</p></li>
+        <li><h4 data-i18n="tel.win.e2.t">Lancez-le</h4><p data-i18n="tel.win.e2.p">Double-cliquez, choisissez la langue et le dossier, puis cochez si vous le souhaitez le raccourci sur le Bureau et l'association des fichiers <code>.agc</code>.</p></li>
+        <li><h4 data-i18n="tel.win.e3.t">Ouvrez AlgoCraft</h4><p data-i18n="tel.win.e3.p">Depuis le menu Démarrer ou le Bureau. La page d'accueil propose un exemple : appuyez sur <kbd>F5</kbd> pour l'exécuter.</p></li>
+        <li><h4 data-i18n="tel.win.e4.t">Consultez le manuel</h4><p data-i18n="tel.win.e4.p"><kbd>F1</kbd> ouvre le manuel complet, livré avec l'application et disponible hors ligne.</p></li>
+        <li>
+          <h4 data-i18n="tel.win.e5.t">Message « Windows a protégé votre ordinateur » ?</h4>
+          <p data-i18n="tel.win.e5.p">L'application n'est pas signée par un éditeur payant. Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+        </li>
       </ol>
-      <p class="note">Windows peut afficher « Windows a protégé votre ordinateur » pour une application non signée : cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+    </div>
 
-      <h3>Autres plateformes et outils</h3>
-      <ul class="simple">
-        <li><strong>macOS (bêta)</strong> : éditeur, exécution, vérification et traduction, sur Mac Intel et Apple Silicon. À compiler depuis le dossier <code>AlgoCraft.Mac</code> du <a href="https://github.com/Zut17/AlgoCraft">dépôt GitHub</a>.</li>
-        <li><strong>Extension VS Code</strong> : coloration, extraits et icônes des fichiers <code>.agc</code> et <code>.agcexo</code>. <a href="telechargements/algocraft-5.0.0.vsix" download>Télécharger algocraft-5.0.0.vsix</a>, puis <code>code --install-extension algocraft-5.0.0.vsix</code>.</li>
-      </ul>
+    <!-- macOS -->
+    <div class="panneau-os" id="osMac" role="tabpanel" aria-labelledby="ongletMac" hidden>
+      <div class="os-carte">
+        <h3 data-i18n="tel.mac.t">AlgoCraft pour macOS</h3>
+        <p class="note" data-i18n="tel.mac.n">Éditeur, vérification en direct, exécution, console, onglet Graphique, traduction en 6 langages, exemples et modèles. Même cœur que la version Windows.</p>
+        <a class="bouton bouton-clair" id="lienMacArm" href="https://github.com/Zut17/AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-arm64.zip"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-i18n="tel.mac.b1">Apple Silicon (M1, M2, M3…)</span></a>
+        <a class="bouton bouton-contour" id="lienMacIntel" href="https://github.com/Zut17/AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-x64.zip"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-i18n="tel.mac.b2">Mac Intel</span></a>
+        <ul class="config">
+          <li data-i18n="tel.mac.c1">macOS 11 Big Sur ou plus récent</li>
+          <li data-i18n="tel.mac.c2">Puce Apple Silicon ou processeur Intel 64 bits</li>
+          <li data-i18n="tel.mac.c3">Environ 150 Mo d'espace disque</li>
+          <li data-i18n="tel.mac.c4">Quel modèle ? Menu  › À propos de ce Mac : « Puce Apple M… » = Apple Silicon, « Processeur Intel » = Intel</li>
+        </ul>
+      </div>
+      <ol class="pas-a-pas">
+        <li><h4 data-i18n="tel.mac.e1.t">Téléchargez l'archive</h4><p data-i18n="tel.mac.e1.p">Choisissez la version qui correspond à votre Mac. Safari décompresse le <code>.zip</code> tout seul ; sinon, double-cliquez dessus dans le Finder.</p></li>
+        <li><h4 data-i18n="tel.mac.e2.t">Placez l'application dans Applications</h4><p data-i18n="tel.mac.e2.p">Glissez <code>AlgoCraft.app</code> du dossier Téléchargements vers le dossier <strong>Applications</strong> du Finder.</p></li>
+        <li><h4 data-i18n="tel.mac.e3.t">Premier lancement : clic droit › Ouvrir</h4><p data-i18n="tel.mac.e3.p">L'application n'est pas notariée par Apple. Faites un <strong>clic droit</strong> (ou Ctrl + clic) sur AlgoCraft, choisissez <strong>Ouvrir</strong>, puis confirmez <strong>Ouvrir</strong>. Les fois suivantes, un double-clic suffit.</p></li>
+        <li><h4 data-i18n="tel.mac.e4.t">Bloqué malgré tout ?</h4><p data-i18n="tel.mac.e4.p">Ouvrez <strong>Réglages Système › Confidentialité et sécurité</strong>, descendez jusqu'au message sur AlgoCraft et cliquez sur <strong>Ouvrir quand même</strong>. Si macOS dit que l'application « est endommagée », lancez dans le Terminal :</p><pre class="terminal">xattr -dr com.apple.quarantine /Applications/AlgoCraft.app</pre></li>
+        <li><h4 data-i18n="tel.mac.e5.t">Pour les curieux : compiler soi-même</h4><p data-i18n="tel.mac.e5.p">Avec le SDK .NET 8, depuis le <a href="https://github.com/Zut17/AlgoCraft">dépôt GitHub</a> :</p><pre class="terminal">dotnet run --project AlgoCraft.Mac
+./AlgoCraft.Mac/macOS/publier-mac.sh</pre></li>
+      </ol>
+    </div>
 
-      <h3>Configuration</h3>
-      <ul class="simple">
-        <li>Windows 10 ou 11, 64 bits</li>
-        <li>Environ 200 Mo d'espace disque</li>
-        <li>SQL Server LocalDB : facultatif (suggestions enregistrées)</li>
-        <li>Aucune connexion Internet nécessaire</li>
-      </ul>
+    <!-- VS Code -->
+    <div class="panneau-os" id="osVscode" role="tabpanel" aria-labelledby="ongletVscode" hidden>
+      <div class="os-carte">
+        <h3 data-i18n="tel.vs.t">Extension VS Code</h3>
+        <p class="note" data-i18n="tel.vs.n">Coloration syntaxique, extraits de code et icônes des fichiers <code>.agc</code> et <code>.agcexo</code> dans Visual Studio Code (Windows, macOS, Linux).</p>
+        <a class="bouton bouton-clair" href="telechargements/algocraft-5.0.0.vsix" download><svg aria-hidden="true"><use href="#i-telecharger"/></svg><span data-i18n="tel.vs.b">Télécharger algocraft-5.0.0.vsix</span></a>
+      </div>
+      <ol class="pas-a-pas">
+        <li><h4 data-i18n="tel.vs.e1.t">Téléchargez le fichier .vsix</h4><p data-i18n="tel.vs.e1.p">Une douzaine de kilo-octets, sans dépendance.</p></li>
+        <li><h4 data-i18n="tel.vs.e2.t">Installez-le</h4><p data-i18n="tel.vs.e2.p">Dans VS Code : <strong>Extensions › ⋯ › Installer à partir de VSIX…</strong>, ou dans un terminal :</p><pre class="terminal">code --install-extension algocraft-5.0.0.vsix</pre></li>
+        <li><h4 data-i18n="tel.vs.e3.t">Ouvrez un fichier .agc</h4><p data-i18n="tel.vs.e3.p">La coloration et les icônes s'appliquent tout de suite ; tapez <code>si</code>, <code>pour</code> ou <code>fonction</code> pour les extraits.</p></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<!-- Équipe : liste typographique -->
-<section id="equipe" class="section section-teinte">
-  <div class="cadre grille">
-    <header class="section-titre">
-      <p class="surtitre">L'équipe</p>
-      <h2>Un projet étudiant, conçu sur trois ans.</h2>
-      <p>Ce logiciel a été conçu et développé pendant 3 ans par les étudiants de CDWFS et TIPDA dans le cadre du cours de Programmation Multicouches sous .NET, dispensé par leur enseignant.</p>
+<!-- ═══ Équipe ═══ -->
+<section id="equipe" class="section grain">
+  <div class="cadre">
+    <header class="section-titre apparait">
+      <p class="surtitre" data-i18n="eq.surtitre">L'équipe</p>
+      <h2 data-i18n="eq.titre">Un projet étudiant, <em class="accent">conçu sur trois ans.</em></h2>
+      <p data-i18n="eq.chapo">Ce logiciel a été conçu et développé pendant 3 ans par les étudiants de CDWFS et TIPDA dans le cadre du cours de Programmation Multicouches sous .NET, dispensé par leur enseignant.</p>
     </header>
-    <div class="equipe">
-      <div class="groupe">
-        <h3>Enseignant responsable</h3>
-        <ul><li>M. NDJE MAN</li></ul>
+
+    <!-- Photo de groupe : déposer img/equipe/groupe.jpg (paysage, 2100 × 900 px conseillé) -->
+    <figure class="photo-groupe apparait">
+      <img data-photo src="img/equipe/groupe.jpg" alt="L'équipe AlgoCraft" data-i18n-attr="alt:eq.groupeAlt" loading="lazy" width="2100" height="900">
+      <div class="photo-vide" aria-hidden="true">
+        <strong data-i18n="eq.groupeVide">Notre photo de groupe arrive bientôt.</strong>
+        <span><code>img/equipe/groupe.jpg</code></span>
       </div>
-      <div class="groupe">
-        <h3>TI-PAM<span>promotion 2024 – 2026</span> - CDWFS<span>promotion 2026 – 2027</span></h3>
-        <ul>
-          <li>BANGFOFACK BRYAND RAYOL</li>
-          <li>EKO YANNICK LOUIS PHILIPPE</li>
-          <li>NGAMKAM KAMGANG LINDSAY</li>
-          <li>TAYOUO YAN COLING</li>
-          <li>ZUTEU HENRY WILLIAM</li>
-        </ul>
-      </div>
-      <div class="groupe">
-        <h3>TIPDA-2 <span>promotion 2025 – 2027</span></h3>
-        <ul>
-          <li>ESSOME NGWETHE ESPOIR</li>
-          <li>KAMDEM FOTSO ALAN</li>
-          <li>MEKUEKO WILFRIED</li>
-          <li>NGOUNGA MOUNPOU FARIDA</li>
-          <li>OBIOYO BOULOU ROSALIE</li>
-        </ul>
-      </div>
+      <figcaption data-i18n="eq.groupeLegende">L'équipe AlgoCraft · CDWFS et TIPDA</figcaption>
+    </figure>
+
+    <div class="groupe-titre apparait"><h3 data-i18n="eq.ens">Enseignant responsable</h3><span data-i18n="eq.cours">Programmation Multicouches sous .NET</span></div>
+    <ul class="membres apparait">
+      <li class="membre membre-enseignant"><figure><div class="photo"><img data-photo src="img/equipe/ndje-man.jpg" alt="M. NDJE MAN" loading="lazy" width="800" height="500"><span class="initiales" aria-hidden="true">NM</span></div><figcaption><strong>M. NDJE MAN</strong><span data-i18n="eq.roleEns">Enseignant, encadrement du projet</span></figcaption></figure></li>
+    </ul>
+
+    <div class="groupe-titre apparait"><h3>TI-PAM · CDWFS</h3><span data-i18n="eq.promo1">Promotions 2024 – 2026 et 2026 – 2027</span></div>
+    <ul class="membres apparait">
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/bangfofack-bryand-rayol.jpg" alt="BANGFOFACK BRYAND RAYOL" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">BR</span></div><figcaption><strong>BANGFOFACK BRYAND RAYOL</strong><span>TI-PAM · CDWFS</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/eko-yannick-louis-philippe.jpg" alt="EKO YANNICK LOUIS PHILIPPE" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">EY</span></div><figcaption><strong>EKO YANNICK LOUIS PHILIPPE</strong><span>TI-PAM · CDWFS</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/ngamkam-kamgang-lindsay.jpg" alt="NGAMKAM KAMGANG LINDSAY" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">NL</span></div><figcaption><strong>NGAMKAM KAMGANG LINDSAY</strong><span>TI-PAM · CDWFS</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/tayouo-yan-coling.jpg" alt="TAYOUO YAN COLING" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">TY</span></div><figcaption><strong>TAYOUO YAN COLING</strong><span>TI-PAM · CDWFS</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/zuteu-henry-william.jpg" alt="ZUTEU HENRY WILLIAM" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">ZH</span></div><figcaption><strong>ZUTEU HENRY WILLIAM</strong><span>TI-PAM · CDWFS</span></figcaption></figure></li>
+    </ul>
+
+    <div class="groupe-titre apparait"><h3>TIPDA-2</h3><span data-i18n="eq.promo2">Promotion 2025 – 2027</span></div>
+    <ul class="membres apparait">
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/essome-ngwethe-espoir.jpg" alt="ESSOME NGWETHE ESPOIR" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">EE</span></div><figcaption><strong>ESSOME NGWETHE ESPOIR</strong><span>TIPDA-2</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/kamdem-fotso-alan.jpg" alt="KAMDEM FOTSO ALAN" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">KA</span></div><figcaption><strong>KAMDEM FOTSO ALAN</strong><span>TIPDA-2</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/mekueko-wilfried.jpg" alt="MEKUEKO WILFRIED" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">MW</span></div><figcaption><strong>MEKUEKO WILFRIED</strong><span>TIPDA-2</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/ngounga-mounpou-farida.jpg" alt="NGOUNGA MOUNPOU FARIDA" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">NF</span></div><figcaption><strong>NGOUNGA MOUNPOU FARIDA</strong><span>TIPDA-2</span></figcaption></figure></li>
+      <li class="membre"><figure><div class="photo"><img data-photo src="img/equipe/obioyo-boulou-rosalie.jpg" alt="OBIOYO BOULOU ROSALIE" loading="lazy" width="800" height="1000"><span class="initiales" aria-hidden="true">OR</span></div><figcaption><strong>OBIOYO BOULOU ROSALIE</strong><span>TIPDA-2</span></figcaption></figure></li>
+    </ul>
+    <p class="aide-photos" data-i18n="eq.aide">Les photos s'affichent dès qu'elles sont déposées dans <code>img/equipe/</code> (noms de fichiers : voir <code>img/equipe/LISEZMOI.txt</code>) ; en attendant, les initiales les remplacent.</p>
+  </div>
+</section>
+
+<!-- ═══ Questions fréquentes ═══ -->
+<section class="section section-teinte grain" id="faq">
+  <div class="cadre faq-grille">
+    <header class="section-titre apparait">
+      <p class="surtitre" data-i18n="faq.surtitre">Questions fréquentes</p>
+      <h2 data-i18n="faq.titre">Bon <em class="accent">à savoir.</em></h2>
+      <p data-i18n="faq.chapo">Une autre question ? Le <a href="manuel.html" class="lien-manuel">manuel</a> répond à presque tout, et l'équipe au reste.</p>
+    </header>
+    <div class="faq apparait">
+      <details><summary data-i18n="faq.1.q">Faut-il une connexion Internet ?</summary><p data-i18n="faq.1.r">Non : l'édition, l'exécution, la traduction et l'algorigramme fonctionnent entièrement hors ligne. Internet ne sert qu'au partage, aux mises à jour et aux liens vers ce site.</p></details>
+      <details><summary data-i18n="faq.2.q">Quelle syntaxe de pseudo-code est acceptée ?</summary><p data-i18n="faq.2.r">La syntaxe française classique (Algorithme, Variables, Debut, Fin, Si… Alors, Pour… allant de… à, TantQue, Répéter… Jusqu'à, Fonction, Procedure, Structure), plus les listes, piles et files. Majuscules et accents sont ignorés, et les mots-clés anglais (If, For, While…) sont aussi acceptés.</p></details>
+      <details><summary data-i18n="faq.3.q">Comment voir la différence entre passage par valeur et par référence ?</summary><p data-i18n="faq.3.r">Lancez le pas-à-pas (F10) et ouvrez l'onglet Mémoire : chaque appel de routine ajoute un cadre ; un paramètre par valeur est marqué « copie », un paramètre E/S affiche une flèche vers la variable de l'appelant.</p></details>
+      <details><summary data-i18n="faq.4.q">Le code traduit est-il vraiment exécutable ?</summary><p data-i18n="faq.4.r">Oui : AlgoCraft génère un programme complet (déclarations, lectures au clavier, fonctions) que l'on peut compiler ou lancer directement. Chaque traduction est vérifiée par des tests automatiques qui la compilent et l'exécutent.</p></details>
+      <details><summary data-i18n="faq.5.q">Fonctionne-t-il sur macOS ?</summary><p data-i18n="faq.5.r">Oui : AlgoCraft pour macOS reprend l'éditeur, la vérification, l'exécution et la traduction, sur Mac Apple Silicon et Intel (macOS 11 ou plus). La version Windows reste la plus complète (pas-à-pas avec mémoire, exercices, algorigramme). Voir l'onglet macOS de la section Télécharger.</p></details>
+      <details><summary data-i18n="faq.6.q">Comment créer des exercices pour ma classe ?</summary><p data-i18n="faq.6.r">Un exercice est un fichier texte .agcexo : un titre, un énoncé, des indices, des tests visibles et des tests cachés. AlgoCraft corrige le code de l'élève, donne une note sur 20 et produit un compte rendu PDF.</p></details>
+      <details><summary data-i18n="faq.7.q">Mes fichiers sont-ils envoyés sur Internet ?</summary><p data-i18n="faq.7.r">Non. Tout fonctionne hors ligne ; le partage n'a lieu que lorsque vous cliquez sur un bouton de partage.</p></details>
+      <details><summary data-i18n="faq.8.q">L'interface existe-t-elle en anglais ?</summary><p data-i18n="faq.8.r">Oui : menu Langue › English. Menus, messages d'erreur, autocomplétion, exemples (commentaires compris) et manuel passent en anglais, sur Windows comme sur Mac.</p></details>
     </div>
   </div>
 </section>
 
-<!-- Questions fréquentes : section étroite -->
-<section class="section section-etroite">
-  <div class="cadre colonne-texte">
-    <p class="surtitre">Questions fréquentes</p>
-    <h2>Bon à savoir</h2>
-    <details><summary>Faut-il une connexion Internet ?</summary><p>Non : l'édition, l'exécution, la traduction et l'algorigramme fonctionnent entièrement hors ligne. Internet ne sert qu'au partage et aux liens vers ce site.</p></details>
-    <details><summary>Quelle syntaxe de pseudo-code est acceptée ?</summary><p>La syntaxe française classique (Algorithme, Variables, Debut, Fin, Si… Alors, Pour… allant de… à, TantQue, Répéter… Jusqu'à, Fonction, Procedure, Structure), plus les listes, piles et files. Majuscules et accents sont ignorés, et les mots-clés anglais sont aussi acceptés.</p></details>
-    <details><summary>Comment voir la différence entre passage par valeur et par référence ?</summary><p>Lancez le pas-à-pas (F10) et ouvrez l'onglet Mémoire : chaque appel de routine ajoute un cadre ; un paramètre par valeur est marqué « copie », un paramètre E/S affiche une flèche vers la variable de l'appelant.</p></details>
-    <details><summary>Le code traduit est-il vraiment exécutable ?</summary><p>Oui : AlgoCraft génère un programme complet (déclarations, lectures au clavier, fonctions) que l'on peut compiler ou lancer directement. Chaque traduction est vérifiée par des tests automatiques qui la compilent et l'exécutent.</p></details>
-    <details><summary>Fonctionne-t-il sur macOS ?</summary><p>Oui, en version bêta : AlgoCraft pour macOS reprend l'éditeur, l'exécution, la vérification et la traduction. La version Windows reste la plus complète (pas-à-pas avec mémoire, exercices, algorigramme).</p></details>
-    <details><summary>Comment créer des exercices pour ma classe ?</summary><p>Un exercice est un fichier texte .agcexo : un titre, un énoncé, des indices, des tests visibles et des tests cachés. AlgoCraft corrige le code de l'élève, donne une note sur 20 et produit un compte rendu PDF.</p></details>
-    <details><summary>Mes fichiers sont-ils envoyés sur Internet ?</summary><p>Non. Tout fonctionne hors ligne ; le partage n'a lieu que lorsque vous cliquez sur un bouton de partage.</p></details>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="section">
-  <div class="cadre grille">
-    <header class="section-titre">
-      <p class="surtitre">Contact</p>
-      <h2>Une question, un bug, une idée ?</h2>
-      <p>Le message part sur WhatsApp, déjà rédigé : vous n'avez plus qu'à l'envoyer. Pour un problème, joignez le code de l'algorithme concerné.</p>
+<!-- ═══ Contact ═══ -->
+<section id="contact" class="section scene grain">
+  <div class="cadre contact-grille">
+    <header class="section-titre apparait">
+      <p class="surtitre" data-i18n="contact.surtitre">Contact</p>
+      <h2 data-i18n="contact.titre">Une question, un bug, <em class="accent">une idée ?</em></h2>
+      <p data-i18n="contact.chapo">Le message part sur WhatsApp, déjà rédigé : vous n'avez plus qu'à l'envoyer. Pour un problème, joignez le code de l'algorithme concerné.</p>
+      <ul class="contact-liens">
+        <li><a href="https://github.com/Zut17/AlgoCraft/issues"><svg aria-hidden="true"><use href="#i-github"/></svg><span data-i18n="contact.github">Signaler un problème sur GitHub</span></a></li>
+        <li><a href="manuel.html" class="lien-manuel"><svg aria-hidden="true"><use href="#i-livre"/></svg><span data-i18n="contact.manuel">Lire le manuel d'utilisation</span></a></li>
+      </ul>
     </header>
-    <form id="formContact" class="formulaire" novalidate>
+    <form id="formContact" class="formulaire apparait" novalidate>
       <div class="deux">
-        <label>Nom<input name="nom" required autocomplete="name"></label>
-        <label>E-mail <span class="facultatif">(facultatif)</span><input name="email" type="email" autocomplete="email"></label>
+        <label><span data-i18n="form.nom">Nom</span><input name="nom" required autocomplete="name"></label>
+        <label><span><span data-i18n="form.email">E-mail</span> <span class="facultatif" data-i18n="form.facultatif">(facultatif)</span></span><input name="email" type="email" autocomplete="email"></label>
       </div>
-      <label>Sujet
+      <label><span data-i18n="form.sujet">Sujet</span>
         <select name="sujet">
-          <option>Question</option><option>Signaler un problème</option><option>Suggestion</option><option>Enseignant</option><option>Autre</option>
+          <option value="Question" data-i18n="form.s1">Question</option>
+          <option value="Signaler un problème" data-i18n="form.s2">Signaler un problème</option>
+          <option value="Suggestion" data-i18n="form.s3">Suggestion</option>
+          <option value="Enseignant" data-i18n="form.s4">Enseignant</option>
+          <option value="Autre" data-i18n="form.s5">Autre</option>
         </select>
       </label>
-      <label>Message<textarea name="message" rows="6" required></textarea></label>
+      <label><span data-i18n="form.message">Message</span><textarea name="message" rows="6" required></textarea></label>
       <input type="text" name="_gotcha" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p><button class="bouton" type="submit" id="btnEnvoyer">Envoyer le message</button></p>
+      <p style="margin:0"><button class="bouton bouton-clair" type="submit" id="btnEnvoyer"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span id="texteEnvoyer" data-i18n="form.envoyer">Envoyer le message</span></button></p>
       <p class="statut" id="statutContact" role="status"></p>
     </form>
   </div>
 </section>
 </main>
 
-<footer class="pied">
-  <div class="cadre pied-int">
-    <p><span class="marque">AlgoCraft</span><br>Éditeur pédagogique de pseudo-code algorithmique.</p>
-    <nav aria-label="Liens du pied de page">
-      <a href="#fonctionnalites">Fonctionnalités</a>
-      <a href="#nouveautes">Nouveautés</a>
-      <a href="#exemples">Exemples</a>
-      <a href="#telecharger">Télécharger</a>
-      <a href="manuel.html">Manuel</a>
-      <a href="manuel.html#raccourcis">Raccourcis</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <p class="copyright">© <span id="annee">2026</span> AlgoCraft · CDWFS et TIPDA</p>
+<footer class="pied grain">
+  <div class="cadre">
+    <p class="pied-grand" aria-hidden="true">AlgoCraft</p>
+    <div class="pied-int">
+      <div>
+        <a class="marque" href="#accueil" style="color:var(--beige)"><span class="marque-logo" aria-hidden="true">AC</span>AlgoCraft</a>
+        <p style="margin-top:16px;max-width:320px" data-i18n="pied.desc">Éditeur pédagogique de pseudo-code algorithmique, pour Windows et macOS.</p>
+      </div>
+      <nav aria-label="Produit" data-i18n-attr="aria-label:pied.produit">
+        <h4 data-i18n="pied.produit">Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites" data-i18n="nav.fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#nouveautes" data-i18n="nav.nouveautes">Nouveautés</a></li>
+          <li><a href="#exemples" data-i18n="nav.exemples">Exemples</a></li>
+          <li><a href="#telecharger" data-i18n="nav.telecharger">Télécharger</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Aide" data-i18n-attr="aria-label:pied.aide">
+        <h4 data-i18n="pied.aide">Aide</h4>
+        <ul>
+          <li><a href="manuel.html" class="lien-manuel" data-i18n="nav.manuel">Manuel</a></li>
+          <li><a href="manuel.html#raccourcis" class="lien-manuel" data-ancre="raccourcis" data-i18n="pied.raccourcis">Raccourcis clavier</a></li>
+          <li><a href="manuel.html#installation" class="lien-manuel" data-ancre="installation" data-i18n="pied.install">Installation</a></li>
+          <li><a href="#faq" data-i18n="pied.faq">Questions fréquentes</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Projet" data-i18n-attr="aria-label:pied.projet">
+        <h4 data-i18n="pied.projet">Projet</h4>
+        <ul>
+          <li><a href="#equipe" data-i18n="nav.equipe">Équipe</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="https://github.com/Zut17/AlgoCraft">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright"><span>© <span id="annee">2026</span> AlgoCraft · CDWFS &amp; TIPDA</span><span data-i18n="pied.fait">Projet pédagogique et gratuit.</span></p>
   </div>
 </footer>
 
-<script src="js/config.js?v=5" defer></script>
-<script src="js/exemples.js?v=5" defer></script>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/config.js?v=53" defer></script>
+<script src="js/i18n.js?v=53" defer></script>
+<script src="js/exemples.js?v=53" defer></script>
+<script src="js/exemples-en.js?v=53" defer></script>
+<script src="js/main.js?v=53" defer></script>
 </body>
 </html>

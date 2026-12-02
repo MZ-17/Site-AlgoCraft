@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgoCraft 5.0 User Manual — Windows and macOS installation, pseudocode, step by step, exercises</title>
+<meta name="description" content="The complete AlgoCraft manual: installation on Windows and macOS, pseudocode syntax, lists, stacks and queues, files, Import, step-by-step execution with memory, auto-graded exercises, translation and keyboard shortcuts.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://algocraft-wheat.vercel.app/manual">
+<link rel="alternate" hreflang="fr" href="https://algocraft-wheat.vercel.app/manuel">
+<link rel="alternate" hreflang="en" href="https://algocraft-wheat.vercel.app/manual">
+<meta name="theme-color" content="#0f0e0c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AlgoCraft">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AlgoCraft 5.0 User Manual">
+<meta property="og:description" content="Windows and macOS installation, pseudocode syntax, stepping with memory, auto-graded exercises, translation and shortcuts.">
+<meta property="og:url" content="https://algocraft-wheat.vercel.app/manual">
+<meta property="og:image" content="https://algocraft-wheat.vercel.app/img/og-algocraft.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&amp;family=JetBrains+Mono:wght@400;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/manuel.css?v=53">
+</head>
+<body>
+<div class="progression" aria-hidden="true"><span></span></div>
+<div class="page">
+<nav class="sommaire" aria-label="Contents">
+  <div class="tete-nav">
+    <a class="logo" href="https://algocraft-wheat.vercel.app/?lang=en"><span class="icone" aria-hidden="true">AC</span>AlgoCraft</a>
+    <button class="bouton-sommaire" type="button" aria-expanded="false">Contents</button>
+  </div>
+  <div class="sous-logo">User manual · version 5.0</div>
+  <div class="outils-nav">
+    <span class="langue" role="group" aria-label="Language"><a href="manuel.html" hreflang="fr" lang="fr">FR</a><span aria-current="page" lang="en">EN</span></span>
+    <a class="retour-site" href="https://algocraft-wheat.vercel.app/?lang=en">← AlgoCraft website</a>
+  </div>
+  <input id="filtre" type="search" placeholder="Search the manual…" aria-label="Search the manual">
+  <ol id="sommaire">
+    <li><a href="#version5">★ New in version 5</a></li>
+    <li class="titre-groupe" aria-hidden="true">Getting started</li>
+    <li><a href="#presentation">Overview</a></li>
+    <li><a href="#installation">Installation</a>
+      <ol><li><a href="#config">System requirements</a></li><li><a href="#install-windows">On Windows</a></li><li><a href="#install-mac">On macOS</a></li><li><a href="#install-vscode">VS Code extension</a></li><li><a href="#demarrage">First launch</a></li><li><a href="#desinstaller">Uninstalling</a></li></ol></li>
+    <li><a href="#premiers-pas">First steps (beginners)</a></li>
+    <li class="titre-groupe" aria-hidden="true">The application</li>
+    <li><a href="#interface">The interface</a>
+      <ol><li><a href="#menus">Menus and toolbar</a></li><li><a href="#lateral">Side bar</a></li><li><a href="#panneau-bas">Bottom panel</a></li><li><a href="#barre-etat">Status bar</a></li></ol></li>
+    <li><a href="#fichiers">Files and projects</a></li>
+    <li><a href="#editeur">The code editor</a>
+      <ol><li><a href="#autocompletion">Autocompletion</a></li><li><a href="#edition">Editing tools</a></li><li><a href="#vscode">VS Code features</a></li><li><a href="#verification">Live checking</a></li><li><a href="#corrections">Quick fixes</a></li></ol></li>
+    <li class="titre-groupe" aria-hidden="true">The language</li>
+    <li><a href="#langage">The algorithmic language</a>
+      <ol><li><a href="#structure">Structure</a></li><li><a href="#types">Types</a></li><li><a href="#instructions">Statements</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#boucles">Loops</a></li><li><a href="#tableaux">Arrays</a></li><li><a href="#structures">Structs</a></li><li><a href="#routines">Functions and procedures</a></li><li><a href="#modes">Parameter modes</a></li><li><a href="#collections">Lists, stacks, queues</a></li><li><a href="#fichiers-texte">Text files</a></li><li><a href="#importer">Import</a></li><li><a href="#operateurs">Operators</a></li><li><a href="#integrees">Built-in functions</a></li><li><a href="#anglais">French and English keywords</a></li></ol></li>
+    <li><a href="#dictionnaire">Keyword dictionary</a></li>
+    <li class="titre-groupe" aria-hidden="true">Run and understand</li>
+    <li><a href="#execution">Running an algorithm</a>
+      <ol><li><a href="#console">Console and input</a></li><li><a href="#points-arret">Breakpoints</a></li><li><a href="#pasapas">Step by step</a></li><li><a href="#onglets-pas">Memory, arrays, calls</a></li><li><a href="#problemes">Problems</a></li><li><a href="#variables">Variables</a></li></ol></li>
+    <li><a href="#exercices">Auto-graded exercises</a></li>
+    <li><a href="#traduction">Translation</a></li>
+    <li><a href="#algorigramme">Flowchart</a></li>
+    <li><a href="#visualisation">Array visualization</a></li>
+    <li><a href="#partage">Sharing code</a></li>
+    <li><a href="#exemples">Built-in examples</a></li>
+    <li class="titre-groupe" aria-hidden="true">Reference</li>
+    <li><a href="#mac">AlgoCraft on macOS</a></li>
+    <li><a href="#personnaliser">Themes, language, preferences</a></li>
+    <li><a href="#raccourcis">Keyboard shortcuts</a></li>
+    <li><a href="#erreurs">Error messages</a></li>
+    <li><a href="#depannage">FAQ</a></li>
+    <li><a href="#glossaire">Glossary</a></li>
+    <li><a href="#apropos">About</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="titre">
+  <p class="surtitre">User manual · AlgoCraft 5.0</p>
+  <h1>Everything you need to know, <em>section by section.</em></h1>
+  <p>Install AlgoCraft on Windows or Mac, then write, run, understand and translate pseudocode algorithms: this manual covers every feature of version 5, with examples ready to copy.</p>
+  <div class="reperes">
+    <a href="#installation">Install</a>
+    <a href="#premiers-pas">First algorithm</a>
+    <a href="#langage">The language</a>
+    <a href="#raccourcis">Shortcuts</a>
+  </div>
+</header>
+
+<div class="note"><b>About the examples in this manual</b> AlgoCraft accepts French and English keywords and you can mix them. The examples below use the English keywords (<code>Algorithm</code>, <code>If … Then</code>, <code>For … from … to</code>…). <b>Edit › Keywords in French</b> converts any algorithm in one click, and the <a href="manuel.html">French manual</a> shows the French spelling.</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="version5">
+<h2><span class="num">★</span>New in version 5</h2>
+<h3>Lists, stacks and queues</h3>
+<p>Unlike an array, a list starts empty and grows while the algorithm runs.</p>
+<pre><code><span class="kw">Variables</span>
+    l : <span class="ty">list of integer</span>       <span class="cm">// Append, Insert, RemoveAt, Clear, l[i], Find</span>
+    p : <span class="ty">stack of string</span>       <span class="cm">// Push, Pop, Peek: last in, first out</span>
+    f : <span class="ty">queue of Client</span>       <span class="cm">// Enqueue, Dequeue, Front: first in, first out</span></code></pre>
+<p><code>IsEmpty(x)</code> and <code>Length(x)</code> work on all three; <code>For Each e In l Do</code> walks through a list. Passed by value, a list is copied; passed as <code>E/S</code> (in/out), the routine changes the caller's list. (C has no variable-size array, so the C translation refuses lists with an explanation.)</p>
+<h3>Text files</h3>
+<p><code>WriteFile(name, text)</code>, <code>AppendFile(name, text)</code>, <code>ReadFile(name)</code>, <code>ReadLines(name)</code> and <code>FileExists(name)</code> work in the algorithm's folder (save it first). Only <code>.txt .csv .dat .json .md .log</code> files are allowed; paths such as <code>..</code> or <code>C:\</code> are refused.</p>
+<h3>Importing another file</h3>
+<p><code>Import "tools.agc"</code>, at the top, adds the structs, constants, functions and procedures of that file (same folder). Circular imports are detected.</p>
+<h3>Step by step: memory, arrays, calls, going back</h3>
+<ul>
+<li><b>Memory</b>: one frame per call; a by-value parameter is labelled “copy”, an <code>E/S</code> parameter shows an arrow “→ x” to the original.</li>
+<li><b>Arrays</b>: the cell being read lights up in blue, the cell being written in orange.</li>
+<li><b>Calls</b>: the call tree, with arguments and results (recursion).</li>
+<li><b>Back</b> (<kbd>Shift</kbd>+<kbd>F10</kbd>): returns to the previous step by replaying the algorithm with the same inputs (disabled if the algorithm writes to files).</li>
+</ul>
+<h3>Auto-graded exercises (.agcexo)</h3>
+<p><b>File › Exercises…</b>: statement, hints one at a time, grading of the code in the active tab (<kbd>F5</kbd>), a mark out of 20 and a PDF report. An exercise is a text file:</p>
+<pre><code>Title : Factorial
+Statement :
+  Write a function Factorial(n)…
+Hint : A result variable starts at 1.
+Requires : Fonction, Pour
+Test : 5 =&gt; 5! = 120
+Hidden test : 0 =&gt; 0! = 1
+Template :
+Algorithm Factorial
+…</code></pre>
+<h3>A VS Code-style editor</h3>
+<ul>
+<li><kbd>Ctrl</kbd>+<kbd>F</kbd>: floating search box at the top right (Aa match case, ab whole word, .* regular expression, “3 of 12”); <kbd>Ctrl</kbd>+<kbd>H</kbd> to replace.</li>
+<li><kbd>Shift</kbd>+<kbd>F12</kbd>: all references to a variable or a function.</li>
+<li><b>View › Minimap</b>, <b>Edit › Format on save</b>.</li>
+<li>Double-click a shape of the flowchart: the cursor jumps to the matching line.</li>
+</ul>
+<h3>File icons and VS Code extension</h3>
+<p><code>.agc</code> and <code>.agcexo</code> files have their own icon in Windows Explorer; the VS Code extension (<code>algocraft-5.0.0.vsix</code>) adds highlighting, snippets and the same icons in VS Code.</p>
+<h3>macOS version</h3>
+<p>A native Mac application shares the same core: same language, same messages, same translations. See <a href="#install-mac">Installing on macOS</a> and <a href="#mac">AlgoCraft on macOS</a>.</p>
+<h3>Reporting a problem</h3>
+<p><b>Help › Report a problem…</b> (or the button offered after an error) prepares a report and opens a pre-filled GitHub issue, which you review before sending. The algorithm's code is never attached.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="presentation">
+<h2><span class="num">1</span>Overview</h2>
+<p><b>AlgoCraft</b> is a teaching editor for algorithms. You write algorithms in <b>pseudocode</b> (“Algorithm… Variables… Begin… End”, or the French “Algorithme… Debut… Fin”), as in class, and then you can:</p>
+<ul>
+  <li><b>run them</b> immediately, typing values into the console;</li>
+  <li><b>follow them step by step</b>, watching every variable and the memory of every call;</li>
+  <li><b>check them</b>: errors are underlined as you type, with an explanation and an example of the fix;</li>
+  <li><b>translate them</b> automatically into Python, C, C++, C#, Java or JavaScript;</li>
+  <li><b>draw them</b> as a flowchart that can be exported as an image;</li>
+  <li><b>visualize arrays</b> cell by cell during execution;</li>
+  <li><b>practise</b> with auto-graded exercises;</li>
+  <li><b>share them</b> (code or translation) by WhatsApp, Telegram, e-mail or file.</li>
+</ul>
+<p>AlgoCraft comes in two versions sharing the <b>same core</b> (language, error messages, interpreter and translators): an algorithm runs and translates exactly the same way on both systems.</p>
+<table>
+  <tr><th>Feature</th><th>Windows</th><th>macOS</th></tr>
+  <tr><td>Editor with highlighting, live checking, Problems panel</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Execution, console with input, Graphics tab</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Live translation (6 languages), copy and export</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Insertion palette, project templates, examples, recent files</td><td>✔</td><td>✔</td></tr>
+  <tr><td>French / English interface, light / dark theme</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Stepping with memory, arrays, call tree, going back</td><td>✔</td><td>—</td></tr>
+  <tr><td>Auto-graded exercises (.agcexo), flowchart, array visualization, sharing</td><td>✔</td><td>—</td></tr>
+  <tr><td>Quick fixes, rename, command palette, minimap</td><td>✔</td><td>—</td></tr>
+</table>
+<p>The software is aimed at pupils and students learning algorithms, and at teachers who want to illustrate their lessons.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="installation">
+<h2><span class="num">2</span>Installation and first launch</h2>
+<p>AlgoCraft is free and needs neither an account nor an Internet connection. Pick the part that matches your computer: <a href="#install-windows">Windows</a> or <a href="#install-mac">macOS</a>. Downloads are on the <a href="https://algocraft-wheat.vercel.app/?lang=en#telecharger">AlgoCraft website</a>, Download section.</p>
+
+<h3 id="config">System requirements</h3>
+<table>
+  <tr><th>Item</th><th>Windows</th><th>macOS</th></tr>
+  <tr><td>System</td><td>Windows 10 or Windows 11, 64-bit</td><td>macOS 11 Big Sur or later</td></tr>
+  <tr><td>Processor</td><td>x64</td><td>Apple Silicon (M1, M2, M3…) or 64-bit Intel — one archive for each</td></tr>
+  <tr><td>Runtime</td><td>.NET 8 Desktop Runtime, <b>included</b> in the installer</td><td>.NET 8, <b>included</b> in the application</td></tr>
+  <tr><td>Disk space</td><td>about 200 MB</td><td>about 150 MB</td></tr>
+  <tr><td>Screen</td><td>1280 × 720 or larger (any Windows scaling: 100 to 200 %)</td><td>1280 × 800 or larger</td></tr>
+  <tr><td>Database</td><td>SQL Server LocalDB: optional (saved suggestions)</td><td>—</td></tr>
+</table>
+
+<h3 id="install-windows">Installing on Windows</h3>
+<ol class="etapes-install">
+  <li><b>Download the installer</b> <code>Setup_AlgoCraft.exe</code> (about 57 MB) from the website, <b>Download the installer</b> button, or from the application: <b>Help › Download the latest version</b>.</li>
+  <li><b>Run it</b> from your Downloads folder. If Windows shows “Windows protected your PC” (SmartScreen), click <b>More info</b> then <b>Run anyway</b>: the application is simply not signed with a paid certificate.</li>
+  <li><b>Follow the wizard</b>: language, installation folder (by default <code>C:\Program Files\AlgoCraft</code>), then the options <b>Create a desktop shortcut</b> and <b>Associate .agc and .agcexo files</b> (recommended: double-clicking an algorithm opens it in AlgoCraft, with its own icon).</li>
+  <li><b>Open AlgoCraft</b> from the Start menu or the desktop shortcut. The start page appears: create a file or open an example, then press <kbd>F5</kbd>.</li>
+</ol>
+<div class="astuce"><b>Updating</b> There is no need to uninstall the old version: run the new installer, it replaces the files and keeps your settings and algorithms. AlgoCraft tells you itself when a new version is published (see <a href="#demarrage">First launch</a>).</div>
+<div class="note"><b>Strange display on some computers?</b> Black areas, overlapping text or invisible buttons (virtual machines, remote desktop, some graphics cards): run <code>AlgoCraft.exe --sans-echec</code> (safe mode), or turn off <b>View › Display compatibility › Accelerated editor rendering</b>. See the <a href="#depannage">FAQ</a>.</div>
+
+<h3 id="install-mac">Installing on macOS</h3>
+<p>The macOS version is an <code>AlgoCraft.app</code> application compressed in a <code>.zip</code> file. There are two of them: choose the one for your Mac.</p>
+<div class="deux-col">
+  <div class="carte-os"><h4>Which Mac do I have?</h4><p>Apple menu  › <b>About This Mac</b>. A <b>Chip</b> line reading “Apple M1 / M2 / M3…” means an <b>Apple Silicon</b> Mac; a <b>Processor</b> line reading “Intel” means an <b>Intel</b> Mac.</p></div>
+  <div class="carte-os"><h4>Which archive?</h4><p>Apple Silicon: <code>AlgoCraft-5.0.0-osx-arm64.zip</code><br>Intel: <code>AlgoCraft-5.0.0-osx-x64.zip</code><br>If in doubt, the Intel version also runs on Apple Silicon (through Rosetta), a little more slowly.</p></div>
+</div>
+<ol class="etapes-install">
+  <li><b>Download the archive</b> from the website (Download section, macOS tab). Safari unzips it automatically; otherwise double-click the <code>.zip</code> in Finder.</li>
+  <li><b>Install the application</b>: drag <code>AlgoCraft.app</code> from the <b>Downloads</b> folder to the <b>Applications</b> folder (Finder side bar).</li>
+  <li><b>First launch</b>: since the application is not notarised by Apple, a double-click shows “AlgoCraft can't be opened because the developer cannot be verified”. Instead, <b>right-click</b> (or <kbd>Control</kbd>-click) AlgoCraft › <b>Open</b>, then confirm <b>Open</b>. macOS remembers this choice: afterwards, a double-click is enough.</li>
+  <li><b>Still blocked?</b> (macOS 15 Sequoia and later) Open <b>System Settings › Privacy &amp; Security</b>, scroll down to the line “AlgoCraft was blocked…” and click <b>Open Anyway</b>, then enter your login password.</li>
+  <li><b>“AlgoCraft is damaged and can't be opened” message</b>: it is not, macOS has only flagged the file as coming from the Internet. Open <b>Terminal</b> (Applications › Utilities) and type:
+<pre><code>xattr -dr com.apple.quarantine /Applications/AlgoCraft.app</code></pre>
+  then start AlgoCraft again.</li>
+  <li><b>Keep it in the Dock</b>: while AlgoCraft is open, right-click its icon in the Dock › <b>Options › Keep in Dock</b>.</li>
+</ol>
+<div class="mac"><b>Building it yourself (optional)</b> With the <a href="https://dotnet.microsoft.com/download">.NET 8 SDK</a> and the source code from the <a href="https://github.com/Zut17/AlgoCraft">GitHub repository</a>:
+<pre><code>dotnet run --project AlgoCraft.Mac                 <span class="cm"># starts AlgoCraft directly</span>
+./AlgoCraft.Mac/macOS/publier-mac.sh               <span class="cm"># builds AlgoCraft.app and both .zip files (bin/mac)</span></code></pre>
+Without a Mac, the “AlgoCraft” GitHub Actions workflow also builds the macOS application (artifact <code>AlgoCraft-macOS</code>).</div>
+<p>Features specific to the Mac version (<kbd>⌘</kbd> shortcuts, menus) are described in <a href="#mac">AlgoCraft on macOS</a>.</p>
+
+<h3 id="install-vscode">VS Code extension (Windows, macOS, Linux)</h3>
+<p>To write your algorithms in Visual Studio Code: syntax highlighting, snippets (<code>if</code>, <code>for</code>, <code>function</code>…) and icons for <code>.agc</code> / <code>.agcexo</code> files.</p>
+<ol class="etapes-install">
+  <li>Download <code>algocraft-5.0.0.vsix</code> from the website (VS Code extension tab).</li>
+  <li>In VS Code: <b>Extensions</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>, <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>X</kbd> on Mac) › <b>⋯</b> menu › <b>Install from VSIX…</b>, or in a terminal: <code>code --install-extension algocraft-5.0.0.vsix</code>.</li>
+  <li>Open an <code>.agc</code> file: highlighting applies. To run it, open it in AlgoCraft.</li>
+</ol>
+
+<h3 id="demarrage">First launch</h3>
+<p>After the splash screen, AlgoCraft shows the <b>start page</b>: create a file or a project, open a file, resume a recent file, open the language cheat sheet, this manual or an example. <kbd>Esc</kbd> or the close button hides it and shows the welcome algorithm (a function and a procedure): press <kbd>F5</kbd> to run it. The page comes back with <b>File › Start page</b>; untick “Show this page at startup” to stop seeing it.</p>
+<p>On later launches, AlgoCraft <b>reopens the files that were open</b> when you last closed it, as well as the active file. The bundled examples are copied to <code>Documents\AlgoCraft\Exemples</code>: you can modify them, and <code>Import</code> works there.</p>
+<p><b>Recovery.</b> Every 30 seconds, AlgoCraft keeps a copy of modified files that have not been saved yet. If the computer shuts down or AlgoCraft closes unexpectedly, it offers to reopen those files as they were on the next launch. After a normal exit, the copies are deleted.</p>
+<p><b>Updates.</b> At startup (at most once a day), AlgoCraft checks whether a new version has been published. If so, “⬆ Version … available” appears in the status bar: a click shows what is new and offers <b>Install now</b> (downloads the installer, closes AlgoCraft after offering to save, then installs), <b>Later</b> or <b>Skip this version</b>. To check on demand: <b>Help › Check for updates…</b> On Mac, download the new archive and replace the application in the Applications folder.</p>
+
+<h3 id="desinstaller">Uninstalling</h3>
+<table>
+  <tr><th>System</th><th>How</th><th>Settings (delete them to start from scratch)</th></tr>
+  <tr><td>Windows</td><td><b>Settings › Apps › Installed apps</b> › AlgoCraft › <b>Uninstall</b> (or the uninstaller in the Start menu).</td><td><code>%APPDATA%\AlgoCraft</code> (preferences) and <code>%LOCALAPPDATA%\AlgoCraft</code> (log, recovery copies). Your <code>.agc</code> files are never deleted.</td></tr>
+  <tr><td>macOS</td><td>Drag <code>AlgoCraft.app</code> from the Applications folder to the Trash.</td><td><code>~/.config/AlgoCraft/reglages-mac.json</code></td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="premiers-pas">
+<h2><span class="num">3</span>First steps: writing your first algorithm</h2>
+<p>This guide is for people who have never programmed. In ten minutes, you will write, run and improve an algorithm.</p>
+<h3>Step 1 — Create a file</h3>
+<p>Click <b>New file</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>). In the editor, type <code>alg</code> then choose <b>Algorithm (full skeleton)</b> in the list: the commented skeleton is inserted, and <kbd>Tab</kbd> moves from one field to fill to the next.</p>
+<h3>Step 2 — Declare the variables</h3>
+<p>A variable is a box with a name that holds a value of a given type. It is declared in the <code>Variables</code> section:</p>
+<pre><code><span class="kw">Variables</span>
+    firstName : <span class="ty">string</span>      <span class="cm">// a text</span>
+    age : <span class="ty">integer</span>           <span class="cm">// a whole number</span></code></pre>
+<h3>Step 3 — Write the statements</h3>
+<pre><code><span class="kw">Begin</span>
+    Print(<span class="st">"What is your name?"</span>)
+    Read(firstName)                  <span class="cm">// the console waits for your answer</span>
+    Print(<span class="st">"How old are you?"</span>)
+    Read(age)
+    Print(<span class="st">"Hello "</span>, firstName, <span class="st">"! In 10 years you will be "</span>, age + <span class="nb">10</span>, <span class="st">"."</span>)
+<span class="kw">End</span></code></pre>
+<h3>Step 4 — Run</h3>
+<p>Press <kbd>F5</kbd>. Type your answers in the console (at the bottom) then <kbd>Enter</kbd>. If there is an error, it is underlined in red in the code and explained in the <b>Problems</b> tab; the light bulb (<kbd>Ctrl</kbd>+<kbd>.</kbd>) often offers an automatic fix.</p>
+<h3>Step 5 — Add a condition</h3>
+<pre><code>    <span class="kw">If</span> age &gt;= <span class="nb">18</span> <span class="kw">Then</span>
+        Print(<span class="st">"You are an adult."</span>)
+    <span class="kw">Else</span>
+        Print(<span class="st">"You are a minor."</span>)
+    <span class="kw">EndIf</span></code></pre>
+<h3>Step 6 — Add a loop</h3>
+<pre><code>    <span class="kw">Repeat</span> <span class="nb">3</span> <span class="kw">Times</span>
+        Print(<span class="st">"Welcome!"</span>)
+    <span class="kw">EndRepeat</span></code></pre>
+<h3>Step 7 — Explore</h3>
+<ul>
+  <li><b>Step-by-step execution</b> (<kbd>F10</kbd>): the algorithm advances line by line and the trace table shows how the variables change.</li>
+  <li><b>Flowchart</b>: the same algorithm drawn as a flowchart.</li>
+  <li><b>Translation</b>: the right-hand panel shows your algorithm in Python, C, C++, C#, Java or JavaScript.</li>
+  <li><b>File › Open an example</b>: about thirty algorithms commented line by line, from “Hello world” to stacks and recursion.</li>
+</ul>
+<p class="astuce">Beginner's tips: give your variables meaningful names (<code>sum</code> rather than <code>s</code>), initialise an accumulator before a loop (<code>sum &lt;- 0</code>), make sure a While loop changes its condition, and remember that array cells start at 0.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="interface">
+<h2><span class="num">4</span>The interface</h2>
+<div class="schema" aria-hidden="true">
+  <div class="l1"><b>Menus</b> · File · Edit · Run · Translation · View · Tools · Language · Help — then the <b>toolbar</b></div>
+  <div class="corps">
+    <div><b>Side bar</b><br>Project (open files)<br>Structure<br>Quick insert</div>
+    <div><b>Editor</b><br>file tabs ×<br>line numbers, folding, highlighting, minimap</div>
+    <div><b>Translation</b><br>Python · C · C++ · C# · Java · JavaScript</div>
+  </div>
+  <div class="bas"><b>Bottom panel</b>: Console · Problems · Variables · Graphics &nbsp;&nbsp;|&nbsp;&nbsp; <b>Status bar</b>: status, errors, position, language, zoom</div>
+</div>
+
+<h3 id="menus">Menus and toolbar</h3>
+<table>
+  <tr><th>Menu</th><th>Contents</th></tr>
+  <tr><td><b>File</b></td><td>New file, new project, open, open project, recent files, examples, exercises, save, save as, auto save, export (text, PDF, LaTeX, HTML), start page, close, exit.</td></tr>
+  <tr><td><b>Edit</b></td><td>Undo / redo, cut / copy / paste, line operations, find / replace, go to line, toggle comment, format code, rename, go to definition, fix the error, <b>keywords in English / in French</b>, format on save.</td></tr>
+  <tr><td><b>Run</b></td><td>Run (<kbd>F5</kbd>), stop (<kbd>Shift</kbd>+<kbd>F5</kbd>), step-by-step execution (<kbd>F10</kbd>), check without running (<kbd>F7</kbd>), breakpoints, clear console.</td></tr>
+  <tr><td><b>Translation</b></td><td>Target language, open the translation in a window, copy and save the translated code.</td></tr>
+  <tr><td><b>View</b></td><td>Theme, panels (side, translation, console), minimap, text size, error messages under lines, check while typing, presentation mode, display compatibility.</td></tr>
+  <tr><td><b>Tools</b></td><td>Flowchart, array visualization, share code.</td></tr>
+  <tr><td><b>Language</b></td><td>Interface in French or English.</td></tr>
+  <tr><td><b>Help</b></td><td>This manual (<kbd>F1</kbd>), language cheat sheet, keyboard shortcuts, website, download, check for updates, report a problem, contact, about.</td></tr>
+</table>
+<p>The toolbar holds the most used actions: new, open, save, undo / redo, <b>Run</b>, Stop, Step by step, Check, the translation language, the flowchart, arrays, theme and language. Hover over a button to see what it does and its shortcut. When space runs out (laptop at 125–150 % scaling), buttons switch to icon only and the » overflow button shows the rest.</p>
+
+<h3 id="lateral">Side bar</h3>
+<div class="zones">
+  <div class="zone"><h4>Project</h4><p>The open files. Click to switch between them; a dot ● marks a modified file that has not been saved. Buttons: new file, open.</p></div>
+  <div class="zone"><h4>Structure</h4><p>The outline of the algorithm: its name, each function and procedure (with its parameters) and the main program. A click puts the cursor on the matching line.</p></div>
+  <div class="zone"><h4>Quick insert</h4><p>Every statement, loop, routine and built-in function, sorted by category (statements, loops, routines and types, lists / stacks / queues, text files, maths, random, texts, conversions, statistics, probability, drawing), in the style of the VS Code explorer. Collapsible categories with a counter, instant search (<kbd>↓</kbd> moves into the list, <kbd>Enter</kbd> inserts), keyboard navigation. Each item inserts a commented snippet at the cursor; its tooltip explains what it does.</p></div>
+</div>
+<p>The side bar is hidden with <kbd>Ctrl</kbd>+<kbd>B</kbd>.</p>
+
+<h3 id="panneau-bas">Bottom panel</h3>
+<ul>
+  <li><b>Console</b>: displays the results (<code>Print</code>) and takes input values (<code>Read</code>). The <b>Clear</b> button empties the console.</li>
+  <li><b>Problems</b>: the list of errors and warnings; a click goes to the line. The number of problems is shown as a badge on the tab.</li>
+  <li><b>Variables</b>: after a run, the final value of each variable; during a pause, the current values (double-click: copies the value).</li>
+  <li><b>Graphics</b>: the coordinate plane where points and segments drawn by <code>DrawPoint</code> and <code>DrawSegment</code> appear (see <a href="#dessin">Drawing in a graph</a>).</li>
+</ul>
+<p>The chevron on the right collapses the panel (<kbd>Ctrl</kbd>+<kbd>J</kbd> reopens it).</p>
+
+<h3 id="barre-etat">Status bar</h3>
+<p>At the bottom of the window: the status (ready, running, waiting for input…), the number of errors and warnings (clickable), the cursor position (line, column), the keyword language, breakpoints, the zoom and the encoding.</p>
+<p><b>Small screens</b>: when the window becomes narrow, the translation panel and then the side panel collapse on their own, and reopen when you enlarge it (you can always reopen them from the <b>View</b> menu). All windows adapt to Windows scaling (125 %, 150 %…) and stay on screen; the insertion palette switches to 1, 2 or 3 columns depending on its width.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="fichiers">
+<h2><span class="num">5</span>Files and projects</h2>
+<p>Algorithms are saved in text files with the <b><code>.agc</code></b> extension (UTF-8 encoding). Several files can be open at the same time: each has its own <b>tab</b> above the editor.</p>
+<table>
+  <tr><th>Action</th><th>How</th></tr>
+  <tr><td>Create a file</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd> or the “+” button of the Project panel.</td></tr>
+  <tr><td>Create a project</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>: a complete folder from a template (see <a href="#projets">Projects</a>).</td></tr>
+  <tr><td>Open a project</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>: reopens every file of an <code>.agcproj</code>.</td></tr>
+  <tr><td>Open</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd> (several files at once), drag and drop, double-click an <code>.agc</code>, or <b>File › Recent files</b>.</td></tr>
+  <tr><td>Save</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd>; “Save as” to choose another name.</td></tr>
+  <tr><td>Close a file</td><td>The <b>×</b> of its tab, a <b>middle click</b> on the tab, or <kbd>Ctrl</kbd>+<kbd>W</kbd>. AlgoCraft offers to save if it has been modified.</td></tr>
+  <tr><td>Tab menu</td><td>Right-click: close, close others, copy path, show in Explorer.</td></tr>
+  <tr><td>Next file</td><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>.</td></tr>
+  <tr><td>Export</td><td><b>File › Export</b>: text, PDF, LaTeX or standalone HTML page.</td></tr>
+</table>
+<div class="astuce"><b>Tip</b> On a tab, the dot ● replaces the close button while the file is not saved; hover over it to bring the × back.</div>
+
+<h3 id="projets">Projects</h3>
+<p><b>File › New project</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>) creates a complete <b>project folder</b>. Choose a template (on the left), give a name, a location, an author and a description; a preview shows the main file as it will be created, in the chosen language (French or English keywords).</p>
+<table>
+  <tr><th>Template</th><th>Contents</th></tr>
+  <tr><td>Empty algorithm</td><td>The commented skeleton: name, variables, Begin … End.</td></tr>
+  <tr><td>Input → compute → output</td><td>The classic plan of an exercise: read, compute, display.</td></tr>
+  <tr><td>Functions and procedures</td><td>A function, a procedure and a pass by reference.</td></tr>
+  <tr><td>Array and statistics</td><td>Filling an array, For Each, Mean, Median, ArrayMin…</td></tr>
+  <tr><td>Interactive menu</td><td>A menu that repeats until “Quit” is chosen.</td></tr>
+  <tr><td>Game: guess the number</td><td>RandomBetween, While, “higher / lower” hints.</td></tr>
+  <tr><td>Plot a curve</td><td>The curve of a function in the Graphics tab.</td></tr>
+  <tr><td>Exercise series (lab)</td><td>One file per exercise (1 to 20), with a header for the statement.</td></tr>
+</table>
+<p>The folder contains the algorithms (<code>.agc</code>), a <code>LISEZMOI.md</code> (readme) file and the project file <code>Name.agcproj</code>. <b>File › Open project</b> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>), or a double-click on the <code>.agcproj</code> in the Open dialog, reopens all its files at once. <b>New file</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) remains the quick way to open an empty algorithm without creating anything on disk.</p>
+<p><b>File › Auto save</b>: once enabled, each file that already has a location is saved automatically 1.5 seconds after the last change (like “Auto Save” in VS Code).</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="editeur">
+<h2><span class="num">6</span>The code editor</h2>
+<p>The editor highlights the code (keywords, types, texts, numbers, comments, functions), numbers the lines, highlights the current line and matching brackets, shows indentation guides and lets you <b>fold</b> blocks (the small “−” in the margin). The <b>minimap</b> on the right gives an overview of the code; click or drag in it to scroll.</p>
+<ul>
+  <li><b>Automatic indentation</b>: after <code>Then</code>, <code>Do</code>, <code>Begin</code>… the next line is indented; when you type <code>EndIf</code>, <code>EndFor</code>… the line goes back to the block's alignment.</li>
+  <li><b>Auto-closing</b>: quotes and brackets.</li>
+  <li><b>Tooltips</b>: hover over a variable, function or procedure to see its declaration, or over a keyword to see its help.</li>
+</ul>
+
+<h3 id="autocompletion">Autocompletion</h3>
+<p>From the first letters, a list of suggestions opens; <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens it at any time. Matching is approximate: accents and case are ignored and a few letters in order are enough (<code>ef</code> finds <code>EndFor</code>, <code>sqrt</code> finds <code>Sqrt</code>/<code>Racine</code>, <code>if</code> finds <code>Si</code>). Each suggestion has a <b>coloured badge</b> showing its kind:</p>
+<table>
+  <tr><th>Badge</th><th>Kind</th><th>What is inserted</th></tr>
+  <tr><td>Keyword / snippet</td><td><code>If</code>, <code>For</code>, <code>While</code>…</td><td>The whole block (for example <code>If … Then</code> / <code>EndIf</code>), with fields to fill: <kbd>Tab</kbd> next field, <kbd>Shift</kbd>+<kbd>Tab</kbd> previous, <kbd>Esc</kbd> leaves the snippet.</td></tr>
+  <tr><td>Variable, parameter, constant</td><td>The names declared in the algorithm</td><td>At the start of a line: <code>x &lt;- </code> ready for assignment.</td></tr>
+  <tr><td>Function, procedure</td><td>Your routines and the built-in functions</td><td><code>Name()</code> with its parameters as fields, then the <b>signature</b> is shown.</td></tr>
+  <tr><td>Type, field</td><td><code>integer</code>, <code>real</code>…; fields after <code>p.</code></td><td>The name.</td></tr>
+</table>
+<p>The list adapts to the context: at the start of a line it first offers to close the open block (<code>EndFor</code>…), then statements; in a condition, <code>Then</code> / <code>Do</code> come first; after <code>:</code> only types are offered; after a dot, the fields of the struct. A description panel under the list shows the signature, an explanation and a preview of the snippet (<kbd>Ctrl</kbd>+<kbd>Space</kbd> shows or hides it). Accept with <kbd>Enter</kbd> or <kbd>Tab</kbd>, close with <kbd>Esc</kbd>.</p>
+
+<h3 id="edition">Editing tools</h3>
+<table>
+  <tr><th>Tool</th><th>Shortcut</th></tr>
+  <tr><td>Find / replace (floating box: match case, whole word, regular expression, “3 of 12”)</td><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd></td></tr>
+  <tr><td>Go to line</td><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td></tr>
+  <tr><td>Comment / uncomment the selected lines</td><td><kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>Ctrl</kbd>+<kbd>/</kbd></td></tr>
+  <tr><td>Duplicate / delete the line</td><td><kbd>Ctrl</kbd>+<kbd>D</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></td></tr>
+  <tr><td>Copy / cut the whole line (no selection)</td><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>X</kbd></td></tr>
+  <tr><td><b>Format code</b>: block indentation, spaces around operators and after commas, usual keyword casing (<code>if</code> → <code>If</code>), extra blank lines removed. Texts and comments do not change.</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td></tr>
+  <tr><td><b>Rename</b> a variable, constant, parameter or function everywhere it appears. A local variable is renamed only within its function; texts, comments and fields <code>p.x</code> are not touched.</td><td><kbd>F2</kbd></td></tr>
+  <tr><td><b>Go to definition</b> of the name under the cursor (its declaration, or the function header)</td><td><kbd>F12</kbd> or <kbd>Ctrl</kbd> + click</td></tr>
+  <tr><td><b>All references</b> of the name under the cursor</td><td><kbd>Shift</kbd>+<kbd>F12</kbd></td></tr>
+  <tr><td><b>Fix the error</b> on the line (see below)</td><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td></tr>
+  <tr><td>Rectangular selection</td><td><kbd>Alt</kbd> + drag</td></tr>
+  <tr><td>Convert keywords to English / French</td><td><b>Edit › Keywords in English</b> (undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd>)</td></tr>
+</table>
+
+<h3 id="vscode">Features inspired by Visual Studio Code</h3>
+<table>
+  <tr><th>Feature</th><th>Shortcut</th></tr>
+  <tr><td><b>Command palette</b>: type a few letters to find any command of the menus, the editor or the insertion palette (accents and case don't matter, “nf” finds “New file”)</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td></tr>
+  <tr><td><b>Quick open</b> of an open file, a file of the project folder or a recent file</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td></tr>
+  <tr><td><b>Go to a function, procedure or variable</b> (in the palette: prefix “@”; “: 25” goes to line 25)</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td></tr>
+  <tr><td>Move the line (or selected lines) up / down</td><td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd></td></tr>
+  <tr><td>Copy the line up / down</td><td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>↓</kbd></td></tr>
+  <tr><td><b>Multi-cursor</b>: add a cursor above / below (then type on all lines at once; <kbd>Esc</kbd> returns to one cursor)</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↓</kbd></td></tr>
+  <tr><td>Select all occurrences of the word under the cursor (to change them all)</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td></tr>
+  <tr><td>Add the next occurrence to the selection</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd></td></tr>
+  <tr><td>Select the line (repeat to extend)</td><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td></tr>
+  <tr><td>Next / previous problem, with its message</td><td><kbd>F8</kbd> / <kbd>Shift</kbd>+<kbd>F8</kbd></td></tr>
+  <tr><td>Fold / unfold the block at the cursor (Fold all / Unfold all: in the palette)</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>[</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>]</kbd></td></tr>
+  <tr><td>Word wrap</td><td><kbd>Alt</kbd>+<kbd>Z</kbd></td></tr>
+  <tr><td>Go to the matching bracket</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>\</kbd></td></tr>
+  <tr><td>In the palette only: upper / lower case, sort lines, trim trailing spaces, show whitespace</td><td>—</td></tr>
+  <tr><td><b>Help › Keyboard shortcuts</b>: the full list of shortcuts</td><td>—</td></tr>
+</table>
+
+<h3 id="verification">Live checking</h3>
+<p>As you type, AlgoCraft analyses the code: errors are underlined in red, warnings in orange, and the message appears under the line (option <b>View › Error messages under lines</b>). Each message explains the problem and usually suggests a correct example. A correct algorithm shows no underline at all.</p>
+<pre><code><span class="cm">// line 12: “Prnt” is not a known statement.</span>
+<span class="cm">//          Did you mean “Print”?  Example: Print("Hello")</span></code></pre>
+<p><kbd>F7</kbd> runs a full check without executing. <b>View › Check while typing</b> turns live checking on or off.</p>
+
+<h3 id="corrections">Quick fixes</h3>
+<p>Many errors can be fixed in one move. The message under the line then ends with <b>[Ctrl+. : fix]</b> and, in the <b>Problems</b> tab, a clickable <b>Fix: …</b> line appears. <kbd>Ctrl</kbd>+<kbd>.</kbd> (or <b>Edit › Fix the error…</b>, the light bulb) opens a menu that <b>explains the problem</b> (message and advice), then offers the possible <b>fixes</b>: the first is preselected, <kbd>Enter</kbd> applies it. When no automatic fix exists, the menu says so and repeats the advice. With no problem on the cursor's line, the light bulb goes to the next problem. Each fix can be undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>; it is written in English if your code uses English keywords.</p>
+<table>
+  <tr><th>Error</th><th>Suggested fix</th></tr>
+  <tr><td><code>If x &gt; 0</code> without <code>Then</code></td><td>Add “Then” at the end of the line (“Alors” in French)</td></tr>
+  <tr><td>Block left open: <code>End</code> comes before <code>EndIf</code>, <code>EndFor</code>…</td><td>Add the missing closing keyword just before, at the right indentation</td></tr>
+  <tr><td>Extra closing keyword (<code>EndFor</code> without <code>For</code>)</td><td>Delete the line</td></tr>
+  <tr><td><code>x = 3</code> to assign</td><td>Replace “=” with “&lt;-”</td></tr>
+  <tr><td><code>If x &lt;- 2 Then</code></td><td>Replace “&lt;-” with “=”</td></tr>
+  <tr><td>Typo: <code>Prnt</code>, <code>countr</code>, <code>Sqr(4)</code>, <code>integr</code></td><td>Replace with the close name (<code>Print</code>, <code>counter</code>, <code>Sqrt</code>, <code>integer</code>)</td></tr>
+  <tr><td>Undeclared variable, undeclared loop counter</td><td>Add it to the <code>Variables</code> section (created if needed), with the type deduced from the assigned value</td></tr>
+  <tr><td><code>For</code> loop that should count down</td><td>Add “step -1”</td></tr>
+  <tr><td>A text alone on a line: <code>"Hello"</code></td><td>Display it: <code>Print("Hello")</code></td></tr>
+  <tr><td>Text stored in a number: <code>n &lt;- input</code></td><td>Convert: <code>ToInt(…)</code> or <code>ToFloat(…)</code></td></tr>
+  <tr><td>Function result not used: <code>Sqrt(4)</code> alone on a line</td><td>Display it: <code>Print(Sqrt(4))</code></td></tr>
+  <tr><td>Function without <code>Return</code></td><td>Add <code>Return 0</code> (or <code>""</code>, <code>False</code>…) before <code>EndFunction</code></td></tr>
+  <tr><td><code>Break</code> / <code>Continue</code> outside a loop, <code>Return</code> outside a routine</td><td>Delete the line</td></tr>
+  <tr><td><code>Return x</code> in a procedure</td><td>Write just <code>Return</code></td></tr>
+  <tr><td>Procedure changes a by-value parameter</td><td>Make the parameter <code>E/S</code> (in/out)</td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="langage">
+<h2><span class="num">7</span>The algorithmic language</h2>
+<div class="note"><b>Good to know</b> Case and accents don't matter: <code>Print</code>, <code>print</code> and <code>PRINT</code> are the same, as are <code>Ecrire</code> and <code>écrire</code>. French and English keywords can be mixed. Comments start with <code>//</code>. <b>Help › Language cheat sheet</b> opens a runnable summary algorithm.</div>
+
+<h3 id="structure">Structure of an algorithm</h3>
+<pre><code><span class="kw">Algorithm</span> NameOfTheAlgorithm
+
+<span class="kw">Constants</span>
+    N = <span class="nb">10</span>
+
+<span class="kw">Variables</span>
+    a, b : <span class="ty">integer</span>
+    average : <span class="ty">real</span>
+
+<span class="kw">Begin</span>
+    <span class="cm">// statements of the main program</span>
+<span class="kw">End</span>
+
+<span class="cm">// functions and procedures: before or after the main program</span></code></pre>
+
+<h3 id="types">Types and declarations</h3>
+<table>
+  <tr><th>Type (English / French)</th><th>Values</th><th>Example</th></tr>
+  <tr><td><code>integer</code> / <code>entier</code></td><td>whole numbers</td><td><code>age : integer</code></td></tr>
+  <tr><td><code>real</code> / <code>reel</code></td><td>decimal numbers (written <code>3.5</code>)</td><td><code>price : real</code></td></tr>
+  <tr><td><code>string</code> / <code>chaine</code></td><td>text between double quotes</td><td><code>name : string</code></td></tr>
+  <tr><td><code>char</code> / <code>caractere</code></td><td>a single character</td><td><code>c : char</code></td></tr>
+  <tr><td><code>boolean</code> / <code>booleen</code></td><td><code>True</code> or <code>False</code></td><td><code>found : boolean</code></td></tr>
+  <tr><td><code>array[n] of T</code> / <code>tableau[n] de T</code></td><td>n cells of type T (indices 0 to n−1)</td><td><code>marks : array[30] of real</code></td></tr>
+  <tr><td><code>list of T</code>, <code>stack of T</code>, <code>queue of T</code></td><td>collections that grow (see <a href="#collections">Lists, stacks, queues</a>)</td><td><code>l : list of integer</code></td></tr>
+</table>
+<p>Several variables of the same type are declared together: <code>i, j, k : integer</code>. A variable must be declared before it is used.</p>
+
+<h3 id="instructions">Basic statements</h3>
+<table>
+  <tr><th>Statement</th><th>Role</th></tr>
+  <tr><td><code>x &lt;- 5</code></td><td>Assignment (you can also write <code>←</code> or <code>:=</code>).</td></tr>
+  <tr><td><code>Print("Total: ", t)</code></td><td>Displays the items one after the other (French: <code>Ecrire</code>, <code>Afficher</code>).</td></tr>
+  <tr><td><code>Read(x)</code></td><td>Asks for a value in the console; the input is checked against the type of <code>x</code> (French: <code>Lire</code>, <code>Saisir</code>).</td></tr>
+  <tr><td><code>Return value</code></td><td>In a function: returns the result.</td></tr>
+  <tr><td><code>ProcedureName(a, b)</code></td><td>Calls a procedure.</td></tr>
+</table>
+
+<h3 id="conditions">Conditions</h3>
+<pre><code><span class="kw">If</span> mark &gt;= <span class="nb">10</span> <span class="kw">Then</span>
+    Print(<span class="st">"Passed"</span>)
+<span class="kw">ElseIf</span> mark &gt;= <span class="nb">8</span> <span class="kw">Then</span>
+    Print(<span class="st">"Resit"</span>)
+<span class="kw">Else</span>
+    Print(<span class="st">"Failed"</span>)
+<span class="kw">EndIf</span></code></pre>
+
+<h3 id="boucles">Loops</h3>
+<p>A loop repeats a block of statements. AlgoCraft offers five loops; choose the one that best expresses what you want to do.</p>
+<table>
+  <tr><th>Loop</th><th>When to use it</th><th>Number of iterations</th></tr>
+  <tr><td><code>Repeat n Times</code></td><td>Do exactly the same thing n times (draw n stars, roll n dice…)</td><td>n (none if n ≤ 0)</td></tr>
+  <tr><td><code>For i from a to b</code></td><td>The number of iterations is known and you need the counter (multiplication table, array cells)</td><td>b − a + 1</td></tr>
+  <tr><td><code>For Each x In t</code></td><td>Walk through all the cells of an array or list, or all the letters of a text</td><td>the size of t</td></tr>
+  <tr><td><code>While condition</code></td><td>Repeat while a condition is true, without knowing how many times</td><td>0 or more</td></tr>
+  <tr><td><code>Repeat … Until condition</code></td><td>The block must run at least once (checking an input)</td><td>1 or more</td></tr>
+</table>
+
+<h4>Repeat n Times</h4>
+<pre><code><span class="kw">Repeat</span> <span class="nb">3</span> <span class="kw">Times</span>                        <span class="cm">// the block runs exactly 3 times</span>
+    Print(<span class="st">"Hello"</span>)
+<span class="kw">EndRepeat</span></code></pre>
+<p>The number of iterations can be an integer expression (<code>Repeat n - 1 Times</code>); it is computed once, at the start. It is the simplest loop: there is no counter to declare or advance.</p>
+
+<h4>For</h4>
+<pre><code><span class="kw">For</span> i <span class="kw">from</span> <span class="nb">1</span> <span class="kw">to</span> <span class="nb">10</span> <span class="kw">Do</span>                  <span class="cm">// i is 1, 2, 3 … 10</span>
+    Print(i)
+<span class="kw">EndFor</span>
+
+<span class="kw">For</span> i <span class="kw">from</span> <span class="nb">10</span> <span class="kw">to</span> <span class="nb">0</span> <span class="kw">step</span> <span class="nb">-2</span> <span class="kw">Do</span>          <span class="cm">// 10, 8, 6, 4, 2, 0</span>
+    Print(i)
+<span class="kw">EndFor</span></code></pre>
+<ul>
+  <li>Without <code>step</code>, the counter goes up by 1. To count down with computed bounds, write <code>step -1</code>.</li>
+  <li>The bounds are computed once, at the start of the loop.</li>
+  <li>An undeclared counter is created automatically as an integer (with a warning).</li>
+</ul>
+
+<h4>For Each</h4>
+<pre><code><span class="kw">For Each</span> mark <span class="kw">In</span> marks <span class="kw">Do</span>               <span class="cm">// mark takes the value of marks[0], then marks[1]…</span>
+    sum &lt;- sum + mark
+<span class="kw">EndFor</span>
+
+<span class="kw">For Each</span> letter <span class="kw">In</span> <span class="st">"hello"</span> <span class="kw">Do</span>           <span class="cm">// also works with a text</span>
+    Print(letter)
+<span class="kw">EndFor</span></code></pre>
+<ul>
+  <li>The collection is a one-dimensional array, a list or a text. The variable receives a <b>copy</b> of each cell: changing it does not change the array (to change the cells, use <code>For i from 0 to Length(t) - 1</code>).</li>
+  <li>If the variable is not declared, it is created automatically with the type of the elements (with a warning).</li>
+  <li>For an array received as a parameter, the size is unknown: pass the size as a parameter and use a <code>For</code> loop.</li>
+</ul>
+
+<h4>While</h4>
+<pre><code><span class="kw">While</span> x &gt; <span class="nb">0</span> <span class="kw">Do</span>                         <span class="cm">// the condition is tested BEFORE each iteration</span>
+    x &lt;- x div <span class="nb">2</span>                        <span class="cm">// the block must make the condition change</span>
+<span class="kw">EndWhile</span></code></pre>
+
+<h4>Repeat … Until</h4>
+<pre><code><span class="kw">Repeat</span>                                  <span class="cm">// at least one iteration</span>
+    Read(n)
+<span class="kw">Until</span> n &gt; <span class="nb">0</span>                             <span class="cm">// stops when the condition becomes TRUE</span></code></pre>
+
+<h4>Break and Continue</h4>
+<pre><code><span class="kw">For</span> i <span class="kw">from</span> <span class="nb">1</span> <span class="kw">to</span> <span class="nb">100</span> <span class="kw">Do</span>
+    <span class="kw">If</span> i mod <span class="nb">2</span> = <span class="nb">0</span> <span class="kw">Then</span>
+        <span class="kw">Continue</span>                        <span class="cm">// goes straight to the next iteration</span>
+    <span class="kw">EndIf</span>
+    <span class="kw">If</span> i * i &gt; <span class="nb">50</span> <span class="kw">Then</span>
+        <span class="kw">Break</span>                           <span class="cm">// leaves the loop immediately</span>
+    <span class="kw">EndIf</span>
+    Print(i)                            <span class="cm">// displays 1, 3, 5, 7</span>
+<span class="kw">EndFor</span></code></pre>
+<ul>
+  <li><code>Break</code> (French <code>Sortir</code>) stops the <b>nearest</b> loop; execution resumes after its <code>EndFor</code> / <code>EndWhile</code> / <code>Until</code>.</li>
+  <li><code>Continue</code> (French <code>Continuer</code>) skips the rest of the block and moves to the next iteration (in a <code>Repeat … Until</code>, the <code>Until</code> condition is tested).</li>
+  <li>Both can only be used inside a loop. To leave a function, use <code>Return</code>.</li>
+</ul>
+<p>A loop that never stops is interrupted by the <b>Stop</b> button (<kbd>Shift</kbd>+<kbd>F5</kbd>) or after the maximum duration set in the preferences.</p>
+
+<h3 id="tableaux">Arrays</h3>
+<pre><code><span class="kw">Variables</span>
+    t : <span class="ty">array[5] of integer</span>            <span class="cm">// t[0] … t[4]</span>
+    m : <span class="ty">array[3][4] of real</span>            <span class="cm">// two dimensions</span>
+<span class="kw">Begin</span>
+    <span class="kw">For</span> i <span class="kw">from</span> <span class="nb">0</span> <span class="kw">to</span> <span class="nb">4</span> <span class="kw">Do</span>
+        t[i] &lt;- i * i
+    <span class="kw">EndFor</span>
+    m[<span class="nb">1</span>][<span class="nb">2</span>] &lt;- <span class="nb">3.5</span>
+<span class="kw">End</span></code></pre>
+<p>An index out of bounds causes a clear error (“indices go from 0 to 4”). Arrays can have up to three dimensions.</p>
+
+<h3 id="structures">Structs (records)</h3>
+<pre><code><span class="kw">Struct</span> Point
+    x, y : <span class="ty">real</span>
+<span class="kw">EndStruct</span>
+
+<span class="kw">Variables</span>
+    p : <span class="ty">Point</span>
+<span class="kw">Begin</span>
+    p.x &lt;- <span class="nb">2</span>
+    p.y &lt;- <span class="nb">5</span>
+    Print(<span class="st">"("</span>, p.x, <span class="st">", "</span>, p.y, <span class="st">")"</span>)
+<span class="kw">End</span></code></pre>
+<p>In French: <code>Structure … FinStructure</code> (also <code>Type … FinType</code>). Arrays of structs are allowed (<code>class : array[30] of Student</code>, then <code>class[i].name</code>).</p>
+
+<h3 id="routines">Functions and procedures</h3>
+<pre><code><span class="kw">Function</span> Square(x : <span class="ty">integer</span>) : <span class="ty">integer</span>
+<span class="kw">Begin</span>
+    <span class="kw">Return</span> x * x
+<span class="kw">EndFunction</span>
+
+<span class="kw">Procedure</span> Swap(<span class="kw">E/S</span> a : <span class="ty">integer</span>, <span class="kw">E/S</span> b : <span class="ty">integer</span>)
+<span class="kw">Variables</span>
+    tmp : <span class="ty">integer</span>
+<span class="kw">Begin</span>
+    tmp &lt;- a
+    a &lt;- b
+    b &lt;- tmp
+<span class="kw">EndProcedure</span></code></pre>
+<ul>
+  <li>A <b>function</b> returns a value with <code>Return</code> and is used in an expression: <code>y &lt;- Square(4)</code>.</li>
+  <li>A <b>procedure</b> returns nothing and is called like a statement: <code>Swap(x, y)</code>.</li>
+  <li>By default, parameters are passed <b>by value</b> (copy). With <code>E/S</code> (or <code>var</code>, <code>ref</code>, <code>inout</code>), the parameter is passed <b>by reference</b>: the routine changes the caller's variable. See <a href="#modes">Parameter modes</a>.</li>
+  <li>Recursion is allowed (example “Factorial”).</li>
+</ul>
+
+<h3 id="modes">Parameter passing modes</h3>
+<p>The mode of a parameter is written before its name. It is the key notion of the course: version 5 truly respects each mode, and step-by-step mode makes it visible (<a href="#onglets-pas">Memory</a> tab).</p>
+<table>
+  <tr><th>Mode</th><th>Spelling</th><th>Passing</th><th>Effect on the caller's variable</th></tr>
+  <tr><td>Input</td><td><i>(nothing)</i>, <code>E</code>, <code>in</code>, <code>entree</code>, <code>valeur</code></td><td><b>by value</b>: a complete copy, arrays and structs included</td><td>never changed</td></tr>
+  <tr><td>Output</td><td><code>S</code>, <code>out</code>, <code>sortie</code>, <code>resultat</code></td><td><b>by reference</b></td><td>receives the result (the old value is not read)</td></tr>
+  <tr><td>Input/Output</td><td><code>E/S</code>, <code>inout</code>, <code>var</code>, <code>ref</code>, <code>modifie</code></td><td><b>by reference</b>: the routine works on the variable itself</td><td>changed immediately</td></tr>
+</table>
+<pre><code><span class="kw">Procedure</span> Double(v : <span class="ty">integer</span>)                 <span class="cm">// by value: v is a copy</span>
+<span class="kw">Begin</span>
+    v &lt;- v * <span class="nb">2</span>                              <span class="cm">// only changes the copy</span>
+<span class="kw">End</span>
+
+<span class="kw">Procedure</span> DoubleIO(<span class="kw">E/S</span> v : <span class="ty">integer</span>)           <span class="cm">// by reference</span>
+<span class="kw">Begin</span>
+    v &lt;- v * <span class="nb">2</span>                              <span class="cm">// changes the caller's variable</span>
+<span class="kw">End</span>
+
+<span class="kw">Procedure</span> MinMax(t : <span class="ty">array[3] of integer</span>, <span class="kw">S</span> low : <span class="ty">integer</span>, <span class="kw">S</span> high : <span class="ty">integer</span>)</code></pre>
+<div class="attention"><b>“Passed by value” warning</b> When a procedure changes a parameter passed by value, the change would be lost: AlgoCraft shows a warning and the light bulb (<kbd>Ctrl</kbd>+<kbd>.</kbd>) offers “Make x Input/Output (E/S)”. If the copy is intended, write <code>E x</code> explicitly: the warning disappears. An old file that relied on an implicit reference (<code>Swap(a, b)</code> without <code>E/S</code>) shows this warning: a click on the light bulb adds <code>E/S</code>.</div>
+<p>Translations respect the modes in all six languages: <code>ref</code> in C#, <code>&amp;</code> in C++, pointers in C, and returned values in Python, Java and JavaScript (with a comment explaining it).</p>
+
+<h3 id="collections">Lists, stacks and queues</h3>
+<p>Unlike an array, these collections start empty and grow while the algorithm runs.</p>
+<pre><code><span class="kw">Variables</span>
+    marks : <span class="ty">list of real</span>
+    history : <span class="ty">stack of string</span>
+    waiting : <span class="ty">queue of integer</span>
+<span class="kw">Begin</span>
+    Append(marks, <span class="nb">12.5</span>)                     <span class="cm">// marks = [12.5]</span>
+    Insert(marks, <span class="nb">0</span>, <span class="nb">9</span>)                     <span class="cm">// marks = [9, 12.5]</span>
+    Push(history, <span class="st">"home"</span>)
+    Push(history, <span class="st">"profile"</span>)
+    Print(Pop(history))                      <span class="cm">// profile: last in, first out</span>
+    Enqueue(waiting, <span class="nb">7</span>)
+    Enqueue(waiting, <span class="nb">3</span>)
+    Print(Dequeue(waiting))                  <span class="cm">// 7: first in, first out</span>
+    <span class="kw">For Each</span> m <span class="kw">In</span> marks <span class="kw">Do</span>
+        Print(m)
+    <span class="kw">EndFor</span>
+<span class="kw">End</span></code></pre>
+<table>
+  <tr><th>Collection</th><th>Function</th><th>French</th><th>Role</th></tr>
+  <tr><td rowspan="6"><code>list of T</code></td><td><code>Append(l, x)</code></td><td><code>Ajouter</code></td><td>adds x at the end</td></tr>
+  <tr><td><code>Insert(l, i, x)</code></td><td><code>Inserer</code></td><td>inserts x at position i (the next elements move along)</td></tr>
+  <tr><td><code>RemoveAt(l, i)</code></td><td><code>Supprimer</code></td><td>removes the element at position i</td></tr>
+  <tr><td><code>Clear(l)</code></td><td><code>Vider</code></td><td>removes every element</td></tr>
+  <tr><td><code>Find(l, x)</code></td><td><code>IndiceDe</code></td><td>position of x (from 0), or −1</td></tr>
+  <tr><td><code>l[i]</code></td><td><code>l[i]</code></td><td>read or change element i</td></tr>
+  <tr><td rowspan="3"><code>stack of T</code></td><td><code>Push(p, x)</code></td><td><code>Empiler</code></td><td>puts x on top</td></tr>
+  <tr><td><code>Pop(p)</code></td><td><code>Depiler</code></td><td>removes and returns the top</td></tr>
+  <tr><td><code>Peek(p)</code></td><td><code>Sommet</code></td><td>top element, without removing it</td></tr>
+  <tr><td rowspan="3"><code>queue of T</code></td><td><code>Enqueue(f, x)</code></td><td><code>Enfiler</code></td><td>adds x at the end of the queue</td></tr>
+  <tr><td><code>Dequeue(f)</code></td><td><code>Defiler</code></td><td>removes and returns the first element</td></tr>
+  <tr><td><code>Front(f)</code></td><td><code>Tete</code></td><td>first element, without removing it</td></tr>
+  <tr><td>all three</td><td><code>IsEmpty(x)</code>, <code>Length(x)</code></td><td><code>EstVide</code>, <code>Longueur</code></td><td>empty? number of elements</td></tr>
+</table>
+<p>In French: <code>liste de T</code>, <code>pile de T</code>, <code>file de T</code>. Passed by value, a collection is copied; passed as <code>E/S</code>, the routine changes the caller's one. Popping an empty stack causes a clear error. The C translation, which has no variable-size array, refuses lists with an explanation; the five other languages translate them.</p>
+
+<h3 id="fichiers-texte">Text files</h3>
+<table>
+  <tr><th>Function</th><th>French</th><th>Role</th></tr>
+  <tr><td><code>WriteFile(name, text)</code></td><td><code>EcrireFichier</code></td><td>creates (or replaces) the file with this text</td></tr>
+  <tr><td><code>AppendFile(name, text)</code></td><td><code>AjouterFichier</code></td><td>adds the text at the end of the file</td></tr>
+  <tr><td><code>ReadFile(name)</code></td><td><code>LireFichier</code></td><td>returns the whole content (string)</td></tr>
+  <tr><td><code>ReadLines(name)</code></td><td><code>LignesFichier</code></td><td>returns the lines (list of strings)</td></tr>
+  <tr><td><code>FileExists(name)</code></td><td><code>FichierExiste</code></td><td>True if the file exists</td></tr>
+</table>
+<pre><code><span class="kw">If</span> <span class="kw">NOT</span> FileExists(<span class="st">"marks.csv"</span>) <span class="kw">Then</span>
+    WriteFile(<span class="st">"marks.csv"</span>, <span class="st">"Awa;15"</span>)
+<span class="kw">EndIf</span>
+AppendFile(<span class="st">"marks.csv"</span>, <span class="st">"\nPaul;11"</span>)
+<span class="kw">For Each</span> line <span class="kw">In</span> ReadLines(<span class="st">"marks.csv"</span>) <span class="kw">Do</span>
+    Print(line)
+<span class="kw">EndFor</span></code></pre>
+<div class="note"><b>Safety</b> Files are read and written in the algorithm's folder: <b>save it first</b>. Only the <code>.txt .csv .dat .json .md .log</code> extensions are allowed, paths such as <code>..</code> or <code>C:\</code> are refused and the size is capped. Going back in step-by-step mode is disabled when the algorithm writes to a file.</div>
+
+<h3 id="importer">Importing another file</h3>
+<p><code>Import "tools.agc"</code> (French: <code>Importer</code>), at the top of the algorithm, adds the structs, constants, functions and procedures of that file, which must be in the same folder. You can build a reusable library this way (see the example <code>V5_Importer_Bibliotheque.agc</code>). Circular imports (A imports B which imports A) are detected and explained.</p>
+<pre><code><span class="kw">Import</span> <span class="st">"tools.agc"</span>                  <span class="cm">// contains Function Max3(a, b, c : integer) : integer</span>
+
+<span class="kw">Algorithm</span> Main
+<span class="kw">Begin</span>
+    Print(Max3(<span class="nb">4</span>, <span class="nb">9</span>, <span class="nb">2</span>))
+<span class="kw">End</span></code></pre>
+
+<h3 id="operateurs">Operators</h3>
+<table>
+  <tr><th>Category</th><th>Operators</th></tr>
+  <tr><td>Arithmetic</td><td><code>+ - * /</code>, <code>div</code> (integer division), <code>mod</code> (remainder), <code>^</code> (power)</td></tr>
+  <tr><td>Comparison</td><td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td></tr>
+  <tr><td>Logical</td><td><code>AND</code>, <code>OR</code>, <code>NOT</code> (French <code>ET</code>, <code>OU</code>, <code>NON</code>)</td></tr>
+  <tr><td>Text</td><td><code>+</code> concatenates two strings</td></tr>
+</table>
+
+<h3 id="integrees">Built-in functions</h3>
+<p>Built-in functions compute a value: they are used in an expression (<code>x &lt;- Sqrt(y)</code>, <code>Print(Upper(name))</code>). The English and French names are both accepted; the English name is suggested when the interface is in English. Case and accents don't matter.</p>
+<table>
+  <tr><th>Function</th><th>French name</th><th>Result</th><th>Example</th><th>Gives</th></tr>
+  <tr><th colspan="5">Numbers</th></tr>
+  <tr><td><code>Sqrt(x)</code></td><td><code>Racine(x)</code></td><td>Square root (x ≥ 0)</td><td><code>Sqrt(16)</code></td><td><code>4</code></td></tr>
+  <tr><td><code>Pow(x, n)</code></td><td><code>Puissance(x, n)</code></td><td>x to the power n (also <code>x ^ n</code>)</td><td><code>Pow(2, 10)</code></td><td><code>1024</code></td></tr>
+  <tr><td><code>Abs(x)</code></td><td><code>Absolu(x)</code></td><td>Absolute value</td><td><code>Abs(-7)</code></td><td><code>7</code></td></tr>
+  <tr><td><code>Round(x)</code></td><td><code>Arrondi(x)</code></td><td>Rounds to the nearest integer (0.5 goes away from zero)</td><td><code>Round(2.5)</code></td><td><code>3</code></td></tr>
+  <tr><td><code>Round(x, d)</code></td><td><code>Arrondi(x, d)</code></td><td>Rounds to d decimal places</td><td><code>Round(3.14159, 2)</code></td><td><code>3.14</code></td></tr>
+  <tr><td><code>Floor(x)</code></td><td><code>Ent(x)</code></td><td>Integer part, rounded down</td><td><code>Floor(7.9)</code></td><td><code>7</code></td></tr>
+  <tr><td><code>Ceil(x)</code></td><td><code>Plafond(x)</code></td><td>Rounded up</td><td><code>Ceil(7.1)</code></td><td><code>8</code></td></tr>
+  <tr><td><code>Max(a, b, …)</code></td><td><code>Maximum(a, b, …)</code></td><td>The largest value (2 to 10 arguments)</td><td><code>Max(3, 9, 4)</code></td><td><code>9</code></td></tr>
+  <tr><td><code>Min(a, b, …)</code></td><td><code>Minimum(a, b, …)</code></td><td>The smallest value</td><td><code>Min(3, 9, 4)</code></td><td><code>3</code></td></tr>
+  <tr><td><code>Modulo(a, b)</code></td><td><code>Modulo(a, b)</code></td><td>Remainder of the division (like <code>a mod b</code>)</td><td><code>Modulo(17, 5)</code></td><td><code>2</code></td></tr>
+  <tr><td><code>IsEven(n)</code></td><td><code>EstPair(n)</code></td><td>True if the integer n is even</td><td><code>IsEven(10)</code></td><td><code>True</code></td></tr>
+  <tr><td><code>IsOdd(n)</code></td><td><code>EstImpair(n)</code></td><td>True if the integer n is odd</td><td><code>IsOdd(10)</code></td><td><code>False</code></td></tr>
+  <tr><td><code>Pi()</code></td><td><code>Pi()</code></td><td>The number π</td><td><code>Round(Pi(), 4)</code></td><td><code>3.1416</code></td></tr>
+  <tr><td><code>Cos(x), Sin(x), Tan(x)</code></td><td><code>Cos, Sin, Tan</code></td><td>Trigonometry (x in radians)</td><td><code>Cos(0)</code></td><td><code>1</code></td></tr>
+  <tr><td><code>Log(x)</code></td><td><code>Logarithme(x)</code></td><td>Natural logarithm (x &gt; 0)</td><td><code>Log(1)</code></td><td><code>0</code></td></tr>
+  <tr><td><code>Log10(x)</code></td><td><code>Log10(x)</code></td><td>Base-10 logarithm</td><td><code>Log10(1000)</code></td><td><code>3</code></td></tr>
+  <tr><td><code>Exp(x)</code></td><td><code>Exponentielle(x)</code></td><td>e to the power x</td><td><code>Exp(0)</code></td><td><code>1</code></td></tr>
+  <tr><th colspan="5">Random</th></tr>
+  <tr><td><code>Random()</code></td><td><code>Alea()</code></td><td>Random real between 0 (included) and 1 (excluded)</td><td><code>Random()</code></td><td><code>0.7341…</code></td></tr>
+  <tr><td><code>Random(n)</code></td><td><code>Alea(n)</code></td><td>Random integer from 0 to n − 1</td><td><code>Random(6) + 1</code></td><td><code>a die: 1 to 6</code></td></tr>
+  <tr><td><code>RandomBetween(a, b)</code></td><td><code>AleaEntre(a, b)</code></td><td>Random integer between a and b included</td><td><code>RandomBetween(1, 100)</code></td><td><code>1 to 100</code></td></tr>
+  <tr><th colspan="5">Texts</th></tr>
+  <tr><td><code>Length(t)</code></td><td><code>Longueur(t)</code></td><td>Number of characters of a text, or of cells of an array / elements of a list</td><td><code>Length(&quot;algo&quot;)</code></td><td><code>4</code></td></tr>
+  <tr><td><code>Upper(t)</code></td><td><code>Majuscule(t)</code></td><td>Text in upper case</td><td><code>Upper(&quot;abc&quot;)</code></td><td><code>&quot;ABC&quot;</code></td></tr>
+  <tr><td><code>Lower(t)</code></td><td><code>Minuscule(t)</code></td><td>Text in lower case</td><td><code>Lower(&quot;ABC&quot;)</code></td><td><code>&quot;abc&quot;</code></td></tr>
+  <tr><td><code>Substring(t, start, n)</code></td><td><code>SousChaine(t, début, n)</code></td><td>n characters from position start (counted from 0)</td><td><code>Substring(&quot;sunday&quot;, 3, 3)</code></td><td><code>&quot;day&quot;</code></td></tr>
+  <tr><td><code>IndexOf(t, pattern)</code></td><td><code>Position(t, motif)</code></td><td>Position of the pattern in the text (from 0), or −1 if absent</td><td><code>IndexOf(&quot;sunday&quot;, &quot;day&quot;)</code></td><td><code>3</code></td></tr>
+  <tr><td><code>Contains(t, pattern)</code></td><td><code>Contient(t, motif)</code></td><td>True if the pattern appears in the text</td><td><code>Contains(&quot;hello&quot;, &quot;ell&quot;)</code></td><td><code>True</code></td></tr>
+  <tr><td><code>Replace(t, old, new)</code></td><td><code>Remplacer(t, ancien, nouveau)</code></td><td>Replaces each “old” with “new”</td><td><code>Replace(&quot;a-b-c&quot;, &quot;-&quot;, &quot;+&quot;)</code></td><td><code>&quot;a+b+c&quot;</code></td></tr>
+  <tr><td><code>Reverse(t)</code></td><td><code>Inverser(t)</code></td><td>The text backwards</td><td><code>Reverse(&quot;radar&quot;)</code></td><td><code>&quot;radar&quot;</code></td></tr>
+  <tr><td><code>Trim(t)</code></td><td><code>SansEspaces(t)</code></td><td>Removes spaces at the start and the end</td><td><code>Trim(&quot;  yes &quot;)</code></td><td><code>&quot;yes&quot;</code></td></tr>
+  <tr><td><code>Ord(c)</code></td><td><code>CodeCar(c)</code></td><td>Code (ASCII / Unicode) of the first character</td><td><code>Ord(&quot;A&quot;)</code></td><td><code>65</code></td></tr>
+  <tr><td><code>Chr(n)</code></td><td><code>Car(n)</code></td><td>Character whose code is n</td><td><code>Chr(97)</code></td><td><code>&quot;a&quot;</code></td></tr>
+  <tr><td><code>t[i]</code></td><td><code>t[i]</code></td><td>Character number i of a text (from 0)</td><td><code>&quot;algo&quot;[0]</code></td><td><code>&quot;a&quot;</code></td></tr>
+  <tr><th colspan="5">Conversions</th></tr>
+  <tr><td><code>ToInt(v)</code></td><td><code>EnEntier(v)</code></td><td>Converts a text or a real to an integer (truncation)</td><td><code>ToInt(&quot;42&quot;)</code></td><td><code>42</code></td></tr>
+  <tr><td><code>ToFloat(v)</code></td><td><code>EnReel(v)</code></td><td>Converts a text or an integer to a real (a decimal comma is accepted)</td><td><code>ToFloat(&quot;3,5&quot;)</code></td><td><code>3.5</code></td></tr>
+  <tr><td><code>ToString(v)</code></td><td><code>EnChaine(v)</code></td><td>Converts a value to text</td><td><code>ToString(12) + &quot;€&quot;</code></td><td><code>&quot;12€&quot;</code></td></tr>
+  <tr><th colspan="5">Inverse trigonometry and sign</th></tr>
+  <tr><td><code>Acos(x), Asin(x), Atan(x)</code></td><td><code>Acos, Asin, Atan</code></td><td>Arc cosine, arc sine, arc tangent (result in radians)</td><td><code>Round(Acos(0), 4)</code></td><td><code>1.5708</code></td></tr>
+  <tr><td><code>Sign(x)</code></td><td><code>Signe(x)</code></td><td>−1, 0 or 1 depending on the sign of x</td><td><code>Sign(-7)</code></td><td><code>-1</code></td></tr>
+  <tr><th colspan="5">Arithmetic</th></tr>
+  <tr><td><code>Gcd(a, b)</code></td><td><code>Pgcd(a, b)</code></td><td>Greatest common divisor</td><td><code>Gcd(84, 36)</code></td><td><code>12</code></td></tr>
+  <tr><td><code>Lcm(a, b)</code></td><td><code>Ppcm(a, b)</code></td><td>Least common multiple</td><td><code>Lcm(4, 6)</code></td><td><code>12</code></td></tr>
+  <tr><td><code>IsPrime(n)</code></td><td><code>EstPremier(n)</code></td><td>True if n is a prime number</td><td><code>IsPrime(97)</code></td><td><code>True</code></td></tr>
+  <tr><td><code>Factorial(n)</code></td><td><code>Factorielle(n)</code></td><td>n! = 1 × 2 × … × n (n from 0 to 170)</td><td><code>Factorial(5)</code></td><td><code>120</code></td></tr>
+  <tr><th colspan="5">Statistics on an array</th></tr>
+  <tr><td><code>Sum(t) or Sum(t, start, end)</code></td><td><code>Somme</code></td><td>Sum of the cells (all, or from start to end)</td><td><code>Sum(t)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>Mean(t …)</code></td><td><code>Moyenne</code></td><td>Mean of the cells</td><td><code>Mean(marks)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>Variance(t …), StdDev(t …)</code></td><td><code>Variance, EcartType</code></td><td>Variance and standard deviation (divided by the count)</td><td><code>StdDev(t)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>Median(t …)</code></td><td><code>Mediane</code></td><td>Median of the cells</td><td><code>Median(t, 0, 4)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>Quartile1(t …), Quartile3(t …)</code></td><td><code>Quartile1, Quartile3</code></td><td>Quartiles, calculator method (median of each half)</td><td><code>Quartile1(t)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>Quartile1Bis(t …), Quartile3Bis(t …)</code></td><td><code>Quartile1Bis, Quartile3Bis</code></td><td>Quartiles, official French definition (ranks ⌈n/4⌉ and ⌈3n/4⌉)</td><td><code>Quartile3Bis(t)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>ArrayMin(t …), ArrayMax(t …)</code></td><td><code>MinTableau, MaxTableau</code></td><td>Smallest / largest cell</td><td><code>ArrayMax(t)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>ArgMin(t …), ArgMax(t …)</code></td><td><code>PosMin, PosMax</code></td><td>Index of the smallest / largest cell</td><td><code>ArgMax(t)</code></td><td><code>—</code></td></tr>
+  <tr><th colspan="5">Probability</th></tr>
+  <tr><td><code>Binomial(n, k)</code></td><td><code>CoeffBinomial(n, k)</code></td><td>Number of ways to choose k objects among n</td><td><code>Binomial(5, 2)</code></td><td><code>10</code></td></tr>
+  <tr><td><code>BinomialPdf(n, p, k)</code></td><td><code>LoiBinomiale(n, p, k)</code></td><td>P(X = k) for X following the binomial distribution B(n, p)</td><td><code>BinomialPdf(4, 0.5, 2)</code></td><td><code>0.375</code></td></tr>
+  <tr><td><code>StdNormalCdf(x)</code></td><td><code>LoiNormaleCR(x)</code></td><td>P(X &lt; x) for the standard normal distribution</td><td><code>Round(StdNormalCdf(1.96), 3)</code></td><td><code>0.975</code></td></tr>
+  <tr><td><code>NormalCdf(m, σ, x)</code></td><td><code>LoiNormale(m, σ, x)</code></td><td>P(X &lt; x) for the normal distribution N(m, σ²)</td><td><code>Round(NormalCdf(10, 2, 12), 4)</code></td><td><code>0.8413</code></td></tr>
+  <tr><td><code>InvStdNormal(p)</code></td><td><code>InverseLoiNormaleCR(p)</code></td><td>The number x such that P(X &lt; x) = p</td><td><code>Round(InvStdNormal(0.975), 2)</code></td><td><code>1.96</code></td></tr>
+  <tr><td><code>InvNormal(m, σ, p)</code></td><td><code>InverseLoiNormale(m, σ, p)</code></td><td>The same for N(m, σ²)</td><td><code>InvNormal(100, 15, 0.5)</code></td><td><code>100</code></td></tr>
+  <tr><th colspan="5">Procedures (statements alone on their line)</th></tr>
+  <tr><td><code>Pause()</code></td><td><code>Pause()</code></td><td>Waits for the user to press Enter in the console</td><td><code>Pause()</code></td><td><code>—</code></td></tr>
+  <tr><td><code>DrawPoint(x, y [, colour])</code></td><td><code>TracerPoint</code></td><td>Draws a point in the Graphics tab</td><td><code>DrawPoint(1, 2, &quot;red&quot;)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>DrawSegment(x1, y1, x2, y2 [, colour])</code></td><td><code>TracerSegment</code></td><td>Draws a segment in the Graphics tab</td><td><code>DrawSegment(0, 0, 3, 4)</code></td><td><code>—</code></td></tr>
+  <tr><td><code>ClearDrawing()</code></td><td><code>EffacerDessin()</code></td><td>Clears the plane</td><td><code>ClearDrawing()</code></td><td><code>—</code></td></tr>
+</table>
+<p class="astuce">In the editor, type the beginning of a function name: the autocompletion list shows its description, and while you type the arguments a tooltip recalls the expected parameters.</p>
+
+<h4 id="algobox">AlgoBox functions and statements</h4>
+<p>Every AlgoBox function exists in AlgoCraft. Their AlgoBox name is even accepted as is (<code>ALGOBOX_ALEA_ENT(1, 6)</code> works), so you can reuse an algorithm written with AlgoBox. Be careful: in AlgoCraft, array cells are numbered from <b>0</b>.</p>
+<table>
+  <tr><th>AlgoBox</th><th>AlgoCraft</th></tr>
+  <tr><td><code>sqrt</code>, <code>pow</code>, <code>abs</code>, <code>floor</code>, <code>cos</code>, <code>sin</code>, <code>tan</code>, <code>acos</code>, <code>asin</code>, <code>atan</code>, <code>exp</code>, <code>log</code>, <code>random()</code>, <code>Math.PI</code>, <code>n%p</code></td>
+      <td><code>Sqrt</code>, <code>Pow</code>, <code>Abs</code>, <code>Floor</code>, <code>Cos</code>, <code>Sin</code>, <code>Tan</code>, <code>Acos</code>, <code>Asin</code>, <code>Atan</code>, <code>Exp</code>, <code>Log</code>, <code>Random()</code>, <code>Pi()</code>, <code>n mod p</code></td></tr>
+  <tr><td><code>ALGOBOX_ARRONDIR(x, n)</code></td><td><code>Round(x, n)</code></td></tr>
+  <tr><td><code>ALGOBOX_ALEA_ENT(p, n)</code></td><td><code>RandomBetween(p, n)</code></td></tr>
+  <tr><td><code>ALGOBOX_SOMME</code>, <code>_MOYENNE</code>, <code>_VARIANCE</code>, <code>_ECART_TYPE</code>, <code>_MEDIANE</code>, <code>_QUARTILE1</code>, <code>_QUARTILE3</code>, <code>_QUARTILE1_BIS</code>, <code>_QUARTILE3_BIS</code>, <code>_MINIMUM</code>, <code>_MAXIMUM</code>, <code>_POS_MINIMUM</code>, <code>_POS_MAXIMUM</code> (list, start, end)</td>
+      <td><code>Sum</code>, <code>Mean</code>, <code>Variance</code>, <code>StdDev</code>, <code>Median</code>, <code>Quartile1</code>, <code>Quartile3</code>, <code>Quartile1Bis</code>, <code>Quartile3Bis</code>, <code>ArrayMin</code>, <code>ArrayMax</code>, <code>ArgMin</code>, <code>ArgMax</code> (array [, start, end])</td></tr>
+  <tr><td><code>ALGOBOX_COEFF_BINOMIAL</code>, <code>ALGOBOX_LOI_BINOMIALE</code>, <code>ALGOBOX_LOI_NORMALE_CR</code>, <code>ALGOBOX_LOI_NORMALE</code>, <code>ALGOBOX_INVERSE_LOI_NORMALE_CR</code>, <code>ALGOBOX_INVERSE_LOI_NORMALE</code>, <code>ALGOBOX_FACTORIELLE</code></td>
+      <td><code>Binomial</code>, <code>BinomialPdf</code>, <code>StdNormalCdf</code>, <code>NormalCdf</code>, <code>InvStdNormal</code>, <code>InvNormal</code>, <code>Factorial</code></td></tr>
+  <tr><td><code>mystring.substr(p, n)</code>, <code>.length</code>, <code>.charCodeAt(p)</code>, <code>String.fromCharCode(p)</code>, <code>.toString()</code>, <code>parseInt</code>, <code>parseFloat</code></td>
+      <td><code>Substring(t, p, n)</code>, <code>Length(t)</code>, <code>Ord(t[p])</code>, <code>Chr(p)</code>, <code>ToString</code>, <code>ToInt</code>, <code>ToFloat</code></td></tr>
+  <tr><td><code>AFFICHER</code>, <code>LIRE</code>, <code>PREND_LA_VALEUR</code>, <code>PAUSE</code>, <code>TRACER_POINT</code>, <code>TRACER_SEGMENT</code></td>
+      <td><code>Print</code>, <code>Read</code>, <code>&lt;-</code>, <code>Pause()</code>, <code>DrawPoint(x, y)</code>, <code>DrawSegment(x1, y1, x2, y2)</code></td></tr>
+</table>
+<p class="note">Statistics: <code>Sum(marks)</code> covers the whole array, <code>Sum(marks, 2, 5)</code> cells 2 to 5. For an array received as a parameter, the size is unknown: give the indices, <code>Sum(t, 0, n - 1)</code>.</p>
+<h4 id="dessin">Drawing in a graph</h4>
+<pre><code><span class="cm">// a house: 4 walls and a red roof</span>
+DrawSegment(0, 0, 4, 0)
+DrawSegment(4, 0, 4, 4)
+DrawSegment(4, 4, 0, 4)
+DrawSegment(0, 4, 0, 0)
+DrawSegment(0, 4, 2, 6, <span class="st">"red"</span>)
+DrawSegment(2, 6, 4, 4, <span class="st">"red"</span>)
+DrawPoint(2, 2, <span class="st">"green"</span>)</code></pre>
+<p>The drawing appears in the <b>Graphics</b> tab of the bottom panel, which opens at the end of the run. The plane adapts automatically to the elements drawn. Recognised colours: red, blue, green, black, orange, yellow, purple, pink, grey, brown, cyan (or their French names). In translations (Python, C…), drawings become comments: the translated program displays the same thing as AlgoCraft.</p>
+
+<h3 id="anglais">French and English keywords</h3>
+<p>English keywords are accepted everywhere, and both languages can be mixed. <b>Edit › Keywords in English</b> (or <b>in French</b>) converts the whole code automatically: your variable names, texts and comments do not change. The full table is in the <a href="#dictionnaire">keyword dictionary</a>.</p>
+<table>
+  <tr><th>French</th><th>English</th><th>French</th><th>English</th></tr>
+  <tr><td><code>Algorithme</code></td><td><code>Algorithm</code></td><td><code>Ecrire</code> / <code>Lire</code></td><td><code>Print</code> / <code>Read</code></td></tr>
+  <tr><td><code>Debut</code> / <code>Fin</code></td><td><code>Begin</code> / <code>End</code></td><td><code>Si … Alors … Sinon … FinSi</code></td><td><code>If … Then … Else … EndIf</code></td></tr>
+  <tr><td><code>Pour i allant de 1 à 10 Faire … FinPour</code></td><td><code>For i from 1 to 10 Do … EndFor</code></td><td><code>Pour Chaque x Dans t Faire</code></td><td><code>For Each x In t Do</code></td></tr>
+  <tr><td><code>TantQue … Faire … FinTantQue</code></td><td><code>While … Do … EndWhile</code></td><td><code>Repeter … Jusqu'à</code></td><td><code>Repeat … Until</code></td></tr>
+  <tr><td><code>Repeter 3 Fois … FinRepeter</code></td><td><code>Repeat 3 Times … EndRepeat</code></td><td><code>Sortir</code> / <code>Continuer</code></td><td><code>Break</code> / <code>Continue</code></td></tr>
+  <tr><td><code>Fonction … FinFonction</code></td><td><code>Function … EndFunction</code></td><td><code>Procedure … FinProcedure</code></td><td><code>Procedure … EndProcedure</code></td></tr>
+  <tr><td><code>Retourne</code></td><td><code>Return</code></td><td><code>entier, reel, chaine, booleen</code></td><td><code>integer, real, string, boolean</code></td></tr>
+  <tr><td><code>tableau[n] de T</code></td><td><code>array[n] of T</code></td><td><code>ET, OU, NON, Vrai, Faux</code></td><td><code>AND, OR, NOT, True, False</code></td></tr>
+  <tr><td><code>liste de, pile de, file de</code></td><td><code>list of, stack of, queue of</code></td><td><code>Importer</code></td><td><code>Import</code></td></tr>
+</table>
+<p>When the interface is in English (<b>Language › English</b>), everything switches: menus, buttons, tooltips, hover help, autocompletion (English names of functions: <code>Sqrt</code>, <code>Max</code>…), built-in examples (comments and texts translated), language cheat sheet, error messages and suggested fixes.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="dictionnaire">
+<h2><span class="num">8</span>Keyword dictionary</h2>
+<p>Every word of the language, in English and French. Case and accents don't matter (<code>Répéter</code> = <code>repeter</code>), and closing words can be written in one or two words (<code>EndIf</code> = <code>End If</code> = <code>FinSi</code>). Hover over a keyword in the editor to show its help.</p>
+<table>
+  <tr><th>English</th><th>French</th><th>Category</th><th>Role</th><th>Example</th></tr>
+  <tr><td><code>Algorithm</code></td><td><code>Algorithme</code></td><td>Structure</td><td>First line: names the algorithm (optional).</td><td><code>Algorithm Average</code></td></tr>
+  <tr><td><code>Constants</code></td><td><code>Constantes</code></td><td>Structure</td><td>Section of fixed values that never change.</td><td><code>Constants<br>&nbsp;&nbsp;N = 10</code></td></tr>
+  <tr><td><code>Variables</code></td><td><code>Variables</code></td><td>Structure</td><td>Variable declaration section: <code>name : type</code>.</td><td><code>Variables<br>&nbsp;&nbsp;age : integer</code></td></tr>
+  <tr><td><code>Begin</code></td><td><code>Debut / Début</code></td><td>Structure</td><td>Start of the statements of the program (or of a routine).</td><td><code>Begin</code></td></tr>
+  <tr><td><code>End</code></td><td><code>Fin</code></td><td>Structure</td><td>End of the main program.</td><td><code>End</code></td></tr>
+  <tr><td><code>Import</code></td><td><code>Importer</code></td><td>Structure</td><td>Adds the routines and structs of another .agc file.</td><td><code>Import "tools.agc"</code></td></tr>
+  <tr><td><code>integer</code></td><td><code>entier</code></td><td>Type</td><td>Whole number: −3, 0, 42.</td><td><code>n : integer</code></td></tr>
+  <tr><td><code>real</code></td><td><code>reel</code></td><td>Type</td><td>Decimal number (written with a point): 3.14.</td><td><code>price : real</code></td></tr>
+  <tr><td><code>string</code></td><td><code>chaine</code></td><td>Type</td><td>Text between double quotes.</td><td><code>name : string</code></td></tr>
+  <tr><td><code>char</code></td><td><code>caractere</code></td><td>Type</td><td>A single character (handled as a one-letter text).</td><td><code>c : char</code></td></tr>
+  <tr><td><code>boolean</code></td><td><code>booleen</code></td><td>Type</td><td>Logical value: True or False.</td><td><code>found : boolean</code></td></tr>
+  <tr><td><code>array[n] of T</code></td><td><code>tableau[n] de T</code></td><td>Type</td><td>n cells of type T, numbered from 0 to n − 1. Several dimensions: array[3, 4].</td><td><code>t : array[10] of integer</code></td></tr>
+  <tr><td><code>list of / stack of / queue of T</code></td><td><code>liste de / pile de / file de T</code></td><td>Type</td><td>Collections that grow during execution.</td><td><code>p : stack of string</code></td></tr>
+  <tr><td><code>Struct … EndStruct</code></td><td><code>Structure … FinStructure</code></td><td>Type</td><td>Defines a type made of several fields (also Type … EndType).</td><td><code>Struct Point<br>&nbsp;&nbsp;x, y : real<br>EndStruct</code></td></tr>
+  <tr><td><code>True / False</code></td><td><code>Vrai / Faux</code></td><td>Value</td><td>The two boolean values.</td><td><code>found &lt;- False</code></td></tr>
+  <tr><td><code>&lt;-</code></td><td><code>&lt;-</code></td><td>Statement</td><td>Assignment: the variable on the left receives the value on the right (also ← and :=).</td><td><code>x &lt;- x + 1</code></td></tr>
+  <tr><td><code>Print</code></td><td><code>Ecrire / Afficher</code></td><td>Statement</td><td>Displays texts and values, then moves to the next line.</td><td><code>Print("x = ", x)</code></td></tr>
+  <tr><td><code>Read</code></td><td><code>Lire / Saisir</code></td><td>Statement</td><td>Waits for an input in the console and stores it in the variable (checked against the type).</td><td><code>Read(age)</code></td></tr>
+  <tr><td><code>If … Then … EndIf</code></td><td><code>Si … Alors … FinSi</code></td><td>Condition</td><td>Runs the block only if the condition is true.</td><td><code>If x &gt; 0 Then</code></td></tr>
+  <tr><td><code>ElseIf</code></td><td><code>SinonSi</code></td><td>Condition</td><td>Tests another condition if the previous ones were false (also Else If).</td><td><code>ElseIf x = 0 Then</code></td></tr>
+  <tr><td><code>Else</code></td><td><code>Sinon</code></td><td>Condition</td><td>Block run if no condition is true.</td><td><code>Else</code></td></tr>
+  <tr><td><code>For … from … to … Do … EndFor</code></td><td><code>Pour … allant de … à … Faire … FinPour</code></td><td>Loop</td><td>Counter loop; <code>step</code> changes the increment.</td><td><code>For i from 1 to 10 Do</code></td></tr>
+  <tr><td><code>step</code></td><td><code>pas</code></td><td>Loop</td><td>Increment of the counter of a For loop (negative: counting down).</td><td><code>For i from 10 to 1 step -1</code></td></tr>
+  <tr><td><code>For Each … In … Do … EndFor</code></td><td><code>Pour Chaque … Dans … Faire … FinPour</code></td><td>Loop</td><td>Walks through each cell of an array or list, or each letter of a text.</td><td><code>For Each x In t Do</code></td></tr>
+  <tr><td><code>While … Do … EndWhile</code></td><td><code>TantQue … Faire … FinTantQue</code></td><td>Loop</td><td>Repeats while the condition is true (tested before each iteration).</td><td><code>While i &lt; 10 Do</code></td></tr>
+  <tr><td><code>Repeat … Until</code></td><td><code>Repeter … Jusqu'à</code></td><td>Loop</td><td>Repeats until the condition is true (at least one iteration).</td><td><code>Until n &gt; 0</code></td></tr>
+  <tr><td><code>Repeat … Times … EndRepeat</code></td><td><code>Repeter … Fois … FinRepeter</code></td><td>Loop</td><td>Repeats the block exactly n times.</td><td><code>Repeat 5 Times</code></td></tr>
+  <tr><td><code>Do</code></td><td><code>Faire</code></td><td>Loop</td><td>Ends the header of a For / While loop (optional).</td><td><code>While x &gt; 0 Do</code></td></tr>
+  <tr><td><code>Break</code></td><td><code>Sortir</code></td><td>Loop</td><td>Leaves the current loop immediately.</td><td><code>If found Then Break EndIf</code></td></tr>
+  <tr><td><code>Continue</code></td><td><code>Continuer</code></td><td>Loop</td><td>Goes straight to the next iteration of the loop.</td><td><code>If x &lt; 0 Then Continue EndIf</code></td></tr>
+  <tr><td><code>Function … EndFunction</code></td><td><code>Fonction … FinFonction</code></td><td>Routine</td><td>Sub-program that computes and returns a value.</td><td><code>Function Square(x : integer) : integer</code></td></tr>
+  <tr><td><code>Procedure … EndProcedure</code></td><td><code>Procedure … FinProcedure</code></td><td>Routine</td><td>Sub-program that returns nothing (it can change E/S and S parameters).</td><td><code>Procedure Show(t : string)</code></td></tr>
+  <tr><td><code>Return</code></td><td><code>Retourne</code></td><td>Routine</td><td>Returns the result of a function (also Retourner, Renvoyer).</td><td><code>Return x * x</code></td></tr>
+  <tr><td><code>E / S / E/S</code> (also <code>in</code>, <code>out</code>, <code>inout</code>, <code>var</code>, <code>ref</code>)</td><td><code>E / S / E/S</code></td><td>Routine</td><td>Parameter mode: input (by value), output or input/output (by reference).</td><td><code>Procedure Swap(E/S a : integer, E/S b : integer)</code></td></tr>
+  <tr><td><code>AND</code></td><td><code>ET</code></td><td>Operator</td><td>True if both conditions are true.</td><td><code>(x &gt; 0) AND (x &lt; 10)</code></td></tr>
+  <tr><td><code>OR</code></td><td><code>OU</code></td><td>Operator</td><td>True if at least one condition is true.</td><td><code>x = 0 OR y = 0</code></td></tr>
+  <tr><td><code>NOT</code></td><td><code>NON</code></td><td>Operator</td><td>Negates a condition.</td><td><code>NOT found</code></td></tr>
+  <tr><td><code>div</code></td><td><code>div</code></td><td>Operator</td><td>Integer division.</td><td><code>17 div 5 → 3</code></td></tr>
+  <tr><td><code>mod</code></td><td><code>mod</code></td><td>Operator</td><td>Remainder of the integer division.</td><td><code>17 mod 5 → 2</code></td></tr>
+  <tr><td><code>// … , # … , /* … */</code></td><td><code></code></td><td>Comment</td><td>Text ignored by AlgoCraft, to explain the code.</td><td><code>// compute the average</code></td></tr>
+</table>
+<p>A keyword can be used as a variable name when there is no ambiguity (<code>start &lt;- 0</code>, <code>debut &lt;- 0</code>, <code>fin &lt;- 10</code>). Reserved: <code>and</code>/<code>et</code>, <code>or</code>/<code>ou</code>, <code>not</code>/<code>non</code>, <code>div</code>, <code>mod</code>, <code>true</code>/<code>vrai</code>, <code>false</code>/<code>faux</code>.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="execution">
+<h2><span class="num">9</span>Running an algorithm</h2>
+<p>Press <kbd>F5</kbd> or click <b>Run</b>. The algorithm is checked first; if it contains an error, the error is reported and the cursor goes to the faulty line. Otherwise it runs in a separate thread: the interface stays usable and <b>Stop</b> interrupts it at any time.</p>
+
+<h3 id="console">Console and input</h3>
+<p>When the algorithm reaches <code>Read(x)</code>, the console shows “Value of x:” and waits for your input; confirm with <kbd>Enter</kbd>. An input that doesn't match the type (text for an integer, for example) is refused with an explanation, and the question is asked again. The <kbd>↑</kbd> <kbd>↓</kbd> arrows recall previous inputs.</p>
+
+<h3 id="points-arret">Breakpoints</h3>
+<p>Click in the margin, left of the line numbers (or press <kbd>F9</kbd>): a <b>red dot</b> marks a breakpoint. Then start the run with <kbd>F5</kbd>: it stops <b>before</b> each marked line, the line is highlighted and the <b>Variables</b> tab shows the current value of each variable (in colour: what changed since the previous pause).</p>
+<ul>
+  <li><kbd>F5</kbd> (the button becomes <b>Continue</b>): resume until the next breakpoint;</li>
+  <li><kbd>F10</kbd> (the button becomes <b>Next line</b>): run the line and stop on the next one;</li>
+  <li><kbd>Shift</kbd>+<kbd>F5</kbd>: stop the run.</li>
+</ul>
+<p>In a loop, execution stops at every iteration. Breakpoints follow their lines when you edit the code; each file keeps its own. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F9</kbd> (or a click on “● n breakpoint(s)” in the status bar) removes them all.</p>
+
+<h3 id="pasapas">Step-by-step execution and trace table</h3>
+<p><kbd>F10</kbd> opens the step-by-step window: the current line is highlighted, and the <b>inspector</b> shows the value of each variable before the line, with “(by value)” or “(by reference → t[3])” next to each parameter. Move one line forward with <kbd>F10</kbd>, one line back with <kbd>Shift</kbd>+<kbd>F10</kbd>; <kbd>F5</kbd> continues to the next editor breakpoint (or to the end).</p>
+<p>The <b>Trace</b> tab automatically builds the table you draw on the board in class: one row per executed statement (number, code line, statement) and one column per variable, with its value just after the statement. Values that just changed are coloured and bold. Double-clicking a row highlights it in the code. <b>Copy</b> puts it on the clipboard (to paste into Excel or Word); <b>Export CSV…</b> saves it as a file that opens in Excel. The table stops at 5,000 statements.</p>
+
+<h3 id="onglets-pas">Memory, arrays, calls and going back</h3>
+<p>Next to the inspector and the trace table, the step-by-step window has three tabs designed for the course:</p>
+<div class="zones">
+  <div class="zone"><h4>Memory</h4><p>The call stack: one frame per routine call, with its variables. A by-value parameter is labelled “copy”; an <code>E/S</code> or <code>S</code> parameter shows an arrow “→ x” to the caller's variable (or “→ t[3]” for a cell).</p></div>
+  <div class="zone"><h4>Arrays</h4><p>Each array drawn cell by cell: the cell <b>read</b> by the current line lights up in blue, the cell <b>written</b> in orange. Ideal for following a sort or a search.</p></div>
+  <div class="zone"><h4>Calls</h4><p>The call tree, with the arguments and result of each call: <code>Fact(3) → 6</code>, <code>Fact(2) → 2</code>… Recursion becomes visible (example <code>V5_Recursivite_Hanoi.agc</code>).</p></div>
+  <div class="zone"><h4>Going back</h4><p><kbd>Shift</kbd>+<kbd>F10</kbd> returns to the previous step: AlgoCraft replays the algorithm with the same inputs and the same random numbers. Disabled if the algorithm writes to files.</p></div>
+</div>
+<p>To replay a run backwards and forwards like a video, use the <a href="#visualisation">array visualization</a>.</p>
+
+<h3 id="problemes">Problems tab</h3>
+<p>Errors (red) and warnings (orange) from the analysis and the run are listed with their line and column. A click puts the cursor on the line. Typical warnings: a function result called without being used, an undeclared loop counter, a <code>For</code> loop that probably needs “step -1”, a procedure that changes a by-value parameter.</p>
+
+<h3 id="variables">Variables tab</h3>
+<p>At the end of a run, the <b>Variables</b> tab lists all the variables of the main program with their type and final value (arrays and structs included). During a pause on a <a href="#points-arret">breakpoint</a>, it shows the current values. Double-click a row to copy its value.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="exercices">
+<h2><span class="num">10</span>Auto-graded exercises</h2>
+<p><b>File › Exercises…</b> opens the exercises window. Three exercises are bundled (factorial, swap with <code>E/S</code>, brackets with a stack); <b>Open an exercise…</b> loads another <code>.agcexo</code> file, for example your teacher's.</p>
+<h3>Doing an exercise</h3>
+<ol class="etapes-install">
+  <li><b>Choose the exercise</b>: the statement appears, with the required constructs (function, For loop, pass by reference…).</li>
+  <li><b>Start</b>: the <b>Open the starter code</b> button creates a tab with the starting skeleton. Write your solution in that tab.</li>
+  <li><b>Need help?</b> The <b>Hint (0/2)</b> button reveals the hints one by one.</li>
+  <li><b>Check my code</b> (<kbd>F5</kbd> in the window): AlgoCraft runs your code on each test, isolated and time-limited. Visible tests show the input, the expected output and yours; hidden tests only say passed / failed, never revealing their values.</li>
+  <li><b>Mark and report</b>: a mark out of 20 to the half point (tests: 16 points, or 20 without requirements; requirements met: 4 points), then <b>PDF report…</b> to hand in to the teacher (statement, code, test results, mark).</li>
+</ol>
+<p>Outputs are compared line by line: extra spaces are ignored and numbers are compared to within one millionth (<code>3.14159265</code> ≈ <code>3.1415927</code>, <code>3</code> = <code>3.0</code>); upper and lower case, however, matter.</p>
+<h3>Creating an exercise (teachers)</h3>
+<p>An exercise is a plain text file with the <code>.agcexo</code> extension (UTF-8), with these headings (English or French names):</p>
+<table>
+  <tr><th>Heading</th><th>Role</th></tr>
+  <tr><td><code>Title :</code> (<code>Titre</code>)</td><td>Title of the exercise.</td></tr>
+  <tr><td><code>Statement :</code> (<code>Enonce</code>)</td><td>The statement, on the following (indented) lines.</td></tr>
+  <tr><td><code>Hint :</code> (<code>Indice</code>)</td><td>A hint; repeat the line to give several, revealed in order.</td></tr>
+  <tr><td><code>Requires :</code> (<code>Exige</code>)</td><td>Required constructs, separated by commas: <code>Fonction</code>, <code>Procedure</code>, <code>Recursivite</code>, <code>ParReference</code>, <code>Pour</code>, <code>TantQue</code>, <code>Repeter</code>, <code>Tableau</code>, <code>Liste</code>, <code>Structure</code> (function, procedure, recursion, by-reference parameter, For, While, Repeat, array, list, struct).</td></tr>
+  <tr><td><code>Test : inputs =&gt; output</code></td><td>Visible test. Several inputs or several displayed lines: separated by <code>|</code>.</td></tr>
+  <tr><td><code>Hidden test : …</code> (<code>Test cache</code>)</td><td>Hidden test, same syntax.</td></tr>
+  <tr><td><code>Template :</code> (<code>Modele</code>)</td><td>The starting skeleton, up to the end of the file.</td></tr>
+</table>
+<pre><code><span class="cm"># Exercise: pass by reference (E/S)</span>
+Title : Sort two numbers with an E/S procedure
+Statement :
+  Write a procedure Order(E/S a : integer, E/S b : integer) that swaps a and b if a &gt; b.
+  The program reads x and y, calls Order(x, y), then displays “x y”.
+Hint : A temporary variable is needed to swap two values.
+Hint : Without E/S, the procedure would work on copies.
+Requires : Procedure, ParReference
+Test : 7 | 3 =&gt; 3 7
+Test : 2 | 9 =&gt; 2 9
+Hidden test : -1 | -8 =&gt; -8 -1
+Template :
+<span class="kw">Algorithm</span> Order
+<span class="cm">// …</span></code></pre>
+<div class="astuce"><b>Handing out an exercise</b> Send the <code>.agcexo</code> file to your students (e-mail, learning platform, USB stick): a double-click opens it in AlgoCraft thanks to the file association. Lines starting with <code>#</code> or <code>//</code> (outside the statement and the template) are comments.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="traduction">
+<h2><span class="num">11</span>Translation into other languages</h2>
+<p>The right-hand panel always shows the translation of the algorithm into the chosen language: <b>Python, C, C++, C#, Java or JavaScript</b>. It updates as you type. The generated code is complete and compilable: declarations, keyboard input, arrays, structs, lists, functions and procedures (parameters passed by reference are translated according to what each language allows, with an explanatory comment).</p>
+<ul>
+  <li>Change the language with the panel buttons or the toolbar list.</li>
+  <li><b>Translation › Open translation in a window</b> shows the code in a separate window, with copy and save.</li>
+  <li><b>Translation › Save translated code…</b> directly creates the <code>.py</code>, <code>.c</code>, <code>.cpp</code>, <code>.cs</code>, <code>.java</code> or <code>.js</code> file.</li>
+  <li>The panel is hidden with <kbd>Ctrl</kbd>+<kbd>T</kbd>.</li>
+</ul>
+<div class="note"><b>Translating the pseudocode itself</b> To switch the keywords of the algorithm between French and English, use <b>Edit › Keywords in English / in French</b>.</div>
+<p><b>Comments are carried over</b> into the translated code (<code>#</code> in Python, <code>//</code> elsewhere), in their place: above the statement they explain, in the right block. When switching keywords to English (or French), the comments of the examples, inserted snippets and project templates are translated too; your own comments stay as you wrote them.</p>
+<p>Every translation is checked by automated tests that actually compile and run the generated programs in all six languages.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="algorigramme">
+<h2><span class="num">12</span>Flowchart</h2>
+<p><b>Tools › Flowchart</b> draws the standard flowchart of the algorithm:</p>
+<table>
+  <tr><th>Shape</th><th>Meaning</th></tr>
+  <tr><td>Rounded rectangle</td><td>Start / end</td></tr>
+  <tr><td>Rectangle</td><td>Processing (assignment)</td></tr>
+  <tr><td>Parallelogram</td><td>Input / output</td></tr>
+  <tr><td>Diamond</td><td>Condition (If, While, Until) with its <b>Yes</b> / <b>No</b> exits</td></tr>
+  <tr><td>Hexagon</td><td>For loop (preparation)</td></tr>
+  <tr><td>Double-edged rectangle</td><td>Procedure call</td></tr>
+</table>
+<p>The branches of an <code>If</code> are placed side by side and join again; loops have their return arrow. The list at the top left shows the diagram of the <b>main program</b> or of <b>each function / procedure</b>.</p>
+<ul>
+  <li><b>Zoom</b>: − / + buttons, <kbd>Ctrl</kbd>+wheel, <kbd>Ctrl</kbd>+<kbd>0</kbd> to fit the window.</li>
+  <li><b>Moving</b>: drag with the mouse, wheel (vertical), <kbd>Shift</kbd>+wheel (horizontal), arrow keys.</li>
+  <li><b>Export</b>: PNG (high-resolution image), SVG (vector, ideal for a report), or copy to the clipboard (<kbd>Ctrl</kbd>+<kbd>C</kbd>).</li>
+  <li><b>Refresh</b> (<kbd>F5</kbd>) rebuilds the diagram after a code change.</li>
+  <li><b>Double-click</b> a shape: the editor cursor jumps to the matching line.</li>
+</ul>
+<p>Colours follow the chosen theme (light, dark, blue night).</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="visualisation">
+<h2><span class="num">13</span>Array visualization</h2>
+<p><b>Tools › Array visualization</b> runs the algorithm while recording each step, then lets you <b>replay the run</b> like a video:</p>
+<ul>
+  <li>arrays (1, 2 or 3 dimensions, of any type) are drawn cell by cell with their indices; <b>cells that just changed are highlighted</b>;</li>
+  <li>the executed line of code is shown above;</li>
+  <li>on the right: the variables (those that change are bold) and the console up to that step;</li>
+  <li>at the bottom: play / pause (<kbd>Space</kbd>), previous / next step (<kbd>←</kbd> <kbd>→</kbd>), start / end (<kbd>Home</kbd> <kbd>End</kbd>), speed from 0.25× to 10×, and a slider to jump straight to any step.</li>
+</ul>
+<p>If the algorithm reads values, type them in advance in the <b>Inputs</b> box (separated by spaces or semicolons); if some are missing, they are asked for during recording. Click <b>Run and record</b> (<kbd>F5</kbd>) to start again with other values.</p>
+<div class="astuce"><b>Ideal for sorts</b> Open the “Bubble sort” example then the visualization: each swap of cells appears in colour.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="partage">
+<h2><span class="num">14</span>Sharing code</h2>
+<p><b>Tools › Share code…</b> works in three steps:</p>
+<ol>
+  <li><b>What to share?</b> — the <b>current code</b>, an <b>.agc file</b>, the <b>translated code</b> (Python, C, C++, C#, Java, JavaScript, or the pseudocode with English / French keywords) or an already saved <b>translated file</b> (.py, .c, .cpp, .cs, .java, .js).</li>
+  <li><b>Preview</b> — the exact content that will be sent, highlighted, with its number of lines; an accompanying message can be added.</li>
+  <li><b>Send with</b> — WhatsApp, Telegram, Gmail, your mail app (e-mail), copy to the clipboard, or save a copy to a file.</li>
+</ol>
+<div class="note"><b>Long code</b> Share links have a limited length. For long code, AlgoCraft copies it automatically: just paste it (<kbd>Ctrl</kbd>+<kbd>V</kbd>) into the conversation or the message that opens.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="exemples">
+<h2><span class="num">15</span>Built-in examples</h2>
+<p><b>File › Open an example</b> (or the start page) offers ready-to-run algorithms, from the simplest to the most advanced. <b>Each example is commented line by line</b>: the comments (<code>// …</code>) explain what each declaration, loop and function is for. When the interface is in English, the examples open with keywords, comments and texts in English.</p>
+<table>
+  <tr><th>Example</th><th>Concepts</th></tr>
+  <tr><td>Hello world</td><td>variable, assignment, Print</td></tr>
+  <tr><td>Computing an average</td><td>Read, real computation, Round</td></tr>
+  <tr><td>Largest of two numbers</td><td>If / ElseIf / Else, Max</td></tr>
+  <tr><td>Multiplication table (For)</td><td>For loop, step</td></tr>
+  <tr><td>Sum with While</td><td>While loop, accumulator</td></tr>
+  <tr><td>Factorial (recursive function)</td><td>recursive function, Return</td></tr>
+  <tr><td>Bubble sort (array)</td><td>constant, array, nested loops, swap, For Each</td></tr>
+  <tr><td>Checked input (Repeat … Until)</td><td>Repeat … Until, OR / AND</td></tr>
+  <tr><td>Triangle of stars (Repeat … Times)</td><td>Repeat n Times, nested loops, concatenation</td></tr>
+  <tr><td>Class marks (For Each)</td><td>variable-size array, For Each, Length, Max / Min</td></tr>
+  <tr><td>Prime numbers (Break and Continue)</td><td>Break, Continue, IsEven, mod, boolean</td></tr>
+  <tr><td>Swapping two numbers (procedure)</td><td>procedures, local variable, pass by reference (E/S)</td></tr>
+  <tr><td>Game: guess the number</td><td>RandomBetween, Repeat n Times, Break</td></tr>
+  <tr><td>Playing with texts</td><td>text functions, palindrome, Caesar cipher</td></tr>
+  <tr><td>Drawing in a graph</td><td>DrawSegment, DrawPoint, Cos, Sin, Graphics tab</td></tr>
+  <tr><td>Square root by bisection</td><td>bisection method, While, Sqrt</td></tr>
+  <tr><td>Fibonacci sequence</td><td>Fibonacci sequence, Repeat n Times</td></tr>
+  <tr><td>Student records (structure)</td><td>structs, array of structs, fields</td></tr>
+  <tr><td>Binary search in an array</td><td>binary search, function with an array parameter, div</td></tr>
+  <tr><td>Mathematical functions</td><td>mathematical functions, Pi, IsEven, Ceil</td></tr>
+  <tr><td>Statistics and probability (AlgoBox)</td><td>statistics, Gcd, binomial distribution, normal distribution (AlgoBox functions)</td></tr>
+</table>
+<h3>Version 5 examples</h3>
+<table>
+  <tr><th>File</th><th>Concepts</th></tr>
+  <tr><td><code>V5_Parametres_Memoire.agc</code></td><td>pass by value, E/S and S, to follow in the Memory tab</td></tr>
+  <tr><td><code>V5_Recursivite_Hanoi.agc</code></td><td>recursion, call tree (towers of Hanoi)</td></tr>
+  <tr><td><code>V5_Tri_Bulles_Anime.agc</code></td><td>bubble sort to follow in the Arrays tab</td></tr>
+  <tr><td><code>V5_Piles_Files_Listes.agc</code></td><td>lists, stacks and queues</td></tr>
+  <tr><td><code>V5_Fichiers_CarnetDeNotes.agc</code></td><td>reading and writing text files (CSV mark book)</td></tr>
+  <tr><td><code>V5_Importer_Bibliotheque.agc</code> + <code>V5_BibliothequeOutils.agc</code></td><td>Import: reusing your functions</td></tr>
+</table>
+<p>The files of the <code>Examples</code> folder (1, 2 and 3-dimensional arrays, search, maximum, matrices) follow in the same menu; they are commented too.</p>
+<p>The buttons of the insertion palette and the autocompletion snippets also insert a comment line explaining the inserted structure (you can delete it).</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="mac">
+<h2><span class="num">16</span>AlgoCraft on macOS</h2>
+<p>The Mac version uses AlgoCraft's core with a native interface (Avalonia): same language, same error messages, same translations. Installation: see <a href="#install-mac">Installing on macOS</a>.</p>
+<div class="schema" aria-hidden="true">
+  <div class="l1"><b>macOS menu bar</b> · AlgoCraft · File · Edit · Run · View · Help — then the <b>toolbar</b> (New, Open, Save, Run, Stop, translation language)</div>
+  <div class="corps">
+    <div><b>Palette</b><br>statements, loops, routines, functions</div>
+    <div><b>Editor</b><br>Light+ / Dark+ highlighting, errors underlined live</div>
+    <div><b>Translation</b><br>6 languages, copy, export</div>
+  </div>
+  <div class="bas"><b>Bottom panel</b>: Console (with input) · Problems · Graphics</div>
+</div>
+<h3>What the Mac version does</h3>
+<ul>
+  <li><b>Write</b>: editor with highlighting, line numbers, formatting (<kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>F</kbd>), comment (<kbd>⌘</kbd>+<kbd>K</kbd>), insertion palette, project templates.</li>
+  <li><b>Check</b>: errors are underlined in red and warnings in orange as you type; the <b>Problems</b> panel lists them (a click goes to the line).</li>
+  <li><b>Run</b>: <kbd>F5</kbd> (or <kbd>fn</kbd>+<kbd>F5</kbd> depending on your keyboard settings), input in the console, <code>Pause()</code>, drawings in the <b>Graphics</b> tab; <kbd>⇧</kbd>+<kbd>F5</kbd> stops.</li>
+  <li><b>Translate</b>: Python, C, C++, C#, Java, JavaScript live; copy or export the file.</li>
+  <li><b>Examples, recent files, light / dark theme, French / English</b>, settings kept in <code>~/.config/AlgoCraft/reglages-mac.json</code>.</li>
+</ul>
+<h3>Mac shortcuts</h3>
+<table>
+  <tr><th>Action</th><th>Shortcut</th><th>Action</th><th>Shortcut</th></tr>
+  <tr><td>New</td><td><kbd>⌘</kbd>+<kbd>N</kbd></td><td>Undo / Redo</td><td><kbd>⌘</kbd>+<kbd>Z</kbd> / <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>Z</kbd></td></tr>
+  <tr><td>Open…</td><td><kbd>⌘</kbd>+<kbd>O</kbd></td><td>Cut / Copy / Paste</td><td><kbd>⌘</kbd>+<kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd></td></tr>
+  <tr><td>Save</td><td><kbd>⌘</kbd>+<kbd>S</kbd></td><td>Select all</td><td><kbd>⌘</kbd>+<kbd>A</kbd></td></tr>
+  <tr><td>Save as…</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>S</kbd></td><td>Format the code</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>F</kbd></td></tr>
+  <tr><td>Quit</td><td><kbd>⌘</kbd>+<kbd>Q</kbd></td><td>Comment / uncomment</td><td><kbd>⌘</kbd>+<kbd>K</kbd></td></tr>
+  <tr><td>Run</td><td><kbd>F5</kbd></td><td>Larger / smaller text</td><td><kbd>⌘</kbd>+<kbd>+</kbd> / <kbd>⌘</kbd>+<kbd>−</kbd></td></tr>
+  <tr><td>Stop</td><td><kbd>⇧</kbd>+<kbd>F5</kbd></td><td></td><td></td></tr>
+</table>
+<div class="mac"><b>Function keys</b> On Apple keyboards, <kbd>F5</kbd> sometimes controls the backlight. Press <kbd>fn</kbd>+<kbd>F5</kbd>, or tick <b>System Settings › Keyboard › Use F1, F2, etc. keys as standard function keys</b>.</div>
+<h3>Windows-only features</h3>
+<p>Step-by-step mode (memory, arrays, calls, going back), auto-graded exercises, the flowchart, array visualization, sharing, quick fixes, rename and the command palette are only available on Windows for now. <code>.agc</code> files are identical on both systems: an algorithm written on a Mac opens as is on Windows, and vice versa.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="personnaliser">
+<h2><span class="num">17</span>Themes, language and preferences</h2>
+<ul>
+  <li><b>Theme</b> (<b>View › Theme</b> or the toolbar button): Light, Dark, Blue night. All windows, the editor, the translation and the flowchart follow the theme.</li>
+  <li><b>Interface language</b> (<b>Language</b>, or the FR/EN button): French or English. Messages and the console follow the chosen language.</li>
+  <li><b>Text size</b>: <kbd>Ctrl</kbd>+wheel, <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd>.</li>
+  <li><b>Check while typing</b> and <b>Error messages under lines</b>: in the View menu.</li>
+  <li><b>Presentation mode</b> (<kbd>F11</kbd>, <b>View › Presentation mode</b>): full screen, side bar and translation hidden, larger code and console text, for projecting in class. <kbd>F11</kbd> or <kbd>Esc</kbd> to go back.</li>
+  <li><b>Minimap</b> (<b>View › Minimap</b>): the overview of the code to the right of the editor; click or drag to scroll the editor.</li>
+  <li><b>Display compatibility</b> (<b>View › Display compatibility</b>): <b>Accelerated editor rendering</b> (DirectWrite, smoother but sometimes unstable with some graphics cards, virtual machines or remote desktop) and <b>Per-monitor scaling</b> (for several screens with different scaling). By default, AlgoCraft uses the safest rendering.</li>
+  <li><b>Safe mode</b>: <code>AlgoCraft.exe --sans-echec</code> (or the environment variable <code>ALGOCRAFT_SANS_ECHEC=1</code>) starts without scaling or accelerated rendering, to get a correct display back.</li>
+</ul>
+<p>These settings, the window size, the panels shown, recent files and open files are kept from one session to the next in <code>%APPDATA%\AlgoCraft\preferences.json</code>. Deleting this file restores the default settings.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="raccourcis">
+<h2><span class="num">18</span>Keyboard shortcuts</h2>
+<table>
+  <tr><th colspan="2">Run</th><th colspan="2">Files</th></tr>
+  <tr><td><kbd>F5</kbd></td><td>Run</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New file</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>F5</kbd></td><td>Stop</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open</td></tr>
+  <tr><td><kbd>F10</kbd></td><td>Step by step</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>F10</kbd></td><td>Previous step (step-by-step window)</td><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Close the file</td></tr>
+  <tr><td><kbd>F7</kbd></td><td>Check without running</td><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>Next file</td></tr>
+  <tr><td><kbd>F9</kbd></td><td>Breakpoint</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td>New project</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F9</kbd></td><td>Remove all breakpoints</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd></td><td>Open project</td></tr>
+  <tr><th colspan="2">Edit</th><th colspan="2">View and help</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td><td>Suggestions</td><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Side bar</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>H</kbd></td><td>Find / replace</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Translation panel</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Go to line</td><td><kbd>Ctrl</kbd>+<kbd>J</kbd></td><td>Console and problems</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd></td><td>Comment</td><td><kbd>Ctrl</kbd>+wheel</td><td>Text size</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicate the line</td><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Normal size</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd></td><td>Delete the line</td><td><kbd>F1</kbd></td><td>This manual</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Format code</td><td><kbd>Shift</kbd>+<kbd>F1</kbd></td><td>AlgoCraft website</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td>Fix the error</td><td><kbd>F11</kbd></td><td>Presentation mode</td></tr>
+  <tr><td><kbd>F2</kbd></td><td>Rename</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Command palette</td></tr>
+  <tr><td><kbd>F12</kbd> or <kbd>Ctrl</kbd>+click</td><td>Go to definition</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Quick open</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>F12</kbd></td><td>All references</td><td><kbd>F8</kbd></td><td>Next problem</td></tr>
+</table>
+<div class="mac"><b>On Mac</b> Replace <kbd>Ctrl</kbd> with <kbd>⌘</kbd>: <kbd>⌘</kbd>+<kbd>N</kbd>, <kbd>⌘</kbd>+<kbd>O</kbd>, <kbd>⌘</kbd>+<kbd>S</kbd>, <kbd>⌘</kbd>+<kbd>K</kbd>… The full list is in <a href="#mac">AlgoCraft on macOS</a>.</div>
+<p>VS Code-inspired shortcuts: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> go to a symbol, <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>Alt</kbd>+<kbd>↓</kbd> move the line, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↓</kbd> multi-cursor, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> all occurrences, <kbd>Alt</kbd>+<kbd>Z</kbd> word wrap (details: <a href="#vscode">Features inspired by VS Code</a>). <b>Help › Keyboard shortcuts</b> shows the full list.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="erreurs">
+<h2><span class="num">19</span>Understanding error messages</h2>
+<p>Each message gives the line and column, explains the problem and suggests a fix when possible (<kbd>Ctrl</kbd>+<kbd>.</kbd>). When the interface is in English, the messages are in English. The most frequent ones:</p>
+<table>
+  <tr><th>Message</th><th>Meaning and solution</th></tr>
+  <tr><td><i>Variable “x” is not declared.</i></td><td>The variable doesn't appear in the Variables section (or its name is misspelt). AlgoCraft suggests the closest name and an automatic fix.</td></tr>
+  <tr><td><i>“Then” expected after the condition of the “If”</i></td><td>Each <code>If</code> ends with <code>Then</code> on the same line.</td></tr>
+  <tr><td><i>“EndIf” missing / “EndFor” expected</i></td><td>An open block is not closed. The automatic fix adds the closing keyword in the right place.</td></tr>
+  <tr><td><i>Incompatible types</i></td><td>A value of one type is stored in a variable of another type (a text in an integer). Use <code>ToInt</code>, <code>ToFloat</code> or <code>ToString</code>.</td></tr>
+  <tr><td><i>“=” compares two values; to assign, use the arrow “&lt;-”</i></td><td>In algorithmics, <code>=</code> is for comparing; assignment is written <code>x &lt;- 5</code>.</td></tr>
+  <tr><td><i>Index … out of bounds</i></td><td>An array of N cells goes from 0 to N − 1: <code>t[N]</code> does not exist.</td></tr>
+  <tr><td><i>Division by zero</i></td><td>The divisor is 0 when the computation happens: test it before dividing.</td></tr>
+  <tr><td><i>Loop stopped after … seconds of computation</i></td><td>The loop condition never becomes false: check that the tested variable changes inside the loop.</td></tr>
+  <tr><td><i>“Break” must be inside a loop</i></td><td><code>Break</code> and <code>Continue</code> are only used in a loop; to leave a function, use <code>Return</code>.</td></tr>
+  <tr><td><i>… cannot know the size of “t”, received as a parameter</i></td><td>In a routine, the size of an array parameter is unknown: add a parameter <code>n</code> for its size.</td></tr>
+  <tr><td><i>The function “f” never returns a result</i></td><td>A function must contain <code>Return value</code> on every path.</td></tr>
+  <tr><td><i>Too many nested calls</i></td><td>A recursive function calls itself endlessly: a base case is missing (<code>If n &lt;= 1 Then Return 1</code>).</td></tr>
+  <tr><td><i>“x” is passed by value to “P”: the procedure changes a copy</i></td><td>The caller won't see the change. Make the parameter <code>E/S</code> (light bulb), or write <code>E x</code> if the copy is intended.</td></tr>
+  <tr><td><i>Cannot pop: the stack is empty</i></td><td>Test <code>IsEmpty(p)</code> before <code>Pop</code> / <code>Dequeue</code>.</td></tr>
+  <tr><td><i>Circular import</i></td><td>Two files import each other: move the shared routines into a third file.</td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="depannage">
+<h2><span class="num">20</span>Frequently asked questions</h2>
+<h3>“Variable not declared” when it is</h3>
+<p>Check the spelling and that the declaration is in the <code>Variables</code> section of the right block: a variable declared in a function does not exist in the main program.</p>
+<h3>My program doesn't stop</h3>
+<p>A <code>While</code> loop whose condition stays true runs forever. Click <b>Stop</b> (<kbd>Shift</kbd>+<kbd>F5</kbd>), then use <b>step-by-step</b> mode to see why the condition doesn't change.</p>
+<h3>My procedure doesn't change my variable</h3>
+<p>The parameter is passed by value. Put <code>E/S</code> before the parameter: <code>Procedure Double(E/S x : integer)</code>.</p>
+<h3>“Index out of bounds”</h3>
+<p>Indices start at 0: an <code>array[10]</code> goes from <code>t[0]</code> to <code>t[9]</code>. A loop <code>For i from 1 to 10</code> overflows on the last iteration.</p>
+<h3>The translated code doesn't compile</h3>
+<p>First check that the algorithm runs without error in AlgoCraft. If the problem persists, report it with the code concerned via <b>Help › Report a problem…</b> or <b>Help › Contact us</b>.</p>
+<h3>Red underlines covered all the code (version 5.0)</h3>
+<p>In version 5.0, the minimap made the whole visible area look underlined, even in a correct algorithm. This is fixed: update AlgoCraft (<b>Help › Check for updates…</b>). In the meantime, <b>View › Minimap</b> hides the minimap and the problem.</p>
+<h3>Black areas, overlapping text, invisible buttons</h3>
+<p>Turn off <b>View › Display compatibility › Accelerated editor rendering</b>, or run <code>AlgoCraft.exe --sans-echec</code>. If the toolbar icons don't appear, update: since version 5, they are built into the application.</p>
+<h3>Mac: “AlgoCraft can't be opened”</h3>
+<p>Right-click the application › <b>Open</b>, or <b>System Settings › Privacy &amp; Security › Open Anyway</b>. If the message says the application “is damaged”, run <code>xattr -dr com.apple.quarantine /Applications/AlgoCraft.app</code> in Terminal (see <a href="#install-mac">Installing on macOS</a>).</p>
+<h3>Mac: F5 doesn't start the run</h3>
+<p>Use <kbd>fn</kbd>+<kbd>F5</kbd>, the <b>Run</b> button of the toolbar, or enable standard function keys in <b>System Settings › Keyboard</b>.</p>
+<h3>Double-clicking an .agc file doesn't open AlgoCraft</h3>
+<p>Reinstall AlgoCraft with <b>Associate .agc and .agcexo files</b> ticked; the association is also repaired automatically when AlgoCraft starts. Otherwise: right-click the file › <b>Open with › Choose another app</b> › AlgoCraft, “Always use this app”.</p>
+<h3>Reading or writing a text file fails</h3>
+<p>Save the algorithm first: files are looked for in its folder. Check the extension (<code>.txt .csv .dat .json .md .log</code>) and don't use a path (<code>..</code>, <code>C:\</code>).</p>
+<h3>Saved suggestions don't appear</h3>
+<p>They come from the LocalDB database. If SQL Server LocalDB is not installed, AlgoCraft works normally with the built-in suggestions.</p>
+<h3>Where are my settings?</h3>
+<p>In <code>%APPDATA%\AlgoCraft\preferences.json</code> (Windows) or <code>~/.config/AlgoCraft/reglages-mac.json</code> (Mac). The error log is <code>%LOCALAPPDATA%\AlgoCraft\algocraft.log</code>.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="glossaire">
+<h2><span class="num">21</span>Glossary</h2>
+<table>
+  <tr><th>Term</th><th>Definition</th></tr>
+  <tr><td>Algorithm</td><td>A finite sequence of instructions that solves a problem. In AlgoCraft, an <code>.agc</code> file.</td></tr>
+  <tr><td>Accumulator</td><td>A variable that builds up a result in a loop (sum, product, counter); it is initialised before the loop.</td></tr>
+  <tr><td>Assignment</td><td>Storing a value in a variable: <code>x &lt;- 5</code>.</td></tr>
+  <tr><td>Base case</td><td>In a recursive function, the situation solved without a new call; without it, recursion never stops.</td></tr>
+  <tr><td>Breakpoint</td><td>A line where execution pauses so you can look at the variables.</td></tr>
+  <tr><td>Caller</td><td>The block (main program or routine) that calls a function or procedure.</td></tr>
+  <tr><td>Constant</td><td>A name given to a value that never changes (<code>Constants</code> section).</td></tr>
+  <tr><td>Counter</td><td>The control variable of a <code>For</code> loop.</td></tr>
+  <tr><td>Diagnostic</td><td>An error or warning reported by the checker, with its line, column, advice and sometimes a fix.</td></tr>
+  <tr><td>Flowchart</td><td>A standard graphical representation of an algorithm.</td></tr>
+  <tr><td>Frame (stack frame)</td><td>The memory area created for each routine call, holding its parameters and local variables.</td></tr>
+  <tr><td>Function</td><td>A routine that returns a value with <code>Return</code>; it is used in an expression.</td></tr>
+  <tr><td>Index</td><td>The number of an array or list cell; the first one is 0.</td></tr>
+  <tr><td>Pass by reference</td><td>The routine receives the variable itself (<code>E/S</code> and <code>S</code> modes); its changes are visible to the caller.</td></tr>
+  <tr><td>Pass by value</td><td>The routine receives a copy of the argument; the original does not change.</td></tr>
+  <tr><td>Procedure</td><td>A routine that returns no value; it is called like a statement.</td></tr>
+  <tr><td>Queue</td><td>A “first in, first out” (FIFO) collection, like a waiting line.</td></tr>
+  <tr><td>Recursion</td><td>A routine that calls itself, on a smaller problem.</td></tr>
+  <tr><td>Stack</td><td>A “last in, first out” (LIFO) collection, like a pile of plates.</td></tr>
+  <tr><td>Struct</td><td>A type made of several named fields (<code>p.x</code>, <code>p.y</code>).</td></tr>
+  <tr><td>Trace table</td><td>A table showing the value of the variables after each statement (step-by-step window).</td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="apropos">
+<h2><span class="num">22</span>About</h2>
+<p>AlgoCraft was designed and developed over 3 years by CDWFS (TI-PAM) and TIPDA students as part of the Multi-tier Programming with .NET course, under the supervision of their teacher, Mr NDJE MAN. The full team list, with photos, is on the <a href="https://algocraft-wheat.vercel.app/?lang=en#equipe">website</a> and in <b>Help › About AlgoCraft</b>.</p>
+<p><b>Reporting a problem.</b> <b>Help › Report a problem…</b> (or the button offered after an error) prepares a report (version, system, end of the log, home folder replaced by “~”) and opens a pre-filled GitHub issue, which you review before sending. The algorithm's code is never attached. You can also write to the team from the website's <a href="https://algocraft-wheat.vercel.app/?lang=en#contact">contact form</a>.</p>
+<p><b>Log.</b> Internal errors are recorded in <code>%LOCALAPPDATA%\AlgoCraft\algocraft.log</code> (capped at about 1 MB).</p>
+<p><b>Credits.</b> Editor: Scintilla / ScintillaNET (Windows), AvaloniaEdit (macOS). Icons: Visual Studio Code Codicons (© Microsoft, CC BY 4.0). PDF export: iTextSharp.</p>
+<p>Website, downloads, examples and contact form: <a href="https://algocraft-wheat.vercel.app/?lang=en">algocraft-wheat.vercel.app</a>.</p>
+</section>
+
+<footer>AlgoCraft · User manual · version 5.0 — shipped with the application (<kbd>F1</kbd> key) and online at <a href="https://algocraft-wheat.vercel.app/manual">algocraft-wheat.vercel.app/manual</a>. <a href="manuel.html" hreflang="fr">Version française</a>.</footer>
+</main>
+</div>
+<a class="haut" href="#" aria-label="Back to top">↑</a>
+<script src="js/manuel.js?v=53" defer></script>
+</body>
+</html>

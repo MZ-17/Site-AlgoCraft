@@ -3,151 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manuel d'utilisation d'AlgoCraft 5.0 — pseudo-code, pas à pas, exercices</title>
-<meta name="description" content="Manuel complet d'AlgoCraft : syntaxe du pseudo-code français, listes, piles et files, fichiers, Importer, exécution pas à pas avec la mémoire, exercices corrigés, traduction et raccourcis clavier.">
+<title>Manuel d'utilisation d'AlgoCraft 5.0 — installation Windows et macOS, pseudo-code, pas à pas, exercices</title>
+<meta name="description" content="Manuel complet d'AlgoCraft : installation sur Windows et macOS, syntaxe du pseudo-code, listes, piles et files, fichiers, Importer, exécution pas à pas avec la mémoire, exercices corrigés, traduction et raccourcis clavier.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://algocraft-wheat.vercel.app/manuel">
-<meta name="theme-color" content="#14213d">
+<link rel="alternate" hreflang="fr" href="https://algocraft-wheat.vercel.app/manuel">
+<link rel="alternate" hreflang="en" href="https://algocraft-wheat.vercel.app/manual">
+<meta name="theme-color" content="#0f0e0c">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AlgoCraft">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Manuel d'utilisation d'AlgoCraft 5.0">
-<meta property="og:description" content="Syntaxe du pseudo-code, pas à pas avec la mémoire, exercices corrigés, traduction et raccourcis.">
+<meta property="og:description" content="Installation Windows et macOS, syntaxe du pseudo-code, pas à pas avec la mémoire, exercices corrigés, traduction et raccourcis.">
 <meta property="og:url" content="https://algocraft-wheat.vercel.app/manuel">
 <meta property="og:image" content="https://algocraft-wheat.vercel.app/img/og-algocraft.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<style>
-  :root {
-    --fond: #ffffff; --panneau: #f6f7f9; --barre: #eef0f4; --bord: #e1e4ea; --texte: #1f2430; --doux: #5d6577;
-    --accent: #2563eb; --accent-doux: #e8efff; --vert: #15803d; --rouge: #b91c1c; --orange: #b45309; --violet: #7c3aed;
-    --code-fond: #f3f5f9; --ombre: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fond: #15171c; --panneau: #1b1e24; --barre: #20242b; --bord: #2c313a; --texte: #e6e8ee; --doux: #9aa3b5;
-      --accent: #6aa1ff; --accent-doux: #1d2a44; --vert: #4ade80; --rouge: #f87171; --orange: #fbbf24; --violet: #c4a1ff;
-      --code-fond: #1f232b; --ombre: none;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-  body { margin: 0; font: 15.5px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--texte); background: var(--fond); }
-  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
-  .page { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
-  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panneau); border-right: 1px solid var(--bord); padding: 22px 16px 40px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; margin: 0 6px 4px; }
-  .logo span.icone { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff; font: 700 14px Consolas, monospace; }
-  .sous-logo { color: var(--doux); font-size: 13px; margin: 0 6px 16px; }
-  #filtre { width: 100%; padding: 8px 11px; border: 1px solid var(--bord); border-radius: 8px; background: var(--fond); color: var(--texte); font: inherit; font-size: 14px; margin-bottom: 12px; }
-  nav ol { list-style: none; padding: 0; margin: 0; counter-reset: ch; }
-  nav li > a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--texte); font-size: 14px; }
-  nav li > a:hover { background: var(--barre); text-decoration: none; }
-  nav li > a.actif { background: var(--accent-doux); color: var(--accent); font-weight: 600; }
-  nav ol ol { margin: 0 0 4px 12px; } nav ol ol a { color: var(--doux); font-size: 13px; padding: 3px 10px; }
-  main { padding: 40px 56px 80px; max-width: 980px; }
-  header.titre { padding: 30px 32px; border-radius: 16px; background: linear-gradient(120deg, var(--accent), #1e3a8a); color: #fff; margin-bottom: 34px; box-shadow: var(--ombre); }
-  header.titre h1 { margin: 0 0 6px; font-size: 30px; } header.titre p { margin: 0; opacity: .9; }
-  h2 { font-size: 24px; margin: 52px 0 12px; padding-top: 6px; border-top: 1px solid var(--bord); }
-  h2 .num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; margin-right: 10px; vertical-align: 3px; }
-  h3 { font-size: 18px; margin: 28px 0 8px; }
-  p, li { color: var(--texte); }
-  code, kbd, pre { font-family: Consolas, "Cascadia Mono", monospace; }
-  code { background: var(--code-fond); border: 1px solid var(--bord); border-radius: 5px; padding: 0 5px; font-size: 13.5px; }
-  pre { background: var(--code-fond); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
-  pre code { border: 0; padding: 0; background: none; }
-  .kw { color: var(--accent); font-weight: 600; } .ty { color: var(--violet); } .st { color: var(--orange); } .cm { color: var(--doux); font-style: italic; } .nb { color: var(--vert); }
-  kbd { display: inline-block; min-width: 22px; padding: 1px 7px; border: 1px solid var(--bord); border-bottom-width: 2px; border-radius: 6px; background: var(--panneau); font-size: 12.5px; text-align: center; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 14.5px; }
-  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--bord); vertical-align: top; }
-  th { background: var(--panneau); font-weight: 600; }
-  .note, .astuce, .attention { border-left: 4px solid var(--accent); background: var(--accent-doux); padding: 10px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; }
-  .astuce { border-color: var(--vert); background: color-mix(in srgb, var(--vert) 10%, var(--fond)); }
-  .attention { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 10%, var(--fond)); }
-  .note b:first-child, .astuce b:first-child, .attention b:first-child { display: block; margin-bottom: 2px; }
-  .zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 14px 0; }
-  .zone { border: 1px solid var(--bord); border-radius: 12px; padding: 14px 16px; background: var(--panneau); }
-  .zone h4 { margin: 0 0 4px; font-size: 15px; } .zone p { margin: 0; font-size: 14px; color: var(--doux); }
-  .schema { border: 1px solid var(--bord); border-radius: 12px; overflow: hidden; margin: 16px 0; font-size: 12.5px; }
-  .schema .l1 { background: var(--barre); padding: 6px 12px; border-bottom: 1px solid var(--bord); }
-  .schema .corps { display: grid; grid-template-columns: 22% 1fr 30%; min-height: 220px; }
-  .schema .corps > div { padding: 10px 12px; border-right: 1px solid var(--bord); }
-  .schema .bas { border-top: 1px solid var(--bord); padding: 8px 12px; background: var(--panneau); }
-  .schema b { color: var(--accent); }
-  .haut { position: fixed; right: 22px; bottom: 22px; width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; box-shadow: var(--ombre); font-size: 20px; }
-  .haut:hover { text-decoration: none; filter: brightness(1.1); }
-  footer { margin-top: 60px; color: var(--doux); font-size: 13.5px; border-top: 1px solid var(--bord); padding-top: 16px; }
-  .cache { display: none !important; }
-  @media (max-width: 900px) { .page { grid-template-columns: 1fr; } nav { position: static; height: auto; } main { padding: 24px 20px 60px; } }
-  @media print { nav, .haut, #filtre { display: none; } .page { display: block; } main { max-width: none; padding: 0; } h2 { break-before: page; } header.titre { background: none; color: #000; box-shadow: none; padding: 0; } }
-
-  /* Version 4.12 : affichage sur tablette et téléphone */
-  td, th { overflow-wrap: anywhere; }
-  td code, th code { overflow-wrap: anywhere; }
-  img, svg, video { max-width: 100%; height: auto; }
-  @media (max-width: 900px) {
-    .page { grid-template-columns: minmax(0, 1fr); }
-    main { min-width: 0; max-width: 100%; }
-    nav { max-height: 45vh; overflow-y: auto; }
-  }
-  @media (max-width: 700px) {
-    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 13.5px; }
-    th, td { min-width: 110px; }
-    pre { font-size: 12.5px; padding: 12px 12px; }
-    .zones { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 480px) {
-    body { font-size: 15px; }
-    main { padding: 20px 14px 48px; }
-    header.titre h1 { font-size: 28px; }
-    h2 { font-size: 1.35em; }
-    kbd { font-size: 11.5px; padding: 0 4px; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&amp;family=JetBrains+Mono:wght@400;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/manuel.css?v=53">
 </head>
 <body>
+<div class="progression" aria-hidden="true"><span></span></div>
 <div class="page">
-<nav aria-label="Sommaire">
-  <div class="logo"><span class="icone">&lt;/&gt;</span> AlgoCraft</div>
+<nav class="sommaire" aria-label="Sommaire">
+  <div class="tete-nav">
+    <a class="logo" href="https://algocraft-wheat.vercel.app/"><span class="icone" aria-hidden="true">AC</span>AlgoCraft</a>
+    <button class="bouton-sommaire" type="button" aria-expanded="false">Sommaire</button>
+  </div>
   <div class="sous-logo">Manuel d'utilisation · version 5.0</div>
+  <div class="outils-nav">
+    <span class="langue" role="group" aria-label="Langue"><span aria-current="page" lang="fr">FR</span><a href="manual.html" hreflang="en" lang="en">EN</a></span>
+    <a class="retour-site" href="https://algocraft-wheat.vercel.app/">← Site AlgoCraft</a>
+  </div>
   <input id="filtre" type="search" placeholder="Rechercher dans le manuel…" aria-label="Rechercher dans le manuel">
   <ol id="sommaire">
     <li><a href="#version5">★ Nouveautés de la version 5</a></li>
-    <li><a href="#presentation">1. Présentation</a></li>
-    <li><a href="#premiers-pas">→ Débutant ? Commencez ici</a></li>
-    <li><a href="#installation">2. Installation et démarrage</a></li>
-    <li><a href="#interface">3. L'interface</a>
+    <li class="titre-groupe" aria-hidden="true">Bien démarrer</li>
+    <li><a href="#presentation">Présentation</a></li>
+    <li><a href="#installation">Installation</a>
+      <ol><li><a href="#config">Configuration requise</a></li><li><a href="#install-windows">Sur Windows</a></li><li><a href="#install-mac">Sur macOS</a></li><li><a href="#install-vscode">Extension VS Code</a></li><li><a href="#demarrage">Premier démarrage</a></li><li><a href="#desinstaller">Désinstaller</a></li></ol></li>
+    <li><a href="#premiers-pas">Premiers pas (débutants)</a></li>
+    <li class="titre-groupe" aria-hidden="true">L'application</li>
+    <li><a href="#interface">L'interface</a>
       <ol><li><a href="#menus">Menus et barre d'outils</a></li><li><a href="#lateral">Barre latérale</a></li><li><a href="#panneau-bas">Panneau du bas</a></li><li><a href="#barre-etat">Barre d'état</a></li></ol></li>
-    <li><a href="#fichiers">4. Fichiers et projets</a></li>
-    <li><a href="#editeur">5. L'éditeur de code</a>
-      <ol><li><a href="#autocompletion">Autocomplétion</a></li><li><a href="#edition">Outils d'édition</a></li><li><a href="#verification">Vérification en direct</a></li><li><a href="#corrections">Corrections automatiques</a></li></ol></li>
-    <li><a href="#langage">6. Le langage algorithmique</a>
-      <ol><li><a href="#structure">Structure d'un algorithme</a></li><li><a href="#types">Types et déclarations</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#boucles">Boucles</a></li><li><a href="#tableaux">Tableaux</a></li><li><a href="#structures">Structures</a></li><li><a href="#routines">Fonctions et procédures</a></li><li><a href="#operateurs">Opérateurs</a></li><li><a href="#integrees">Fonctions intégrées</a></li><li><a href="#anglais">Mots-clés anglais</a></li></ol></li>
-    <li><a href="#execution">7. Exécuter un algorithme</a>
-      <ol><li><a href="#console">Console et saisies</a></li><li><a href="#points-arret">Points d'arrêt</a></li><li><a href="#pasapas">Pas à pas et tableau de suivi</a></li><li><a href="#problemes">Problèmes</a></li><li><a href="#variables">Variables</a></li></ol></li>
-    <li><a href="#traduction">8. Traduction vers d'autres langages</a></li>
-    <li><a href="#algorigramme">9. Algorigramme</a></li>
-    <li><a href="#visualisation">10. Visualisation des tableaux</a></li>
-    <li><a href="#partage">11. Partager le code</a></li>
-    <li><a href="#exemples">12. Exemples intégrés</a></li>
-    <li><a href="#personnaliser">13. Thèmes, langue et préférences</a></li>
-    <li><a href="#raccourcis">14. Raccourcis clavier</a></li>
-    <li><a href="#depannage">15. Questions fréquentes</a></li>
-    <li><a href="#dictionnaire">16. Dictionnaire des mots-clés</a></li>
-    <li><a href="#premiers-pas">17. Premiers pas (débutants)</a></li>
-    <li><a href="#erreurs">18. Comprendre les messages d'erreur</a></li>
-    <li><a href="#projets">→ Projets</a></li>
-    <li><a href="#vscode">→ Fonctions VS Code</a></li>
-    <li><a href="#algobox">→ Fonctions d'AlgoBox</a></li>
-    <li><a href="#apropos">19. À propos</a></li>
+    <li><a href="#fichiers">Fichiers et projets</a></li>
+    <li><a href="#editeur">L'éditeur de code</a>
+      <ol><li><a href="#autocompletion">Autocomplétion</a></li><li><a href="#edition">Outils d'édition</a></li><li><a href="#vscode">Fonctions VS Code</a></li><li><a href="#verification">Vérification en direct</a></li><li><a href="#corrections">Corrections automatiques</a></li></ol></li>
+    <li class="titre-groupe" aria-hidden="true">Le langage</li>
+    <li><a href="#langage">Le langage algorithmique</a>
+      <ol><li><a href="#structure">Structure</a></li><li><a href="#types">Types</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#boucles">Boucles</a></li><li><a href="#tableaux">Tableaux</a></li><li><a href="#structures">Structures</a></li><li><a href="#routines">Fonctions et procédures</a></li><li><a href="#modes">Modes de passage</a></li><li><a href="#collections">Listes, piles, files</a></li><li><a href="#fichiers-texte">Fichiers texte</a></li><li><a href="#importer">Importer</a></li><li><a href="#operateurs">Opérateurs</a></li><li><a href="#integrees">Fonctions intégrées</a></li><li><a href="#anglais">Mots-clés anglais</a></li></ol></li>
+    <li><a href="#dictionnaire">Dictionnaire des mots-clés</a></li>
+    <li class="titre-groupe" aria-hidden="true">Exécuter et comprendre</li>
+    <li><a href="#execution">Exécuter un algorithme</a>
+      <ol><li><a href="#console">Console et saisies</a></li><li><a href="#points-arret">Points d'arrêt</a></li><li><a href="#pasapas">Pas à pas</a></li><li><a href="#onglets-pas">Mémoire, tableaux, appels</a></li><li><a href="#problemes">Problèmes</a></li><li><a href="#variables">Variables</a></li></ol></li>
+    <li><a href="#exercices">Exercices corrigés</a></li>
+    <li><a href="#traduction">Traduction</a></li>
+    <li><a href="#algorigramme">Algorigramme</a></li>
+    <li><a href="#visualisation">Visualisation des tableaux</a></li>
+    <li><a href="#partage">Partager le code</a></li>
+    <li><a href="#exemples">Exemples intégrés</a></li>
+    <li class="titre-groupe" aria-hidden="true">Références</li>
+    <li><a href="#mac">AlgoCraft sur macOS</a></li>
+    <li><a href="#personnaliser">Thèmes, langue, préférences</a></li>
+    <li><a href="#raccourcis">Raccourcis clavier</a></li>
+    <li><a href="#erreurs">Messages d'erreur</a></li>
+    <li><a href="#depannage">Questions fréquentes</a></li>
+    <li><a href="#glossaire">Glossaire</a></li>
+    <li><a href="#apropos">À propos</a></li>
   </ol>
 </nav>
 
 <main>
 <header class="titre">
-  <h1>Manuel d'utilisation d'AlgoCraft</h1>
-  <p>Écrire, exécuter, comprendre et traduire des algorithmes en pseudo-code français — tout ce qu'il faut savoir, section par section.</p>
+  <p class="surtitre">Manuel d'utilisation · AlgoCraft 5.0</p>
+  <h1>Tout ce qu'il faut savoir, <em>section par section.</em></h1>
+  <p>Installer AlgoCraft sur Windows ou sur Mac, écrire, exécuter, comprendre et traduire des algorithmes en pseudo-code : ce manuel couvre toutes les fonctions de la version 5, avec des exemples prêts à copier.</p>
+  <div class="reperes">
+    <a href="#installation">Installer</a>
+    <a href="#premiers-pas">Premier algorithme</a>
+    <a href="#langage">Le langage</a>
+    <a href="#raccourcis">Raccourcis</a>
+  </div>
 </header>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -192,6 +131,8 @@ Algorithme Factorielle
 </ul>
 <h3>Icônes de fichiers et extension VS Code</h3>
 <p>Les fichiers <code>.agc</code> et <code>.agcexo</code> ont leur propre icône dans l'Explorateur Windows ; l'extension VS Code (<code>algocraft-5.0.0.vsix</code>) ajoute la coloration, des extraits et les mêmes icônes dans VS Code.</p>
+<h3>Version macOS</h3>
+<p>Une application Mac native partage le même cœur : même langage, mêmes messages, mêmes traductions. Voir <a href="#install-mac">Installer sur macOS</a> et <a href="#mac">AlgoCraft sur macOS</a>.</p>
 <h3>Signaler un problème</h3>
 <p><b>Aide › Signaler un problème…</b> (ou le bouton proposé après une erreur) prépare un rapport et ouvre un ticket GitHub pré-rempli, que vous relisez avant de l'envoyer. Le code de l'algorithme n'est jamais joint.</p>
 </section>
@@ -209,36 +150,135 @@ Algorithme Factorielle
   <li><b>visualiser les tableaux</b> case par case pendant l'exécution ;</li>
   <li><b>les partager</b> (code ou traduction) par WhatsApp, Telegram, e-mail ou fichier.</li>
 </ul>
+<p>AlgoCraft existe en deux versions qui partagent le <b>même cœur</b> (langage, messages d'erreur, interpréteur et traducteurs) : un algorithme s'exécute et se traduit exactement de la même façon sur les deux systèmes.</p>
+<table>
+  <tr><th>Fonction</th><th>Windows</th><th>macOS</th></tr>
+  <tr><td>Éditeur avec coloration, vérification en direct, panneau Problèmes</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Exécution, console avec saisies, onglet Graphique</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Traduction en direct (6 langages), copie et export</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Palette d'insertion, modèles de projet, exemples, fichiers récents</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Interface français / anglais, thème clair / sombre</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Pas-à-pas avec mémoire, tableaux, arbre des appels, retour en arrière</td><td>✔</td><td>—</td></tr>
+  <tr><td>Exercices corrigés (.agcexo), algorigramme, visualisation des tableaux, partage</td><td>✔</td><td>—</td></tr>
+  <tr><td>Corrections automatiques, renommage, palette de commandes, minimap</td><td>✔</td><td>—</td></tr>
+</table>
 <p>Le logiciel s'adresse aux élèves et étudiants qui apprennent l'algorithmique, et aux enseignants qui veulent illustrer leurs cours.</p>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="installation">
 <h2><span class="num">2</span>Installation et démarrage</h2>
-<h3>Configuration requise</h3>
+<p>AlgoCraft est gratuit et ne demande ni compte ni connexion Internet. Choisissez la partie qui correspond à votre ordinateur : <a href="#install-windows">Windows</a> ou <a href="#install-mac">macOS</a>. Les téléchargements se trouvent sur le <a href="https://algocraft-wheat.vercel.app/#telecharger">site d'AlgoCraft</a>, section Télécharger.</p>
+
+<h3 id="config">Configuration requise</h3>
 <table>
-  <tr><th>Élément</th><th>Minimum</th></tr>
-  <tr><td>Système</td><td>Windows 10 ou Windows 11 (64 bits)</td></tr>
-  <tr><td>Environnement</td><td>.NET 8 Desktop Runtime (inclus dans la version « autonome » proposée sur le site)</td></tr>
-  <tr><td>Base de données</td><td>SQL Server LocalDB (facultatif : sert uniquement aux suggestions enregistrées)</td></tr>
-  <tr><td>Écran</td><td>1280 × 720 ou plus</td></tr>
+  <tr><th>Élément</th><th>Windows</th><th>macOS</th></tr>
+  <tr><td>Système</td><td>Windows 10 ou Windows 11, 64 bits</td><td>macOS 11 Big Sur ou plus récent</td></tr>
+  <tr><td>Processeur</td><td>x64</td><td>Apple Silicon (M1, M2, M3…) ou Intel 64 bits — une archive pour chacun</td></tr>
+  <tr><td>Environnement</td><td>.NET 8 Desktop Runtime, <b>inclus</b> dans l'installateur</td><td>.NET 8, <b>inclus</b> dans l'application</td></tr>
+  <tr><td>Espace disque</td><td>environ 200 Mo</td><td>environ 150 Mo</td></tr>
+  <tr><td>Écran</td><td>1280 × 720 ou plus (tous les zooms Windows : 100 à 200 %)</td><td>1280 × 800 ou plus</td></tr>
+  <tr><td>Base de données</td><td>SQL Server LocalDB : facultatif (suggestions enregistrées)</td><td>—</td></tr>
 </table>
-<h3>Installer</h3>
-<ol>
-  <li>Téléchargez l'archive depuis le site d'AlgoCraft (menu <b>Aide › Télécharger la dernière version</b>).</li>
-  <li>Décompressez-la dans un dossier de votre choix (par exemple <code>Documents\AlgoCraft</code>).</li>
-  <li>Lancez <code>AlgoCraft version 2.0.exe</code>. Au premier lancement, l'extension <code>.agc</code> est associée à AlgoCraft : un double-clic sur un fichier <code>.agc</code> l'ouvrira directement.</li>
+
+<h3 id="install-windows">Installer sur Windows</h3>
+<ol class="etapes-install">
+  <li><b>Téléchargez l'installateur</b> <code>Setup_AlgoCraft.exe</code> (environ 57 Mo) depuis le site, bouton <b>Télécharger l'installateur</b>, ou depuis l'application : <b>Aide › Télécharger la dernière version</b>.</li>
+  <li><b>Lancez-le</b> depuis le dossier Téléchargements. Si Windows affiche « Windows a protégé votre ordinateur » (SmartScreen), cliquez sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b> : l'application n'est simplement pas signée par un certificat payant.</li>
+  <li><b>Suivez l'assistant</b> : langue, dossier d'installation (par défaut <code>C:\Program Files\AlgoCraft</code>), puis les options <b>Créer un raccourci sur le Bureau</b> et <b>Associer les fichiers .agc et .agcexo</b> (recommandé : un double-clic sur un algorithme l'ouvre dans AlgoCraft, avec sa propre icône).</li>
+  <li><b>Ouvrez AlgoCraft</b> depuis le menu Démarrer ou le raccourci du Bureau. La page d'accueil s'affiche : créez un fichier ou ouvrez un exemple, puis appuyez sur <kbd>F5</kbd>.</li>
 </ol>
-<h3>Premier démarrage</h3>
+<div class="astuce"><b>Mise à jour</b> Inutile de désinstaller l'ancienne version : lancez le nouvel installateur, il remplace les fichiers et conserve vos réglages et vos algorithmes. AlgoCraft vous prévient lui-même quand une nouvelle version est publiée (voir <a href="#demarrage">Premier démarrage</a>).</div>
+<div class="note"><b>Affichage étrange sur certains ordinateurs ?</b> Zones noires, texte qui se superpose ou boutons invisibles (machines virtuelles, bureau à distance, certaines cartes graphiques) : lancez <code>AlgoCraft.exe --sans-echec</code>, ou désactivez <b>Affichage › Compatibilité d'affichage › Rendu accéléré</b>. Voir <a href="#depannage">Questions fréquentes</a>.</div>
+
+<h3 id="install-mac">Installer sur macOS</h3>
+<p>La version macOS est livrée sous forme d'application <code>AlgoCraft.app</code> compressée dans un fichier <code>.zip</code>. Il en existe deux : choisissez celle de votre Mac.</p>
+<div class="deux-col">
+  <div class="carte-os"><h4>Quel est mon Mac ?</h4><p>Menu Pomme  › <b>À propos de ce Mac</b>. La ligne <b>Puce</b> « Apple M1 / M2 / M3… » indique un Mac <b>Apple Silicon</b> ; la ligne <b>Processeur</b> « Intel » indique un Mac <b>Intel</b>.</p></div>
+  <div class="carte-os"><h4>Quelle archive ?</h4><p>Apple Silicon : <code>AlgoCraft-5.0.0-osx-arm64.zip</code><br>Intel : <code>AlgoCraft-5.0.0-osx-x64.zip</code><br>En cas de doute, la version Intel fonctionne aussi sur Apple Silicon (via Rosetta), un peu moins vite.</p></div>
+</div>
+<ol class="etapes-install">
+  <li><b>Téléchargez l'archive</b> depuis le site (section Télécharger, onglet macOS). Safari la décompresse automatiquement ; sinon, double-cliquez sur le <code>.zip</code> dans le Finder.</li>
+  <li><b>Installez l'application</b> : glissez <code>AlgoCraft.app</code> du dossier <b>Téléchargements</b> vers le dossier <b>Applications</b> (barre latérale du Finder).</li>
+  <li><b>Premier lancement</b> : l'application n'étant pas notariée par Apple, un double-clic affiche « AlgoCraft ne peut pas être ouvert car le développeur ne peut pas être vérifié ». Faites plutôt un <b>clic droit</b> (ou <kbd>Ctrl</kbd> + clic) sur AlgoCraft › <b>Ouvrir</b>, puis confirmez <b>Ouvrir</b>. macOS retient ce choix : les fois suivantes, un double-clic suffit.</li>
+  <li><b>Toujours bloqué ?</b> (macOS 15 Sequoia et plus récents) Ouvrez <b>Réglages Système › Confidentialité et sécurité</b>, descendez jusqu'à la ligne « AlgoCraft a été bloqué… » et cliquez sur <b>Ouvrir quand même</b>, puis saisissez votre mot de passe de session.</li>
+  <li><b>Message « AlgoCraft est endommagé et ne peut pas être ouvert »</b> : ce n'est pas le cas, macOS a seulement marqué le fichier comme venant d'Internet. Ouvrez le <b>Terminal</b> (Applications › Utilitaires) et tapez :
+<pre><code>xattr -dr com.apple.quarantine /Applications/AlgoCraft.app</code></pre>
+  puis relancez AlgoCraft.</li>
+  <li><b>Gardez-le dans le Dock</b> : pendant qu'AlgoCraft est ouvert, clic droit sur son icône dans le Dock › <b>Options › Garder dans le Dock</b>.</li>
+</ol>
+<div class="mac"><b>Compiler soi-même (facultatif)</b> Avec le <a href="https://dotnet.microsoft.com/download">SDK .NET 8</a> et le code source du <a href="https://github.com/Zut17/AlgoCraft">dépôt GitHub</a> :
+<pre><code>dotnet run --project AlgoCraft.Mac                 <span class="cm"># lance AlgoCraft directement</span>
+./AlgoCraft.Mac/macOS/publier-mac.sh               <span class="cm"># crée AlgoCraft.app et les deux .zip (bin/mac)</span></code></pre>
+Sans Mac, le workflow GitHub Actions « AlgoCraft » compile aussi l'application macOS (artefact <code>AlgoCraft-macOS</code>).</div>
+<p>Les fonctions propres à la version Mac (raccourcis <kbd>⌘</kbd>, menus) sont décrites dans <a href="#mac">AlgoCraft sur macOS</a>.</p>
+
+<h3 id="install-vscode">Extension VS Code (Windows, macOS, Linux)</h3>
+<p>Pour écrire vos algorithmes dans Visual Studio Code : coloration syntaxique, extraits (<code>si</code>, <code>pour</code>, <code>fonction</code>…) et icônes des fichiers <code>.agc</code> / <code>.agcexo</code>.</p>
+<ol class="etapes-install">
+  <li>Téléchargez <code>algocraft-5.0.0.vsix</code> depuis le site (onglet Extension VS Code).</li>
+  <li>Dans VS Code : <b>Extensions</b> (<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>X</kbd>, <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>X</kbd> sur Mac) › menu <b>⋯</b> › <b>Installer à partir de VSIX…</b>, ou dans un terminal : <code>code --install-extension algocraft-5.0.0.vsix</code>.</li>
+  <li>Ouvrez un fichier <code>.agc</code> : la coloration s'applique. Pour exécuter, ouvrez-le dans AlgoCraft.</li>
+</ol>
+
+<h3 id="demarrage">Premier démarrage</h3>
 <p>Après l'écran de chargement, AlgoCraft affiche la <b>page d'accueil</b> : créer un fichier ou un projet, ouvrir un fichier, reprendre un fichier récent, ouvrir le mémo du langage, ce manuel ou un exemple. <kbd>Échap</kbd> ou la croix la ferme et montre l'algorithme d'accueil (une fonction et une procédure) : appuyez sur <kbd>F5</kbd> pour l'exécuter. La page revient par <b>Fichier › Page d'accueil</b> ; décochez « Afficher cette page au démarrage » pour ne plus la voir.</p>
-<p>Aux démarrages suivants, AlgoCraft <b>rouvre les fichiers qui étaient ouverts</b> lors de la dernière fermeture, ainsi que le fichier actif.</p>
+<p>Aux démarrages suivants, AlgoCraft <b>rouvre les fichiers qui étaient ouverts</b> lors de la dernière fermeture, ainsi que le fichier actif. Les exemples livrés sont copiés dans <code>Documents\AlgoCraft\Exemples</code> : vous pouvez les modifier, et <code>Importer</code> y fonctionne.</p>
 <p><b>Récupération.</b> Toutes les 30 secondes, AlgoCraft garde une copie des fichiers modifiés et pas encore enregistrés. Si l'ordinateur s'éteint ou si AlgoCraft se ferme brutalement, il propose au démarrage suivant de rouvrir ces fichiers tels qu'ils étaient. Après une fermeture normale, les copies sont effacées.</p>
-<p><b>Mises à jour.</b> Au démarrage (au plus une fois par jour), AlgoCraft regarde si une nouvelle version est publiée. Si c'est le cas, « ⬆ Version … disponible » apparaît dans la barre d'état : un clic montre les nouveautés et propose <b>Installer maintenant</b> (téléchargement de l'installateur, fermeture d'AlgoCraft après proposition d'enregistrer, puis installation), <b>Plus tard</b> ou <b>Ignorer cette version</b>. Vérification à la demande : <b>Aide › Rechercher des mises à jour…</b></p>
+<p><b>Mises à jour.</b> Au démarrage (au plus une fois par jour), AlgoCraft regarde si une nouvelle version est publiée. Si c'est le cas, « ⬆ Version … disponible » apparaît dans la barre d'état : un clic montre les nouveautés et propose <b>Installer maintenant</b> (téléchargement de l'installateur, fermeture d'AlgoCraft après proposition d'enregistrer, puis installation), <b>Plus tard</b> ou <b>Ignorer cette version</b>. Vérification à la demande : <b>Aide › Rechercher des mises à jour…</b> Sur Mac, téléchargez la nouvelle archive et remplacez l'application dans le dossier Applications.</p>
+
+<h3 id="desinstaller">Désinstaller</h3>
+<table>
+  <tr><th>Système</th><th>Comment</th><th>Réglages (à supprimer pour repartir de zéro)</th></tr>
+  <tr><td>Windows</td><td><b>Paramètres › Applications › Applications installées</b> › AlgoCraft › <b>Désinstaller</b> (ou le programme de désinstallation du menu Démarrer).</td><td><code>%APPDATA%\AlgoCraft</code> (préférences) et <code>%LOCALAPPDATA%\AlgoCraft</code> (journal, copies de récupération). Vos fichiers <code>.agc</code> ne sont jamais supprimés.</td></tr>
+  <tr><td>macOS</td><td>Glissez <code>AlgoCraft.app</code> du dossier Applications vers la Corbeille.</td><td><code>~/.config/AlgoCraft/reglages-mac.json</code></td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="premiers-pas">
+<h2><span class="num">3</span>Premiers pas : écrire son premier algorithme</h2>
+<p>Ce guide s'adresse à ceux qui n'ont jamais programmé. En dix minutes, vous allez écrire, exécuter et améliorer un algorithme.</p>
+<h3>Étape 1 — Créer un fichier</h3>
+<p>Cliquez sur <b>Nouveau fichier</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>). Dans l'éditeur, tapez <code>alg</code> puis choisissez <b>Algorithme (squelette complet)</b> dans la liste : le squelette commenté s'insère, et <kbd>Tab</kbd> passe d'un champ à remplir au suivant.</p>
+<h3>Étape 2 — Déclarer les variables</h3>
+<p>Une variable est une boîte qui porte un nom et contient une valeur d'un certain type. On la déclare dans la section <code>Variables</code> :</p>
+<pre><code><span class="kw">Variables</span>
+    prenom : <span class="ty">chaine</span>       <span class="cm">// un texte</span>
+    age : <span class="ty">entier</span>          <span class="cm">// un nombre entier</span></code></pre>
+<h3>Étape 3 — Écrire les instructions</h3>
+<pre><code><span class="kw">Debut</span>
+    Ecrire(<span class="st">"Comment vous appelez-vous ?"</span>)
+    Lire(prenom)                    <span class="cm">// la console attend votre réponse</span>
+    Ecrire(<span class="st">"Quel âge avez-vous ?"</span>)
+    Lire(age)
+    Ecrire(<span class="st">"Bonjour "</span>, prenom, <span class="st">" ! Dans 10 ans vous aurez "</span>, age + <span class="nb">10</span>, <span class="st">" ans."</span>)
+<span class="kw">Fin</span></code></pre>
+<h3>Étape 4 — Exécuter</h3>
+<p>Appuyez sur <kbd>F5</kbd>. Tapez vos réponses dans la console (en bas) puis <kbd>Entrée</kbd>. S'il y a une erreur, elle est soulignée en rouge dans le code et expliquée dans l'onglet <b>Problèmes</b> ; l'ampoule (<kbd>Ctrl</kbd>+<kbd>.</kbd>) propose souvent une correction automatique.</p>
+<h3>Étape 5 — Ajouter une condition</h3>
+<pre><code>    <span class="kw">Si</span> age &gt;= <span class="nb">18</span> <span class="kw">Alors</span>
+        Ecrire(<span class="st">"Vous êtes majeur."</span>)
+    <span class="kw">Sinon</span>
+        Ecrire(<span class="st">"Vous êtes mineur."</span>)
+    <span class="kw">FinSi</span></code></pre>
+<h3>Étape 6 — Ajouter une boucle</h3>
+<pre><code>    <span class="kw">Repeter</span> <span class="nb">3</span> <span class="kw">Fois</span>
+        Ecrire(<span class="st">"Bienvenue !"</span>)
+    <span class="kw">FinRepeter</span></code></pre>
+<h3>Étape 7 — Explorer</h3>
+<ul>
+  <li><b>Exécution pas à pas</b> (<kbd>F10</kbd>) : l'algorithme avance ligne par ligne et le tableau de suivi montre l'évolution des variables.</li>
+  <li><b>Algorigramme</b> : le même algorithme dessiné sous forme d'organigramme.</li>
+  <li><b>Traduction</b> : le panneau de droite montre votre algorithme en Python, C, C++, C#, Java ou JavaScript.</li>
+  <li><b>Fichier › Ouvrir un exemple</b> : une trentaine d'algorithmes commentés ligne par ligne, du « Bonjour le monde » aux piles et à la récursivité.</li>
+</ul>
+<p class="astuce">Conseils de débutant : donnez des noms parlants à vos variables (<code>somme</code> plutôt que <code>s</code>), initialisez un accumulateur avant une boucle (<code>somme &lt;- 0</code>), vérifiez qu'une boucle TantQue fait changer sa condition, et souvenez-vous que les cases d'un tableau commencent à 0.</p>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="interface">
-<h2><span class="num">3</span>L'interface</h2>
+<h2><span class="num">4</span>L'interface</h2>
 <div class="schema" aria-hidden="true">
   <div class="l1"><b>Menus</b> · Fichier · Édition · Exécution · Traduction · Affichage · Outils · Langue · Aide — puis la <b>barre d'outils</b></div>
   <div class="corps">
@@ -287,7 +327,7 @@ Algorithme Factorielle
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="fichiers">
-<h2><span class="num">4</span>Fichiers et projets</h2>
+<h2><span class="num">5</span>Fichiers et projets</h2>
 <p>Les algorithmes sont enregistrés dans des fichiers texte d'extension <b><code>.agc</code></b> (encodage UTF-8). Plusieurs fichiers peuvent être ouverts en même temps : chacun a son <b>onglet</b> au-dessus de l'éditeur.</p>
 <table>
   <tr><th>Action</th><th>Comment</th></tr>
@@ -322,7 +362,7 @@ Algorithme Factorielle
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="editeur">
-<h2><span class="num">5</span>L'éditeur de code</h2>
+<h2><span class="num">6</span>L'éditeur de code</h2>
 <p>L'éditeur colore le code (mots-clés, types, textes, nombres, commentaires, fonctions), numérote les lignes, met en évidence la ligne courante et les parenthèses associées, affiche des guides d'indentation et permet de <b>plier</b> les blocs (le petit « − » dans la marge).</p>
 <ul>
   <li><b>Indentation automatique</b> : après <code>Alors</code>, <code>Faire</code>, <code>Debut</code>… la ligne suivante est décalée ; en tapant <code>FinSi</code>, <code>FinPour</code>… la ligne revient à l'alignement du bloc.</li>
@@ -356,7 +396,6 @@ Algorithme Factorielle
   <tr><td>Sélection rectangulaire</td><td><kbd>Alt</kbd> + glisser</td></tr>
   <tr><td>Convertir les mots-clés en anglais / en français</td><td><b>Édition › Mots-clés en anglais</b> (annulable avec <kbd>Ctrl</kbd>+<kbd>Z</kbd>)</td></tr>
 </table>
-
 
 <h3 id="vscode">Fonctions inspirées de Visual Studio Code</h3>
 <table>
@@ -407,7 +446,7 @@ Algorithme Factorielle
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="langage">
-<h2><span class="num">6</span>Le langage algorithmique</h2>
+<h2><span class="num">7</span>Le langage algorithmique</h2>
 <div class="note"><b>Bon à savoir</b> Majuscules et accents ne comptent pas : <code>Ecrire</code>, <code>écrire</code> et <code>ECRIRE</code> sont identiques. Les commentaires commencent par <code>//</code>. Le menu <b>Aide › Mémo du langage</b> ouvre un algorithme récapitulatif exécutable.</div>
 
 <h3 id="structure">Structure d'un algorithme</h3>
@@ -575,6 +614,92 @@ Algorithme Factorielle
   <li>La récursivité est autorisée (exemple « Factorielle »).</li>
 </ul>
 
+<h3 id="modes">Modes de passage des paramètres</h3>
+<p>Le mode d'un paramètre s'écrit devant son nom. C'est la notion clé du cours : la version 5 respecte vraiment chaque mode, et le pas-à-pas le rend visible (onglet <a href="#onglets-pas">Mémoire</a>).</p>
+<table>
+  <tr><th>Mode</th><th>Écriture</th><th>Passage</th><th>Effet sur la variable de l'appelant</th></tr>
+  <tr><td>Entrée</td><td><i>(rien)</i>, <code>E</code>, <code>entree</code>, <code>valeur</code>, <code>in</code></td><td><b>par valeur</b> : copie complète, y compris des tableaux et des structures</td><td>jamais modifiée</td></tr>
+  <tr><td>Sortie</td><td><code>S</code>, <code>sortie</code>, <code>resultat</code>, <code>out</code></td><td><b>par référence</b></td><td>reçoit le résultat (l'ancienne valeur n'est pas lue)</td></tr>
+  <tr><td>Entrée/Sortie</td><td><code>E/S</code>, <code>var</code>, <code>ref</code>, <code>modifie</code>, <code>inout</code></td><td><b>par référence</b> : la routine travaille sur la variable elle-même</td><td>modifiée immédiatement</td></tr>
+</table>
+<pre><code><span class="kw">Procedure</span> Doubler(v : <span class="ty">entier</span>)               <span class="cm">// par valeur : v est une copie</span>
+<span class="kw">Debut</span>
+    v &lt;- v * <span class="nb">2</span>                          <span class="cm">// ne change que la copie</span>
+<span class="kw">Fin</span>
+
+<span class="kw">Procedure</span> DoublerES(<span class="kw">E/S</span> v : <span class="ty">entier</span>)         <span class="cm">// par référence</span>
+<span class="kw">Debut</span>
+    v &lt;- v * <span class="nb">2</span>                          <span class="cm">// change la variable de l'appelant</span>
+<span class="kw">Fin</span>
+
+<span class="kw">Procedure</span> MinMax(t : <span class="ty">tableau[3] de entier</span>, <span class="kw">S</span> mini : <span class="ty">entier</span>, <span class="kw">S</span> maxi : <span class="ty">entier</span>)</code></pre>
+<div class="attention"><b>Avertissement « passé par valeur »</b> Quand une procédure modifie un paramètre passé par valeur, la modification serait perdue : AlgoCraft affiche un avertissement et l'ampoule (<kbd>Ctrl</kbd>+<kbd>.</kbd>) propose « Passer x en Entrée/Sortie (E/S) ». Si la copie est voulue, écrivez explicitement <code>E x</code> : l'avertissement disparaît. Un ancien fichier qui comptait sur une référence implicite (<code>Echanger(a, b)</code> sans <code>E/S</code>) affiche cet avertissement : un clic sur l'ampoule ajoute <code>E/S</code>.</div>
+<p>Les traductions respectent les modes dans les six langages : <code>ref</code> en C#, <code>&amp;</code> en C++, pointeurs en C, et valeurs renvoyées en Python, Java et JavaScript (avec un commentaire qui l'explique).</p>
+
+<h3 id="collections">Listes, piles et files</h3>
+<p>Contrairement à un tableau, ces collections commencent vides et grandissent pendant l'exécution.</p>
+<pre><code><span class="kw">Variables</span>
+    notes : <span class="ty">liste de reel</span>
+    historique : <span class="ty">pile de chaine</span>
+    attente : <span class="ty">file de entier</span>
+<span class="kw">Debut</span>
+    Ajouter(notes, <span class="nb">12.5</span>)                 <span class="cm">// notes = [12.5]</span>
+    Inserer(notes, <span class="nb">0</span>, <span class="nb">9</span>)                  <span class="cm">// notes = [9, 12.5]</span>
+    Empiler(historique, <span class="st">"accueil"</span>)
+    Empiler(historique, <span class="st">"profil"</span>)
+    Ecrire(Depiler(historique))          <span class="cm">// profil : dernier entré, premier sorti</span>
+    Enfiler(attente, <span class="nb">7</span>)
+    Enfiler(attente, <span class="nb">3</span>)
+    Ecrire(Defiler(attente))             <span class="cm">// 7 : premier entré, premier sorti</span>
+    <span class="kw">Pour Chaque</span> n <span class="kw">Dans</span> notes <span class="kw">Faire</span>
+        Ecrire(n)
+    <span class="kw">FinPour</span>
+<span class="kw">Fin</span></code></pre>
+<table>
+  <tr><th>Collection</th><th>Fonction</th><th>Anglais</th><th>Rôle</th></tr>
+  <tr><td rowspan="6"><code>liste de T</code></td><td><code>Ajouter(l, x)</code></td><td><code>Append</code></td><td>ajoute x à la fin</td></tr>
+  <tr><td><code>Inserer(l, i, x)</code></td><td><code>Insert</code></td><td>insère x à la position i (les suivants se décalent)</td></tr>
+  <tr><td><code>Supprimer(l, i)</code></td><td><code>RemoveAt</code></td><td>retire l'élément de la position i</td></tr>
+  <tr><td><code>Vider(l)</code></td><td><code>Clear</code></td><td>retire tous les éléments</td></tr>
+  <tr><td><code>IndiceDe(l, x)</code></td><td><code>Find</code></td><td>position de x (à partir de 0), ou −1</td></tr>
+  <tr><td><code>l[i]</code></td><td><code>l[i]</code></td><td>lire ou modifier l'élément i</td></tr>
+  <tr><td rowspan="3"><code>pile de T</code></td><td><code>Empiler(p, x)</code></td><td><code>Push</code></td><td>pose x au sommet</td></tr>
+  <tr><td><code>Depiler(p)</code></td><td><code>Pop</code></td><td>retire et renvoie le sommet</td></tr>
+  <tr><td><code>Sommet(p)</code></td><td><code>Peek</code></td><td>sommet, sans le retirer</td></tr>
+  <tr><td rowspan="3"><code>file de T</code></td><td><code>Enfiler(f, x)</code></td><td><code>Enqueue</code></td><td>ajoute x en fin de file</td></tr>
+  <tr><td><code>Defiler(f)</code></td><td><code>Dequeue</code></td><td>retire et renvoie le premier</td></tr>
+  <tr><td><code>Tete(f)</code></td><td><code>Front</code></td><td>premier élément, sans le retirer</td></tr>
+  <tr><td>les trois</td><td><code>EstVide(x)</code>, <code>Longueur(x)</code></td><td><code>IsEmpty</code>, <code>Length</code></td><td>vide ? nombre d'éléments</td></tr>
+</table>
+<p>En anglais : <code>list of T</code>, <code>stack of T</code>, <code>queue of T</code>. Passée par valeur, une collection est copiée ; passée en <code>E/S</code>, la routine modifie celle de l'appelant. Dépiler une pile vide provoque une erreur claire. La traduction en C, qui n'a pas de tableau de taille variable, refuse les listes avec une explication ; les cinq autres langages les traduisent.</p>
+
+<h3 id="fichiers-texte">Fichiers texte</h3>
+<table>
+  <tr><th>Fonction</th><th>Anglais</th><th>Rôle</th></tr>
+  <tr><td><code>EcrireFichier(nom, texte)</code></td><td><code>WriteFile</code></td><td>crée (ou remplace) le fichier avec ce texte</td></tr>
+  <tr><td><code>AjouterFichier(nom, texte)</code></td><td><code>AppendFile</code></td><td>ajoute le texte à la fin du fichier</td></tr>
+  <tr><td><code>LireFichier(nom)</code></td><td><code>ReadFile</code></td><td>renvoie tout le contenu (chaîne)</td></tr>
+  <tr><td><code>LignesFichier(nom)</code></td><td><code>ReadLines</code></td><td>renvoie les lignes (liste de chaînes)</td></tr>
+  <tr><td><code>FichierExiste(nom)</code></td><td><code>FileExists</code></td><td>Vrai si le fichier existe</td></tr>
+</table>
+<pre><code><span class="kw">Si</span> <span class="kw">NON</span> FichierExiste(<span class="st">"notes.csv"</span>) <span class="kw">Alors</span>
+    EcrireFichier(<span class="st">"notes.csv"</span>, <span class="st">"Awa;15"</span>)
+<span class="kw">FinSi</span>
+AjouterFichier(<span class="st">"notes.csv"</span>, <span class="st">"\nPaul;11"</span>)
+<span class="kw">Pour Chaque</span> ligne <span class="kw">Dans</span> LignesFichier(<span class="st">"notes.csv"</span>) <span class="kw">Faire</span>
+    Ecrire(ligne)
+<span class="kw">FinPour</span></code></pre>
+<div class="note"><b>Sécurité</b> Les fichiers sont lus et écrits dans le dossier de l'algorithme : <b>enregistrez-le d'abord</b>. Seules les extensions <code>.txt .csv .dat .json .md .log</code> sont permises, les chemins comme <code>..</code> ou <code>C:\</code> sont refusés et la taille est plafonnée. Le retour en arrière du pas-à-pas est désactivé quand l'algorithme écrit dans un fichier.</div>
+
+<h3 id="importer">Importer un autre fichier</h3>
+<p><code>Importer "outils.agc"</code> (anglais : <code>Import</code>), placé en haut de l'algorithme, ajoute les structures, constantes, fonctions et procédures de ce fichier, qui doit se trouver dans le même dossier. On peut ainsi se construire une bibliothèque réutilisable (voir l'exemple <code>V5_Importer_Bibliotheque.agc</code>). Les importations circulaires (A importe B qui importe A) sont détectées et expliquées.</p>
+<pre><code><span class="kw">Importer</span> <span class="st">"outils.agc"</span>               <span class="cm">// contient Fonction Maximum3(a, b, c : entier) : entier</span>
+
+<span class="kw">Algorithme</span> Principal
+<span class="kw">Debut</span>
+    Ecrire(Maximum3(<span class="nb">4</span>, <span class="nb">9</span>, <span class="nb">2</span>))
+<span class="kw">Fin</span></code></pre>
+
 <h3 id="operateurs">Opérateurs</h3>
 <table>
   <tr><th>Catégorie</th><th>Opérateurs</th></tr>
@@ -706,190 +831,8 @@ TracerPoint(2, 2, <span class="st">"vert"</span>)</code></pre>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="execution">
-<h2><span class="num">7</span>Exécuter un algorithme</h2>
-<p>Appuyez sur <kbd>F5</kbd> ou cliquez sur <b>Exécuter</b>. L'algorithme est d'abord vérifié ; s'il contient une erreur, elle est signalée et le curseur se place sur la ligne fautive. Sinon il s'exécute dans un fil séparé : l'interface reste utilisable et <b>Arrêter</b> l'interrompt à tout moment.</p>
-
-<h3 id="console">Console et saisies</h3>
-<p>Quand l'algorithme rencontre <code>Lire(x)</code>, la console affiche « Valeur de x : » et attend votre saisie ; validez avec <kbd>Entrée</kbd>. Une saisie incompatible avec le type (du texte pour un entier, par exemple) est refusée avec une explication, et la question est reposée. Les flèches <kbd>↑</kbd> <kbd>↓</kbd> rappellent les saisies précédentes.</p>
-
-<h3 id="points-arret">Points d'arrêt</h3>
-<p>Cliquez dans la marge, à gauche des numéros de ligne (ou appuyez sur <kbd>F9</kbd>) : un <b>rond rouge</b> marque un point d'arrêt. Lancez ensuite l'exécution avec <kbd>F5</kbd> : elle s'arrête <b>avant</b> chaque ligne marquée, la ligne est surlignée et l'onglet <b>Variables</b> montre la valeur actuelle de chaque variable (en couleur : ce qui a changé depuis la pause précédente).</p>
-<ul>
-  <li><kbd>F5</kbd> (le bouton devient <b>Continuer</b>) : reprendre jusqu'au prochain point d'arrêt ;</li>
-  <li><kbd>F10</kbd> (le bouton devient <b>Ligne suivante</b>) : exécuter la ligne et s'arrêter sur la suivante ;</li>
-  <li><kbd>Maj</kbd>+<kbd>F5</kbd> : arrêter l'exécution.</li>
-</ul>
-<p>Dans une boucle, l'exécution s'arrête à chaque tour. Les points d'arrêt suivent leurs lignes quand vous modifiez le code ; chaque fichier garde les siens. <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F9</kbd> (ou un clic sur « ● n point(s) d'arrêt » dans la barre d'état) les supprime tous.</p>
-
-<h3 id="pasapas">Exécution pas à pas et tableau de suivi</h3>
-<p><kbd>F10</kbd> ouvre la fenêtre d'exécution pas à pas : la ligne en cours est surlignée, l'<b>inspecteur</b> montre la valeur de chaque variable avant la ligne. Avancez d'une ligne avec <kbd>F10</kbd> ; <kbd>F5</kbd> continue jusqu'au prochain point d'arrêt de l'éditeur (ou jusqu'à la fin).</p>
-<p>L'onglet <b>Tableau de suivi</b> construit automatiquement le tableau que l'on fait au tableau en classe : une ligne par instruction exécutée (numéro, ligne du code, instruction) et une colonne par variable, avec sa valeur juste après l'instruction. Les valeurs qui viennent de changer sont en couleur et en gras. Un double-clic sur une ligne la surligne dans le code. <b>Copier</b> le met dans le presse-papiers (à coller dans Excel ou Word) ; <b>Exporter CSV…</b> l'enregistre en fichier ouvrable dans Excel. Le tableau s'arrête à 5 000 instructions.</p>
-<p>Pour revoir une exécution en avant et en arrière, utilisez la <a href="#visualisation">visualisation</a>.</p>
-
-<h3 id="problemes">Onglet Problèmes</h3>
-<p>Les erreurs (rouge) et avertissements (orange) de l'analyse et de l'exécution y sont listés avec leur ligne et leur colonne. Un clic place le curseur sur la ligne. Avertissements typiques : résultat d'une fonction appelé sans être utilisé, compteur de boucle non déclaré, boucle <code>Pour</code> qui devrait sans doute avoir un « pas -1 ».</p>
-
-<h3 id="variables">Onglet Variables</h3>
-<p>À la fin d'une exécution, l'onglet <b>Variables</b> présente toutes les variables du programme principal avec leur type et leur valeur finale (tableaux et structures compris). Pendant une pause sur un <a href="#points-arret">point d'arrêt</a>, il montre les valeurs actuelles. Double-cliquez sur une ligne pour copier sa valeur.</p>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="traduction">
-<h2><span class="num">8</span>Traduction vers d'autres langages</h2>
-<p>Le panneau de droite affiche en permanence la traduction de l'algorithme dans le langage choisi : <b>Python, C, C++, C#, Java ou JavaScript</b>. Elle se met à jour pendant que vous écrivez. Le code produit est complet et compilable : déclarations, lectures au clavier, tableaux, structures, fonctions et procédures (les paramètres passés par référence sont traduits selon les possibilités de chaque langage, avec un commentaire explicatif).</p>
-<ul>
-  <li>Changez de langage avec les boutons du panneau ou la liste de la barre d'outils.</li>
-  <li><b>Traduction › Ouvrir dans une fenêtre</b> affiche le code dans une fenêtre séparée, avec copie et enregistrement.</li>
-  <li><b>Traduction › Enregistrer le code traduit</b> crée directement le fichier <code>.py</code>, <code>.c</code>, <code>.cpp</code>, <code>.cs</code>, <code>.java</code> ou <code>.js</code>.</li>
-  <li>Le panneau se masque avec <kbd>Ctrl</kbd>+<kbd>T</kbd>.</li>
-</ul>
-<div class="note"><b>Traduction du pseudo-code</b> Pour passer les mots-clés de l'algorithme lui-même du français à l'anglais (ou l'inverse), utilisez <b>Édition › Mots-clés en anglais / en français</b>.</div>
-<p><b>Les commentaires sont repris</b> dans le code traduit (<code>#</code> en Python, <code>//</code> ailleurs), à leur place : au-dessus de l'instruction qu'ils expliquent, dans le bon bloc. Lors du passage des mots-clés en anglais (ou en français), les commentaires des exemples, des modèles insérés et des modèles de projet sont traduits aussi ; vos commentaires personnels restent tels que vous les avez écrits.</p>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="algorigramme">
-<h2><span class="num">9</span>Algorigramme</h2>
-<p><b>Outils › Algorigramme</b> dessine l'organigramme normalisé de l'algorithme :</p>
-<table>
-  <tr><th>Forme</th><th>Signification</th></tr>
-  <tr><td>Rectangle à bouts arrondis</td><td>Début / fin</td></tr>
-  <tr><td>Rectangle</td><td>Traitement (affectation)</td></tr>
-  <tr><td>Parallélogramme</td><td>Lecture / écriture</td></tr>
-  <tr><td>Losange</td><td>Condition (Si, TantQue, Jusqu'à) avec ses sorties <b>Oui</b> / <b>Non</b></td></tr>
-  <tr><td>Hexagone</td><td>Boucle Pour (préparation)</td></tr>
-  <tr><td>Rectangle à doubles bords</td><td>Appel de procédure</td></tr>
-</table>
-<p>Les branches d'un <code>Si</code> sont placées côte à côte et se rejoignent ; les boucles ont leur flèche de retour. La liste en haut à gauche permet d'afficher le diagramme du <b>programme principal</b> ou de <b>chaque fonction / procédure</b>.</p>
-<ul>
-  <li><b>Zoom</b> : boutons − / +, <kbd>Ctrl</kbd>+molette, <kbd>Ctrl</kbd>+<kbd>0</kbd> pour ajuster à la fenêtre.</li>
-  <li><b>Déplacement</b> : glisser avec la souris, molette (vertical), <kbd>Maj</kbd>+molette (horizontal), flèches du clavier.</li>
-  <li><b>Export</b> : PNG (image haute résolution), SVG (vectoriel, idéal pour un rapport), ou copie dans le presse-papiers (<kbd>Ctrl</kbd>+<kbd>C</kbd>).</li>
-  <li><b>Actualiser</b> (<kbd>F5</kbd>) reconstruit le diagramme après une modification du code.</li>
-</ul>
-<p>Les couleurs suivent le thème choisi (clair, sombre, nuit bleue).</p>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="visualisation">
-<h2><span class="num">10</span>Visualisation des tableaux</h2>
-<p><b>Outils › Visualisation des tableaux</b> exécute l'algorithme en enregistrant chaque étape, puis vous laisse <b>rejouer l'exécution</b> comme une vidéo :</p>
-<ul>
-  <li>les tableaux (1, 2 ou 3 dimensions, de tout type) sont dessinés case par case avec leurs indices ; <b>les cases qui viennent de changer sont mises en couleur</b> ;</li>
-  <li>la ligne de code exécutée s'affiche au-dessus ;</li>
-  <li>à droite : les variables (celles qui changent sont en gras) et la console jusqu'à cette étape ;</li>
-  <li>en bas : lecture / pause (<kbd>Espace</kbd>), étape précédente / suivante (<kbd>←</kbd> <kbd>→</kbd>), début / fin (<kbd>Début</kbd> <kbd>Fin</kbd>), vitesse de 0,25× à 10×, et un curseur pour aller directement à n'importe quelle étape.</li>
-</ul>
-<p>Si l'algorithme lit des valeurs, tapez-les à l'avance dans la zone <b>Entrées</b> (séparées par des espaces ou des points-virgules) ; s'il en manque, elles sont demandées pendant l'enregistrement. Cliquez sur <b>Exécuter et enregistrer</b> (<kbd>F5</kbd>) pour recommencer avec d'autres valeurs.</p>
-<div class="astuce"><b>Idéal pour les tris</b> Ouvrez l'exemple « Tri à bulles » puis la visualisation : chaque échange de cases apparaît en couleur.</div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="partage">
-<h2><span class="num">11</span>Partager le code</h2>
-<p><b>Outils › Partager le code</b> se fait en trois étapes :</p>
-<ol>
-  <li><b>Que partager ?</b> — le <b>code actuel</b>, un <b>fichier .agc</b>, le <b>code traduit</b> (Python, C, C++, C#, Java, JavaScript, ou le pseudo-code avec mots-clés anglais / français) ou un <b>fichier traduit</b> déjà enregistré (.py, .c, .cpp, .cs, .java, .js).</li>
-  <li><b>Aperçu</b> — le contenu exact qui sera envoyé, coloré, avec son nombre de lignes ; un message d'accompagnement peut être ajouté.</li>
-  <li><b>Envoyer avec</b> — WhatsApp, Telegram, Gmail, votre messagerie (e-mail), copie dans le presse-papiers, ou enregistrement d'une copie dans un fichier.</li>
-</ol>
-<div class="note"><b>Code long</b> Les liens de partage ont une longueur limitée. Pour un long code, AlgoCraft le copie automatiquement : il suffit de le coller (<kbd>Ctrl</kbd>+<kbd>V</kbd>) dans la conversation ou le message qui s'ouvre.</div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="exemples">
-<h2><span class="num">12</span>Exemples intégrés</h2>
-<p><b>Fichier › Ouvrir un exemple</b> (ou la page d'accueil) propose des algorithmes prêts à exécuter, du plus simple au plus avancé. <b>Chaque exemple est commenté ligne par ligne</b> : les commentaires (<code>// …</code>) expliquent à quoi servent chaque déclaration, chaque boucle et chaque fonction. Quand l'interface est en anglais, les exemples s'ouvrent avec les mots-clés, les commentaires et les textes en anglais.</p>
-<table>
-  <tr><th>Exemple</th><th>Notions</th></tr>
-  <tr><td>Bonjour le monde</td><td>variable, affectation, Ecrire</td></tr>
-  <tr><td>Calcul d&#x27;une moyenne</td><td>Lire, calcul réel, Arrondi</td></tr>
-  <tr><td>Maximum de deux nombres</td><td>Si / SinonSi / Sinon, Maximum</td></tr>
-  <tr><td>Table de multiplication (Pour)</td><td>boucle Pour, pas</td></tr>
-  <tr><td>Somme avec TantQue</td><td>boucle TantQue, accumulateur</td></tr>
-  <tr><td>Factorielle (fonction récursive)</td><td>fonction récursive, Retourne</td></tr>
-  <tr><td>Tri à bulles (tableau)</td><td>constante, tableau, boucles imbriquées, échange, Pour Chaque</td></tr>
-  <tr><td>Saisie contrôlée (Répéter … Jusqu&#x27;à)</td><td>Répéter … Jusqu'à, OU / ET</td></tr>
-  <tr><td>Triangle d&#x27;étoiles (Répéter … Fois)</td><td>Répéter n Fois, boucles imbriquées, concaténation</td></tr>
-  <tr><td>Notes d&#x27;une classe (Pour Chaque)</td><td>tableau de taille variable, Pour Chaque, Longueur, Maximum / Minimum</td></tr>
-  <tr><td>Nombres premiers (Sortir et Continuer)</td><td>Sortir, Continuer, EstPair, mod, booléen</td></tr>
-  <tr><td>Échanger deux nombres (procédure)</td><td>procédures, variable locale, passage par référence</td></tr>
-  <tr><td>Jeu : deviner un nombre</td><td>AleaEntre, Répéter n Fois, Sortir</td></tr>
-  <tr><td>Jouer avec les textes</td><td>fonctions de texte, palindrome, code de César</td></tr>
-  <tr><td>Racine carrée par dichotomie</td><td>méthode de dichotomie, TantQue, Racine</td></tr>
-  <tr><td>Suite de Fibonacci</td><td>suite de Fibonacci, Répéter n Fois</td></tr>
-  <tr><td>Fiches d&#x27;élèves (structure)</td><td>structures, tableau de structures, champs</td></tr>
-  <tr><td>Recherche dichotomique dans un tableau</td><td>recherche dichotomique, fonction avec tableau en paramètre, div</td></tr>
-  <tr><td>Fonctions mathématiques</td><td>fonctions mathématiques, Pi, EstPair, Plafond</td></tr>
-  <tr><td>Dessiner dans un repère</td><td>TracerSegment, TracerPoint, Cos, Sin, onglet Graphique</td></tr>
-  <tr><td>Statistiques et probabilités (AlgoBox)</td><td>statistiques, Pgcd, loi binomiale, loi normale (fonctions d'AlgoBox)</td></tr>
-</table>
-<p>Les fichiers du dossier <code>Examples</code> (tableaux à 1, 2 et 3 dimensions, recherche, maximum, matrices) apparaissent à la suite dans le même menu ; ils sont commentés eux aussi.</p>
-<p>Les boutons de la palette d'insertion et les modèles de l'autocomplétion insèrent également une ligne de commentaire qui explique la structure insérée (vous pouvez la supprimer).</p>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="personnaliser">
-<h2><span class="num">13</span>Thèmes, langue et préférences</h2>
-<ul>
-  <li><b>Thème</b> (<b>Affichage › Thème</b> ou le bouton de la barre d'outils) : Clair, Sombre, Nuit bleue. Toutes les fenêtres, l'éditeur, la traduction et l'algorigramme suivent le thème.</li>
-  <li><b>Langue de l'interface</b> (<b>Langue</b>, ou le bouton FR/EN) : français ou anglais. Les messages et la console suivent la langue choisie.</li>
-  <li><b>Taille du texte</b> : <kbd>Ctrl</kbd>+molette, <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd>.</li>
-  <li><b>Vérifier pendant la frappe</b> et <b>Messages d'erreur sous les lignes</b> : dans le menu Affichage.</li>
-  <li><b>Mode présentation</b> (<kbd>F11</kbd>, <b>Affichage › Mode présentation</b>) : plein écran, barre latérale et traduction masquées, texte du code et de la console agrandi, pour projeter en classe. <kbd>F11</kbd> ou <kbd>Échap</kbd> pour revenir.</li>
-</ul>
-<p>Ces réglages, la taille de la fenêtre, les panneaux affichés, les fichiers récents et les fichiers ouverts sont conservés d'une session à l'autre dans <code>%APPDATA%\AlgoCraft\preferences.json</code>. Supprimer ce fichier rétablit les réglages par défaut.</p>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="raccourcis">
-<h2><span class="num">14</span>Raccourcis clavier</h2>
-<table>
-  <tr><th colspan="2">Exécution</th><th colspan="2">Fichiers</th></tr>
-  <tr><td><kbd>F5</kbd></td><td>Exécuter</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nouveau fichier</td></tr>
-  <tr><td><kbd>Maj</kbd>+<kbd>F5</kbd></td><td>Arrêter</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Ouvrir</td></tr>
-  <tr><td><kbd>F10</kbd></td><td>Pas à pas</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Enregistrer</td></tr>
-  <tr><td><kbd>F7</kbd></td><td>Vérifier sans exécuter</td><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Fermer le fichier</td></tr>
-  <tr><td><kbd>F9</kbd></td><td>Point d'arrêt</td><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>Fichier suivant</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F9</kbd></td><td>Supprimer les points d'arrêt</td><td></td><td></td></tr>
-  <tr><th colspan="2">Édition</th><th colspan="2">Affichage et aide</th></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>Espace</kbd></td><td>Suggestions</td><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Barre latérale</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>H</kbd></td><td>Rechercher / remplacer</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Panneau de traduction</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Aller à la ligne</td><td><kbd>Ctrl</kbd>+<kbd>J</kbd></td><td>Console et problèmes</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd> ou <kbd>/</kbd></td><td>Commenter</td><td><kbd>Ctrl</kbd>+molette</td><td>Taille du texte</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Dupliquer la ligne</td><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Taille normale</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>K</kbd></td><td>Supprimer la ligne</td><td><kbd>F1</kbd></td><td>Ce manuel</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd></td><td>Formater le code</td><td><kbd>Maj</kbd>+<kbd>F1</kbd></td><td>Site web d'AlgoCraft</td></tr>
-  <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td>Corriger l'erreur</td><td><kbd>F11</kbd></td><td>Mode présentation</td></tr>
-  <tr><td><kbd>F2</kbd></td><td>Renommer</td><td></td><td></td></tr>
-  <tr><td><kbd>F12</kbd> ou <kbd>Ctrl</kbd>+clic</td><td>Aller à la définition</td><td></td><td></td></tr>
-</table>
-<p>Raccourcis inspirés de VS Code : <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>P</kbd> palette de commandes, <kbd>Ctrl</kbd>+<kbd>P</kbd> ouverture rapide, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>O</kbd> aller à un symbole, <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>Alt</kbd>+<kbd>↓</kbd> déplacer la ligne, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↓</kbd> multi-curseur, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>L</kbd> toutes les occurrences, <kbd>F8</kbd> problème suivant, <kbd>Alt</kbd>+<kbd>Z</kbd> retour à la ligne (détails : <a href="#vscode">Fonctions inspirées de VS Code</a>). <b>Aide › Raccourcis clavier</b> affiche la liste complète.</p>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="depannage">
-<h2><span class="num">15</span>Questions fréquentes</h2>
-<h3>« Variable non déclarée » alors qu'elle l'est</h3>
-<p>Vérifiez l'orthographe et que la déclaration se trouve bien dans la section <code>Variables</code> du bon bloc : une variable déclarée dans une fonction n'existe pas dans le programme principal.</p>
-<h3>Mon programme ne s'arrête pas</h3>
-<p>Une boucle <code>TantQue</code> dont la condition reste vraie tourne indéfiniment. Cliquez sur <b>Arrêter</b> (<kbd>Maj</kbd>+<kbd>F5</kbd>), puis utilisez le <b>pas à pas</b> pour voir pourquoi la condition ne change pas.</p>
-<h3>Ma procédure ne modifie pas ma variable</h3>
-<p>Le paramètre est passé par valeur. Ajoutez <code>var</code> devant le paramètre : <code>Procedure Doubler(var x : entier)</code>.</p>
-<h3>« Indice hors limites »</h3>
-<p>Les indices commencent à 0 : un tableau <code>tableau[10]</code> va de <code>t[0]</code> à <code>t[9]</code>. Une boucle <code>Pour i allant de 1 à 10</code> déborde au dernier tour.</p>
-<h3>Le code traduit ne compile pas</h3>
-<p>Vérifiez d'abord que l'algorithme s'exécute sans erreur dans AlgoCraft. Si le problème persiste, signalez-le avec le code concerné via <b>Aide › Nous contacter</b>.</p>
-<h3>Les suggestions enregistrées ne s'affichent pas</h3>
-<p>Elles proviennent de la base LocalDB. Si SQL Server LocalDB n'est pas installé, AlgoCraft fonctionne normalement avec les suggestions intégrées.</p>
-<h3>Où sont mes réglages ?</h3>
-<p>Dans <code>%APPDATA%\AlgoCraft\preferences.json</code>. Le journal des erreurs est <code>%LOCALAPPDATA%\AlgoCraft\algocraft.log</code>.</p>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="dictionnaire">
-<h2><span class="num">16</span>Dictionnaire des mots-clés</h2>
+<h2><span class="num">8</span>Dictionnaire des mots-clés</h2>
 <p>Tous les mots du langage, avec leur équivalent anglais. Les majuscules et les accents ne comptent pas (<code>Répéter</code> = <code>repeter</code>), et les mots de fin peuvent s'écrire en un ou deux mots (<code>FinSi</code> = <code>Fin Si</code> = <code>EndIf</code>). Survolez un mot-clé dans l'éditeur pour afficher son aide.</p>
 <table>
   <tr><th>Mot-clé</th><th>Anglais</th><th>Catégorie</th><th>Rôle</th><th>Exemple</th></tr>
@@ -936,49 +879,275 @@ TracerPoint(2, 2, <span class="st">"vert"</span>)</code></pre>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
-<section id="premiers-pas">
-<h2><span class="num">17</span>Premiers pas : écrire son premier algorithme</h2>
-<p>Ce guide s'adresse à ceux qui n'ont jamais programmé. En dix minutes, vous allez écrire, exécuter et améliorer un algorithme.</p>
-<h3>Étape 1 — Créer un fichier</h3>
-<p>Cliquez sur <b>Nouveau fichier</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>). Dans l'éditeur, tapez <code>alg</code> puis choisissez <b>Algorithme (squelette complet)</b> dans la liste : le squelette commenté s'insère, et <kbd>Tab</kbd> passe d'un champ à remplir au suivant.</p>
-<h3>Étape 2 — Déclarer les variables</h3>
-<p>Une variable est une boîte qui porte un nom et contient une valeur d'un certain type. On la déclare dans la section <code>Variables</code> :</p>
-<pre><code><span class="kw">Variables</span>
-    prenom : <span class="ty">chaine</span>       <span class="cm">// un texte</span>
-    age : <span class="ty">entier</span>          <span class="cm">// un nombre entier</span></code></pre>
-<h3>Étape 3 — Écrire les instructions</h3>
-<pre><code><span class="kw">Debut</span>
-    Ecrire(<span class="st">"Comment vous appelez-vous ?"</span>)
-    Lire(prenom)                    <span class="cm">// la console attend votre réponse</span>
-    Ecrire(<span class="st">"Quel âge avez-vous ?"</span>)
-    Lire(age)
-    Ecrire(<span class="st">"Bonjour "</span>, prenom, <span class="st">" ! Dans 10 ans vous aurez "</span>, age + <span class="nb">10</span>, <span class="st">" ans."</span>)
-<span class="kw">Fin</span></code></pre>
-<h3>Étape 4 — Exécuter</h3>
-<p>Appuyez sur <kbd>F5</kbd>. Tapez vos réponses dans la console (en bas) puis <kbd>Entrée</kbd>. S'il y a une erreur, elle est soulignée en rouge dans le code et expliquée dans l'onglet <b>Problèmes</b> ; l'ampoule (<kbd>Ctrl</kbd>+<kbd>.</kbd>) propose souvent une correction automatique.</p>
-<h3>Étape 5 — Ajouter une condition</h3>
-<pre><code>    <span class="kw">Si</span> age &gt;= <span class="nb">18</span> <span class="kw">Alors</span>
-        Ecrire(<span class="st">"Vous êtes majeur."</span>)
-    <span class="kw">Sinon</span>
-        Ecrire(<span class="st">"Vous êtes mineur."</span>)
-    <span class="kw">FinSi</span></code></pre>
-<h3>Étape 6 — Ajouter une boucle</h3>
-<pre><code>    <span class="kw">Repeter</span> <span class="nb">3</span> <span class="kw">Fois</span>
-        Ecrire(<span class="st">"Bienvenue !"</span>)
-    <span class="kw">FinRepeter</span></code></pre>
-<h3>Étape 7 — Explorer</h3>
+<section id="execution">
+<h2><span class="num">9</span>Exécuter un algorithme</h2>
+<p>Appuyez sur <kbd>F5</kbd> ou cliquez sur <b>Exécuter</b>. L'algorithme est d'abord vérifié ; s'il contient une erreur, elle est signalée et le curseur se place sur la ligne fautive. Sinon il s'exécute dans un fil séparé : l'interface reste utilisable et <b>Arrêter</b> l'interrompt à tout moment.</p>
+
+<h3 id="console">Console et saisies</h3>
+<p>Quand l'algorithme rencontre <code>Lire(x)</code>, la console affiche « Valeur de x : » et attend votre saisie ; validez avec <kbd>Entrée</kbd>. Une saisie incompatible avec le type (du texte pour un entier, par exemple) est refusée avec une explication, et la question est reposée. Les flèches <kbd>↑</kbd> <kbd>↓</kbd> rappellent les saisies précédentes.</p>
+
+<h3 id="points-arret">Points d'arrêt</h3>
+<p>Cliquez dans la marge, à gauche des numéros de ligne (ou appuyez sur <kbd>F9</kbd>) : un <b>rond rouge</b> marque un point d'arrêt. Lancez ensuite l'exécution avec <kbd>F5</kbd> : elle s'arrête <b>avant</b> chaque ligne marquée, la ligne est surlignée et l'onglet <b>Variables</b> montre la valeur actuelle de chaque variable (en couleur : ce qui a changé depuis la pause précédente).</p>
 <ul>
-  <li><b>Exécution pas à pas</b> (<kbd>F10</kbd>) : l'algorithme avance ligne par ligne et le tableau de suivi montre l'évolution des variables.</li>
-  <li><b>Algorigramme</b> : le même algorithme dessiné sous forme d'organigramme.</li>
-  <li><b>Traduction</b> : le panneau de droite montre votre algorithme en Python, C, C++, C#, Java ou JavaScript.</li>
-  <li><b>Fichier › Ouvrir un exemple</b> : 19 algorithmes commentés ligne par ligne, du « Bonjour le monde » aux structures.</li>
+  <li><kbd>F5</kbd> (le bouton devient <b>Continuer</b>) : reprendre jusqu'au prochain point d'arrêt ;</li>
+  <li><kbd>F10</kbd> (le bouton devient <b>Ligne suivante</b>) : exécuter la ligne et s'arrêter sur la suivante ;</li>
+  <li><kbd>Maj</kbd>+<kbd>F5</kbd> : arrêter l'exécution.</li>
 </ul>
-<p class="astuce">Conseils de débutant : donnez des noms parlants à vos variables (<code>somme</code> plutôt que <code>s</code>), initialisez un accumulateur avant une boucle (<code>somme &lt;- 0</code>), vérifiez qu'une boucle TantQue fait changer sa condition, et souvenez-vous que les cases d'un tableau commencent à 0.</p>
+<p>Dans une boucle, l'exécution s'arrête à chaque tour. Les points d'arrêt suivent leurs lignes quand vous modifiez le code ; chaque fichier garde les siens. <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F9</kbd> (ou un clic sur « ● n point(s) d'arrêt » dans la barre d'état) les supprime tous.</p>
+
+<h3 id="pasapas">Exécution pas à pas et tableau de suivi</h3>
+<p><kbd>F10</kbd> ouvre la fenêtre d'exécution pas à pas : la ligne en cours est surlignée, l'<b>inspecteur</b> montre la valeur de chaque variable avant la ligne. Avancez d'une ligne avec <kbd>F10</kbd> ; <kbd>F5</kbd> continue jusqu'au prochain point d'arrêt de l'éditeur (ou jusqu'à la fin).</p>
+<p>L'onglet <b>Tableau de suivi</b> construit automatiquement le tableau que l'on fait au tableau en classe : une ligne par instruction exécutée (numéro, ligne du code, instruction) et une colonne par variable, avec sa valeur juste après l'instruction. Les valeurs qui viennent de changer sont en couleur et en gras. Un double-clic sur une ligne la surligne dans le code. <b>Copier</b> le met dans le presse-papiers (à coller dans Excel ou Word) ; <b>Exporter CSV…</b> l'enregistre en fichier ouvrable dans Excel. Le tableau s'arrête à 5 000 instructions.</p>
+<p>Pour revoir une exécution en avant et en arrière, utilisez la <a href="#visualisation">visualisation</a>.</p>
+
+<h3 id="onglets-pas">Mémoire, tableaux, appels et retour en arrière</h3>
+<p>La fenêtre de pas-à-pas (<kbd>F10</kbd>) contient, à côté de l'inspecteur et du tableau de suivi, trois onglets pensés pour le cours :</p>
+<div class="zones">
+  <div class="zone"><h4>Mémoire</h4><p>La pile d'appels : un cadre par appel de routine, avec ses variables. Un paramètre par valeur porte l'étiquette « copie » ; un paramètre <code>E/S</code> ou <code>S</code> affiche une flèche « → x » vers la variable de l'appelant (ou « → t[3] » pour une case).</p></div>
+  <div class="zone"><h4>Tableaux</h4><p>Chaque tableau dessiné case par case : la case <b>lue</b> par la ligne courante s'allume en bleu, la case <b>écrite</b> en orange. Idéal pour suivre un tri ou une recherche.</p></div>
+  <div class="zone"><h4>Appels</h4><p>L'arbre des appels, avec les arguments et le résultat de chacun : <code>Fact(3) → 6</code>, <code>Fact(2) → 2</code>… La récursivité devient visible (exemple <code>V5_Recursivite_Hanoi.agc</code>).</p></div>
+  <div class="zone"><h4>Retour en arrière</h4><p><kbd>Maj</kbd>+<kbd>F10</kbd> revient à l'étape précédente : AlgoCraft rejoue l'algorithme avec les mêmes saisies et le même hasard. Désactivé si l'algorithme écrit dans des fichiers.</p></div>
+</div>
+
+<h3 id="problemes">Onglet Problèmes</h3>
+<p>Les erreurs (rouge) et avertissements (orange) de l'analyse et de l'exécution y sont listés avec leur ligne et leur colonne. Un clic place le curseur sur la ligne. Avertissements typiques : résultat d'une fonction appelé sans être utilisé, compteur de boucle non déclaré, boucle <code>Pour</code> qui devrait sans doute avoir un « pas -1 ».</p>
+
+<h3 id="variables">Onglet Variables</h3>
+<p>À la fin d'une exécution, l'onglet <b>Variables</b> présente toutes les variables du programme principal avec leur type et leur valeur finale (tableaux et structures compris). Pendant une pause sur un <a href="#points-arret">point d'arrêt</a>, il montre les valeurs actuelles. Double-cliquez sur une ligne pour copier sa valeur.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="exercices">
+<h2><span class="num">10</span>Exercices corrigés</h2>
+<p><b>Fichier › Exercices…</b> ouvre la fenêtre des exercices. Trois exercices sont livrés (factorielle, échange avec <code>E/S</code>, parenthèses avec une pile) ; <b>Ouvrir un exercice…</b> charge un autre fichier <code>.agcexo</code>, par exemple celui de votre professeur.</p>
+<h3>Faire un exercice</h3>
+<ol class="etapes-install">
+  <li><b>Choisissez l'exercice</b> : l'énoncé s'affiche, avec les constructions exigées (fonction, boucle Pour, passage par référence…).</li>
+  <li><b>Commencez</b> : le bouton <b>Ouvrir le code de départ</b> crée un onglet avec le squelette de départ. Écrivez votre solution dans cet onglet.</li>
+  <li><b>Besoin d'aide ?</b> le bouton <b>Indice (0/2)</b> dévoile les indices un par un.</li>
+  <li><b>Corriger mon code</b> (<kbd>F5</kbd> dans la fenêtre) : AlgoCraft exécute votre code sur chaque test, isolé et limité dans le temps. Les tests visibles montrent l'entrée, la sortie attendue et la vôtre ; les tests cachés indiquent seulement réussi / échoué, sans jamais révéler leurs valeurs.</li>
+  <li><b>Note et compte rendu</b> : une note sur 20 au demi-point (tests : 16 points, ou 20 sans exigence ; exigences respectées : 4 points), puis <b>Compte rendu PDF…</b> pour le rendre au professeur (énoncé, code, résultats des tests, note).</li>
+</ol>
+<p>Comparaison des sorties, ligne par ligne : les espaces en trop sont ignorés et les nombres sont comparés à un millionième près (<code>3.14159265</code> ≈ <code>3.1415927</code>, <code>3</code> = <code>3.0</code>) ; les majuscules, elles, comptent.</p>
+<h3>Créer un exercice (enseignants)</h3>
+<p>Un exercice est un simple fichier texte d'extension <code>.agcexo</code> (UTF-8), avec ces rubriques :</p>
+<table>
+  <tr><th>Rubrique</th><th>Rôle</th></tr>
+  <tr><td><code>Titre :</code></td><td>Titre de l'exercice.</td></tr>
+  <tr><td><code>Enonce :</code></td><td>L'énoncé, sur les lignes suivantes (indentées).</td></tr>
+  <tr><td><code>Indice :</code></td><td>Un indice ; répétez la ligne pour en donner plusieurs, dévoilés dans l'ordre.</td></tr>
+  <tr><td><code>Exige :</code></td><td>Constructions imposées, séparées par des virgules : <code>Fonction</code>, <code>Procedure</code>, <code>Recursivite</code>, <code>ParReference</code>, <code>Pour</code>, <code>TantQue</code>, <code>Repeter</code>, <code>Tableau</code>, <code>Liste</code>, <code>Structure</code>.</td></tr>
+  <tr><td><code>Test : entrées =&gt; sortie</code></td><td>Test visible. Plusieurs saisies ou plusieurs lignes affichées : séparées par <code>|</code>.</td></tr>
+  <tr><td><code>Test cache : …</code></td><td>Test caché, même syntaxe.</td></tr>
+  <tr><td><code>Modele :</code></td><td>Le squelette de départ, jusqu'à la fin du fichier.</td></tr>
+</table>
+<pre><code><span class="cm"># Exercice : passage par référence (E/S)</span>
+Titre : Trier deux nombres avec une procédure E/S
+Enonce :
+  Écrire une procédure Ordonner(E/S a : entier, E/S b : entier) qui échange a et b si a &gt; b.
+  Le programme lit x et y, appelle Ordonner(x, y), puis affiche « x y ».
+Indice : Une variable temporaire est nécessaire pour échanger deux valeurs.
+Indice : Sans E/S, la procédure travaillerait sur des copies.
+Exige : Procedure, ParReference
+Test : 7 | 3 =&gt; 3 7
+Test : 2 | 9 =&gt; 2 9
+Test cache : -1 | -8 =&gt; -8 -1
+Modele :
+<span class="kw">Algorithme</span> Ordonner
+<span class="cm">// …</span></code></pre>
+<div class="astuce"><b>Distribuer un exercice</b> Envoyez le fichier <code>.agcexo</code> à vos élèves (e-mail, ENT, clé USB) : un double-clic l'ouvre dans AlgoCraft grâce à l'association de fichiers. Les lignes commençant par <code>#</code> ou <code>//</code> (hors énoncé et modèle) sont des commentaires.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="traduction">
+<h2><span class="num">11</span>Traduction vers d'autres langages</h2>
+<p>Le panneau de droite affiche en permanence la traduction de l'algorithme dans le langage choisi : <b>Python, C, C++, C#, Java ou JavaScript</b>. Elle se met à jour pendant que vous écrivez. Le code produit est complet et compilable : déclarations, lectures au clavier, tableaux, structures, fonctions et procédures (les paramètres passés par référence sont traduits selon les possibilités de chaque langage, avec un commentaire explicatif).</p>
+<ul>
+  <li>Changez de langage avec les boutons du panneau ou la liste de la barre d'outils.</li>
+  <li><b>Traduction › Ouvrir dans une fenêtre</b> affiche le code dans une fenêtre séparée, avec copie et enregistrement.</li>
+  <li><b>Traduction › Enregistrer le code traduit</b> crée directement le fichier <code>.py</code>, <code>.c</code>, <code>.cpp</code>, <code>.cs</code>, <code>.java</code> ou <code>.js</code>.</li>
+  <li>Le panneau se masque avec <kbd>Ctrl</kbd>+<kbd>T</kbd>.</li>
+</ul>
+<div class="note"><b>Traduction du pseudo-code</b> Pour passer les mots-clés de l'algorithme lui-même du français à l'anglais (ou l'inverse), utilisez <b>Édition › Mots-clés en anglais / en français</b>.</div>
+<p><b>Les commentaires sont repris</b> dans le code traduit (<code>#</code> en Python, <code>//</code> ailleurs), à leur place : au-dessus de l'instruction qu'ils expliquent, dans le bon bloc. Lors du passage des mots-clés en anglais (ou en français), les commentaires des exemples, des modèles insérés et des modèles de projet sont traduits aussi ; vos commentaires personnels restent tels que vous les avez écrits.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="algorigramme">
+<h2><span class="num">12</span>Algorigramme</h2>
+<p><b>Outils › Algorigramme</b> dessine l'organigramme normalisé de l'algorithme :</p>
+<table>
+  <tr><th>Forme</th><th>Signification</th></tr>
+  <tr><td>Rectangle à bouts arrondis</td><td>Début / fin</td></tr>
+  <tr><td>Rectangle</td><td>Traitement (affectation)</td></tr>
+  <tr><td>Parallélogramme</td><td>Lecture / écriture</td></tr>
+  <tr><td>Losange</td><td>Condition (Si, TantQue, Jusqu'à) avec ses sorties <b>Oui</b> / <b>Non</b></td></tr>
+  <tr><td>Hexagone</td><td>Boucle Pour (préparation)</td></tr>
+  <tr><td>Rectangle à doubles bords</td><td>Appel de procédure</td></tr>
+</table>
+<p>Les branches d'un <code>Si</code> sont placées côte à côte et se rejoignent ; les boucles ont leur flèche de retour. La liste en haut à gauche permet d'afficher le diagramme du <b>programme principal</b> ou de <b>chaque fonction / procédure</b>.</p>
+<ul>
+  <li><b>Zoom</b> : boutons − / +, <kbd>Ctrl</kbd>+molette, <kbd>Ctrl</kbd>+<kbd>0</kbd> pour ajuster à la fenêtre.</li>
+  <li><b>Déplacement</b> : glisser avec la souris, molette (vertical), <kbd>Maj</kbd>+molette (horizontal), flèches du clavier.</li>
+  <li><b>Export</b> : PNG (image haute résolution), SVG (vectoriel, idéal pour un rapport), ou copie dans le presse-papiers (<kbd>Ctrl</kbd>+<kbd>C</kbd>).</li>
+  <li><b>Actualiser</b> (<kbd>F5</kbd>) reconstruit le diagramme après une modification du code.</li>
+</ul>
+<p>Les couleurs suivent le thème choisi (clair, sombre, nuit bleue).</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="visualisation">
+<h2><span class="num">13</span>Visualisation des tableaux</h2>
+<p><b>Outils › Visualisation des tableaux</b> exécute l'algorithme en enregistrant chaque étape, puis vous laisse <b>rejouer l'exécution</b> comme une vidéo :</p>
+<ul>
+  <li>les tableaux (1, 2 ou 3 dimensions, de tout type) sont dessinés case par case avec leurs indices ; <b>les cases qui viennent de changer sont mises en couleur</b> ;</li>
+  <li>la ligne de code exécutée s'affiche au-dessus ;</li>
+  <li>à droite : les variables (celles qui changent sont en gras) et la console jusqu'à cette étape ;</li>
+  <li>en bas : lecture / pause (<kbd>Espace</kbd>), étape précédente / suivante (<kbd>←</kbd> <kbd>→</kbd>), début / fin (<kbd>Début</kbd> <kbd>Fin</kbd>), vitesse de 0,25× à 10×, et un curseur pour aller directement à n'importe quelle étape.</li>
+</ul>
+<p>Si l'algorithme lit des valeurs, tapez-les à l'avance dans la zone <b>Entrées</b> (séparées par des espaces ou des points-virgules) ; s'il en manque, elles sont demandées pendant l'enregistrement. Cliquez sur <b>Exécuter et enregistrer</b> (<kbd>F5</kbd>) pour recommencer avec d'autres valeurs.</p>
+<div class="astuce"><b>Idéal pour les tris</b> Ouvrez l'exemple « Tri à bulles » puis la visualisation : chaque échange de cases apparaît en couleur.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="partage">
+<h2><span class="num">14</span>Partager le code</h2>
+<p><b>Outils › Partager le code</b> se fait en trois étapes :</p>
+<ol>
+  <li><b>Que partager ?</b> — le <b>code actuel</b>, un <b>fichier .agc</b>, le <b>code traduit</b> (Python, C, C++, C#, Java, JavaScript, ou le pseudo-code avec mots-clés anglais / français) ou un <b>fichier traduit</b> déjà enregistré (.py, .c, .cpp, .cs, .java, .js).</li>
+  <li><b>Aperçu</b> — le contenu exact qui sera envoyé, coloré, avec son nombre de lignes ; un message d'accompagnement peut être ajouté.</li>
+  <li><b>Envoyer avec</b> — WhatsApp, Telegram, Gmail, votre messagerie (e-mail), copie dans le presse-papiers, ou enregistrement d'une copie dans un fichier.</li>
+</ol>
+<div class="note"><b>Code long</b> Les liens de partage ont une longueur limitée. Pour un long code, AlgoCraft le copie automatiquement : il suffit de le coller (<kbd>Ctrl</kbd>+<kbd>V</kbd>) dans la conversation ou le message qui s'ouvre.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="exemples">
+<h2><span class="num">15</span>Exemples intégrés</h2>
+<p><b>Fichier › Ouvrir un exemple</b> (ou la page d'accueil) propose des algorithmes prêts à exécuter, du plus simple au plus avancé. <b>Chaque exemple est commenté ligne par ligne</b> : les commentaires (<code>// …</code>) expliquent à quoi servent chaque déclaration, chaque boucle et chaque fonction. Quand l'interface est en anglais, les exemples s'ouvrent avec les mots-clés, les commentaires et les textes en anglais.</p>
+<table>
+  <tr><th>Exemple</th><th>Notions</th></tr>
+  <tr><td>Bonjour le monde</td><td>variable, affectation, Ecrire</td></tr>
+  <tr><td>Calcul d&#x27;une moyenne</td><td>Lire, calcul réel, Arrondi</td></tr>
+  <tr><td>Maximum de deux nombres</td><td>Si / SinonSi / Sinon, Maximum</td></tr>
+  <tr><td>Table de multiplication (Pour)</td><td>boucle Pour, pas</td></tr>
+  <tr><td>Somme avec TantQue</td><td>boucle TantQue, accumulateur</td></tr>
+  <tr><td>Factorielle (fonction récursive)</td><td>fonction récursive, Retourne</td></tr>
+  <tr><td>Tri à bulles (tableau)</td><td>constante, tableau, boucles imbriquées, échange, Pour Chaque</td></tr>
+  <tr><td>Saisie contrôlée (Répéter … Jusqu&#x27;à)</td><td>Répéter … Jusqu'à, OU / ET</td></tr>
+  <tr><td>Triangle d&#x27;étoiles (Répéter … Fois)</td><td>Répéter n Fois, boucles imbriquées, concaténation</td></tr>
+  <tr><td>Notes d&#x27;une classe (Pour Chaque)</td><td>tableau de taille variable, Pour Chaque, Longueur, Maximum / Minimum</td></tr>
+  <tr><td>Nombres premiers (Sortir et Continuer)</td><td>Sortir, Continuer, EstPair, mod, booléen</td></tr>
+  <tr><td>Échanger deux nombres (procédure)</td><td>procédures, variable locale, passage par référence</td></tr>
+  <tr><td>Jeu : deviner un nombre</td><td>AleaEntre, Répéter n Fois, Sortir</td></tr>
+  <tr><td>Jouer avec les textes</td><td>fonctions de texte, palindrome, code de César</td></tr>
+  <tr><td>Racine carrée par dichotomie</td><td>méthode de dichotomie, TantQue, Racine</td></tr>
+  <tr><td>Suite de Fibonacci</td><td>suite de Fibonacci, Répéter n Fois</td></tr>
+  <tr><td>Fiches d&#x27;élèves (structure)</td><td>structures, tableau de structures, champs</td></tr>
+  <tr><td>Recherche dichotomique dans un tableau</td><td>recherche dichotomique, fonction avec tableau en paramètre, div</td></tr>
+  <tr><td>Fonctions mathématiques</td><td>fonctions mathématiques, Pi, EstPair, Plafond</td></tr>
+  <tr><td>Dessiner dans un repère</td><td>TracerSegment, TracerPoint, Cos, Sin, onglet Graphique</td></tr>
+  <tr><td>Statistiques et probabilités (AlgoBox)</td><td>statistiques, Pgcd, loi binomiale, loi normale (fonctions d'AlgoBox)</td></tr>
+</table>
+<h3>Exemples de la version 5</h3>
+<table>
+  <tr><th>Fichier</th><th>Notions</th></tr>
+  <tr><td><code>V5_Parametres_Memoire.agc</code></td><td>passage par valeur, E/S et S, à suivre dans l'onglet Mémoire</td></tr>
+  <tr><td><code>V5_Recursivite_Hanoi.agc</code></td><td>récursivité, arbre des appels (tours de Hanoï)</td></tr>
+  <tr><td><code>V5_Tri_Bulles_Anime.agc</code></td><td>tri à bulles à suivre dans l'onglet Tableaux</td></tr>
+  <tr><td><code>V5_Piles_Files_Listes.agc</code></td><td>listes, piles et files</td></tr>
+  <tr><td><code>V5_Fichiers_CarnetDeNotes.agc</code></td><td>lecture et écriture de fichiers texte (carnet de notes CSV)</td></tr>
+  <tr><td><code>V5_Importer_Bibliotheque.agc</code> + <code>V5_BibliothequeOutils.agc</code></td><td>Importer : réutiliser ses fonctions</td></tr>
+</table>
+<p>Les fichiers du dossier <code>Examples</code> (tableaux à 1, 2 et 3 dimensions, recherche, maximum, matrices) apparaissent à la suite dans le même menu ; ils sont commentés eux aussi.</p>
+<p>Les boutons de la palette d'insertion et les modèles de l'autocomplétion insèrent également une ligne de commentaire qui explique la structure insérée (vous pouvez la supprimer).</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="mac">
+<h2><span class="num">16</span>AlgoCraft sur macOS</h2>
+<p>La version Mac reprend le cœur d'AlgoCraft avec une interface native (Avalonia) : même langage, mêmes messages d'erreur, mêmes traductions. Installation : voir <a href="#install-mac">Installer sur macOS</a>.</p>
+<div class="schema" aria-hidden="true">
+  <div class="l1"><b>Barre de menus macOS</b> · AlgoCraft · Fichier · Édition · Exécution · Affichage · Aide — puis la <b>barre d'outils</b> (Nouveau, Ouvrir, Enregistrer, Exécuter, Arrêter, langage de traduction)</div>
+  <div class="corps">
+    <div><b>Palette</b><br>instructions, boucles, routines, fonctions</div>
+    <div><b>Éditeur</b><br>coloration Light+ / Dark+, erreurs soulignées en direct</div>
+    <div><b>Traduction</b><br>6 langages, copier, exporter</div>
+  </div>
+  <div class="bas"><b>Panneau du bas</b> : Console (avec saisie) · Problèmes · Graphique</div>
+</div>
+<h3>Ce que fait la version Mac</h3>
+<ul>
+  <li><b>Écrire</b> : éditeur avec coloration, numéros de ligne, mise en forme (<kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>F</kbd>), commentaire (<kbd>⌘</kbd>+<kbd>K</kbd>), palette d'insertion, modèles de projet.</li>
+  <li><b>Vérifier</b> : les erreurs sont soulignées en rouge et les avertissements en orange pendant la frappe ; le panneau <b>Problèmes</b> les liste (un clic va à la ligne).</li>
+  <li><b>Exécuter</b> : <kbd>F5</kbd> (ou <kbd>fn</kbd>+<kbd>F5</kbd> selon le réglage du clavier), saisies dans la console, <code>Pause()</code>, dessins dans l'onglet <b>Graphique</b> ; <kbd>⇧</kbd>+<kbd>F5</kbd> arrête.</li>
+  <li><b>Traduire</b> : Python, C, C++, C#, Java, JavaScript en direct ; copier ou exporter le fichier.</li>
+  <li><b>Exemples, fichiers récents, thème clair / sombre, français / anglais</b>, réglages conservés dans <code>~/.config/AlgoCraft/reglages-mac.json</code>.</li>
+</ul>
+<h3>Raccourcis sur Mac</h3>
+<table>
+  <tr><th>Action</th><th>Raccourci</th><th>Action</th><th>Raccourci</th></tr>
+  <tr><td>Nouveau</td><td><kbd>⌘</kbd>+<kbd>N</kbd></td><td>Annuler / Rétablir</td><td><kbd>⌘</kbd>+<kbd>Z</kbd> / <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>Z</kbd></td></tr>
+  <tr><td>Ouvrir…</td><td><kbd>⌘</kbd>+<kbd>O</kbd></td><td>Couper / Copier / Coller</td><td><kbd>⌘</kbd>+<kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd></td></tr>
+  <tr><td>Enregistrer</td><td><kbd>⌘</kbd>+<kbd>S</kbd></td><td>Tout sélectionner</td><td><kbd>⌘</kbd>+<kbd>A</kbd></td></tr>
+  <tr><td>Enregistrer sous…</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>S</kbd></td><td>Mettre en forme le code</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>F</kbd></td></tr>
+  <tr><td>Quitter</td><td><kbd>⌘</kbd>+<kbd>Q</kbd></td><td>Commenter / décommenter</td><td><kbd>⌘</kbd>+<kbd>K</kbd></td></tr>
+  <tr><td>Exécuter</td><td><kbd>F5</kbd></td><td>Agrandir / réduire le texte</td><td><kbd>⌘</kbd>+<kbd>+</kbd> / <kbd>⌘</kbd>+<kbd>−</kbd></td></tr>
+  <tr><td>Arrêter</td><td><kbd>⇧</kbd>+<kbd>F5</kbd></td><td></td><td></td></tr>
+</table>
+<div class="mac"><b>Touches de fonction</b> Sur les claviers Apple, <kbd>F5</kbd> commande parfois le rétroéclairage. Appuyez sur <kbd>fn</kbd>+<kbd>F5</kbd>, ou cochez <b>Réglages Système › Clavier › Utiliser les touches F1, F2, etc. comme touches de fonction standard</b>.</div>
+<h3>Fonctions réservées à Windows</h3>
+<p>Le pas-à-pas (mémoire, tableaux, appels, retour), les exercices corrigés, l'algorigramme, la visualisation des tableaux, le partage, les corrections automatiques, le renommage et la palette de commandes n'existent pour l'instant que sur Windows. Les fichiers <code>.agc</code> sont identiques sur les deux systèmes : un algorithme écrit sur Mac s'ouvre tel quel sur Windows, et inversement.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="personnaliser">
+<h2><span class="num">17</span>Thèmes, langue et préférences</h2>
+<ul>
+  <li><b>Thème</b> (<b>Affichage › Thème</b> ou le bouton de la barre d'outils) : Clair, Sombre, Nuit bleue. Toutes les fenêtres, l'éditeur, la traduction et l'algorigramme suivent le thème.</li>
+  <li><b>Langue de l'interface</b> (<b>Langue</b>, ou le bouton FR/EN) : français ou anglais. Les messages et la console suivent la langue choisie.</li>
+  <li><b>Taille du texte</b> : <kbd>Ctrl</kbd>+molette, <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd>.</li>
+  <li><b>Vérifier pendant la frappe</b> et <b>Messages d'erreur sous les lignes</b> : dans le menu Affichage.</li>
+  <li><b>Mode présentation</b> (<kbd>F11</kbd>, <b>Affichage › Mode présentation</b>) : plein écran, barre latérale et traduction masquées, texte du code et de la console agrandi, pour projeter en classe. <kbd>F11</kbd> ou <kbd>Échap</kbd> pour revenir.</li>
+  <li><b>Minimap</b> (<b>Affichage › Minimap</b>) : la vue d'ensemble du code à droite de l'éditeur ; un clic ou un glisser fait défiler l'éditeur.</li>
+  <li><b>Compatibilité d'affichage</b> (<b>Affichage › Compatibilité d'affichage</b>) : <b>Rendu accéléré</b> (DirectWrite, plus fluide mais parfois instable sur certaines cartes graphiques, machines virtuelles ou en bureau à distance) et <b>Mise à l'échelle par écran</b> (pour plusieurs écrans de zoom différents). Par défaut, AlgoCraft utilise le rendu le plus sûr.</li>
+  <li><b>Mode sans échec</b> : <code>AlgoCraft.exe --sans-echec</code> (ou la variable d'environnement <code>ALGOCRAFT_SANS_ECHEC=1</code>) démarre sans mise à l'échelle ni rendu accéléré, pour retrouver un affichage correct.</li>
+</ul>
+<p>Ces réglages, la taille de la fenêtre, les panneaux affichés, les fichiers récents et les fichiers ouverts sont conservés d'une session à l'autre dans <code>%APPDATA%\AlgoCraft\preferences.json</code>. Supprimer ce fichier rétablit les réglages par défaut.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="raccourcis">
+<h2><span class="num">18</span>Raccourcis clavier</h2>
+<table>
+  <tr><th colspan="2">Exécution</th><th colspan="2">Fichiers</th></tr>
+  <tr><td><kbd>F5</kbd></td><td>Exécuter</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nouveau fichier</td></tr>
+  <tr><td><kbd>Maj</kbd>+<kbd>F5</kbd></td><td>Arrêter</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Ouvrir</td></tr>
+  <tr><td><kbd>F10</kbd></td><td>Pas à pas</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Enregistrer</td></tr>
+  <tr><td><kbd>Maj</kbd>+<kbd>F10</kbd></td><td>Étape précédente (fenêtre pas à pas)</td><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Fermer le fichier</td></tr>
+  <tr><td><kbd>F7</kbd></td><td>Vérifier sans exécuter</td><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>N</kbd></td><td>Nouveau projet</td></tr>
+  <tr><td><kbd>F9</kbd></td><td>Point d'arrêt</td><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd></td><td>Fichier suivant</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F9</kbd></td><td>Supprimer les points d'arrêt</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd></td><td>Ouvrir un projet</td></tr>
+  <tr><th colspan="2">Édition</th><th colspan="2">Affichage et aide</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Espace</kbd></td><td>Suggestions</td><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Barre latérale</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>H</kbd></td><td>Rechercher / remplacer</td><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Panneau de traduction</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Aller à la ligne</td><td><kbd>Ctrl</kbd>+<kbd>J</kbd></td><td>Console et problèmes</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd> ou <kbd>/</kbd></td><td>Commenter</td><td><kbd>Ctrl</kbd>+molette</td><td>Taille du texte</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Dupliquer la ligne</td><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Taille normale</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>K</kbd></td><td>Supprimer la ligne</td><td><kbd>F1</kbd></td><td>Ce manuel</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd></td><td>Formater le code</td><td><kbd>Maj</kbd>+<kbd>F1</kbd></td><td>Site web d'AlgoCraft</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td>Corriger l'erreur</td><td><kbd>F11</kbd></td><td>Mode présentation</td></tr>
+  <tr><td><kbd>F2</kbd></td><td>Renommer</td><td><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>P</kbd></td><td>Palette de commandes</td></tr>
+  <tr><td><kbd>F12</kbd> ou <kbd>Ctrl</kbd>+clic</td><td>Aller à la définition</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Ouverture rapide</td></tr>
+  <tr><td><kbd>Maj</kbd>+<kbd>F12</kbd></td><td>Toutes les références</td><td><kbd>F8</kbd></td><td>Problème suivant</td></tr>
+</table>
+<div class="mac"><b>Sur Mac</b> Remplacez <kbd>Ctrl</kbd> par <kbd>⌘</kbd> : <kbd>⌘</kbd>+<kbd>N</kbd>, <kbd>⌘</kbd>+<kbd>O</kbd>, <kbd>⌘</kbd>+<kbd>S</kbd>, <kbd>⌘</kbd>+<kbd>K</kbd>… La liste complète est dans <a href="#mac">AlgoCraft sur macOS</a>.</div>
+<p>Raccourcis inspirés de VS Code : <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>P</kbd> palette de commandes, <kbd>Ctrl</kbd>+<kbd>P</kbd> ouverture rapide, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>O</kbd> aller à un symbole, <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>Alt</kbd>+<kbd>↓</kbd> déplacer la ligne, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↓</kbd> multi-curseur, <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>L</kbd> toutes les occurrences, <kbd>F8</kbd> problème suivant, <kbd>Alt</kbd>+<kbd>Z</kbd> retour à la ligne (détails : <a href="#vscode">Fonctions inspirées de VS Code</a>). <b>Aide › Raccourcis clavier</b> affiche la liste complète.</p>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="erreurs">
-<h2><span class="num">18</span>Comprendre les messages d'erreur</h2>
+<h2><span class="num">19</span>Comprendre les messages d'erreur</h2>
 <p>Chaque message indique la ligne et la colonne, explique le problème et propose si possible une correction (<kbd>Ctrl</kbd>+<kbd>.</kbd>). Quand l'interface est en anglais, les messages sont traduits en anglais. Les plus fréquents :</p>
 <table>
   <tr><th>Message</th><th>Signification et solution</th></tr>
@@ -994,39 +1163,87 @@ TracerPoint(2, 2, <span class="st">"vert"</span>)</code></pre>
   <tr><td><i>… ne peut pas connaître la taille de « t », reçu en paramètre</i></td><td>Dans une routine, la taille d'un tableau paramètre est inconnue : ajoutez un paramètre <code>n</code> pour sa taille.</td></tr>
   <tr><td><i>La fonction « f » ne renvoie jamais de résultat</i></td><td>Une fonction doit contenir <code>Retourne valeur</code> sur chaque chemin.</td></tr>
   <tr><td><i>Trop d&#x27;appels imbriqués</i></td><td>Une fonction récursive s'appelle sans fin : il manque un cas de base (<code>Si n &lt;= 1 Alors Retourne 1</code>).</td></tr>
+  <tr><td><i>« x » est passé par valeur à « P » : la procédure modifie une copie</i></td><td>L'appelant ne verra pas le changement. Passez le paramètre en <code>E/S</code> (ampoule), ou écrivez <code>E x</code> si la copie est voulue.</td></tr>
+  <tr><td><i>Impossible de dépiler : la pile est vide</i></td><td>Testez <code>EstVide(p)</code> avant <code>Depiler</code> / <code>Defiler</code>.</td></tr>
+  <tr><td><i>Importation circulaire</i></td><td>Deux fichiers s'importent l'un l'autre : placez les routines communes dans un troisième fichier.</td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="depannage">
+<h2><span class="num">20</span>Questions fréquentes</h2>
+<h3>« Variable non déclarée » alors qu'elle l'est</h3>
+<p>Vérifiez l'orthographe et que la déclaration se trouve bien dans la section <code>Variables</code> du bon bloc : une variable déclarée dans une fonction n'existe pas dans le programme principal.</p>
+<h3>Mon programme ne s'arrête pas</h3>
+<p>Une boucle <code>TantQue</code> dont la condition reste vraie tourne indéfiniment. Cliquez sur <b>Arrêter</b> (<kbd>Maj</kbd>+<kbd>F5</kbd>), puis utilisez le <b>pas à pas</b> pour voir pourquoi la condition ne change pas.</p>
+<h3>Ma procédure ne modifie pas ma variable</h3>
+<p>Le paramètre est passé par valeur. Ajoutez <code>var</code> devant le paramètre : <code>Procedure Doubler(var x : entier)</code>.</p>
+<h3>« Indice hors limites »</h3>
+<p>Les indices commencent à 0 : un tableau <code>tableau[10]</code> va de <code>t[0]</code> à <code>t[9]</code>. Une boucle <code>Pour i allant de 1 à 10</code> déborde au dernier tour.</p>
+<h3>Le code traduit ne compile pas</h3>
+<p>Vérifiez d'abord que l'algorithme s'exécute sans erreur dans AlgoCraft. Si le problème persiste, signalez-le avec le code concerné via <b>Aide › Signaler un problème…</b> ou <b>Aide › Nous contacter</b>.</p>
+<h3>Les suggestions enregistrées ne s'affichent pas</h3>
+<p>Elles proviennent de la base LocalDB. Si SQL Server LocalDB n'est pas installé, AlgoCraft fonctionne normalement avec les suggestions intégrées.</p>
+<h3>Les soulignés rouges couvraient tout le code (version 5.0)</h3>
+<p>Dans la version 5.0, la minimap faisait apparaître toute la zone visible soulignée, même dans un algorithme correct. C'est corrigé : mettez AlgoCraft à jour (<b>Aide › Rechercher des mises à jour…</b>). En attendant, <b>Affichage › Minimap</b> masque la minimap et le problème.</p>
+<h3>Zones noires, texte superposé, boutons invisibles</h3>
+<p>Désactivez <b>Affichage › Compatibilité d'affichage › Rendu accéléré</b>, ou lancez <code>AlgoCraft.exe --sans-echec</code>. Si les icônes de la barre d'outils n'apparaissent pas, mettez à jour : depuis la version 5, elles sont incluses dans l'application.</p>
+<h3>Mac : « AlgoCraft ne peut pas être ouvert »</h3>
+<p>Clic droit sur l'application › <b>Ouvrir</b>, ou <b>Réglages Système › Confidentialité et sécurité › Ouvrir quand même</b>. Si le message parle d'une application « endommagée », lancez <code>xattr -dr com.apple.quarantine /Applications/AlgoCraft.app</code> dans le Terminal (voir <a href="#install-mac">Installer sur macOS</a>).</p>
+<h3>Mac : F5 ne lance pas l'exécution</h3>
+<p>Utilisez <kbd>fn</kbd>+<kbd>F5</kbd>, le bouton <b>Exécuter</b> de la barre d'outils, ou activez les touches de fonction standard dans <b>Réglages Système › Clavier</b>.</p>
+<h3>Le double-clic sur un fichier .agc n'ouvre pas AlgoCraft</h3>
+<p>Réinstallez AlgoCraft en cochant <b>Associer les fichiers .agc et .agcexo</b> ; l'association est aussi réparée automatiquement au démarrage d'AlgoCraft. Sinon : clic droit sur le fichier › <b>Ouvrir avec › Choisir une autre application</b> › AlgoCraft, « Toujours utiliser cette application ».</p>
+<h3>Lire ou écrire un fichier texte échoue</h3>
+<p>Enregistrez d'abord l'algorithme : les fichiers sont cherchés dans son dossier. Vérifiez l'extension (<code>.txt .csv .dat .json .md .log</code>) et n'utilisez pas de chemin (<code>..</code>, <code>C:\</code>).</p>
+<h3>Où sont mes réglages ?</h3>
+<p>Dans <code>%APPDATA%\AlgoCraft\preferences.json</code> (Windows) ou <code>~/.config/AlgoCraft/reglages-mac.json</code> (Mac). Le journal des erreurs est <code>%LOCALAPPDATA%\AlgoCraft\algocraft.log</code>.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="glossaire">
+<h2><span class="num">21</span>Glossaire</h2>
+<table>
+  <tr><th>Terme</th><th>Définition</th></tr>
+  <tr><td>Algorithme</td><td>Suite finie d'instructions qui résout un problème. Dans AlgoCraft, un fichier <code>.agc</code>.</td></tr>
+  <tr><td>Accumulateur</td><td>Variable qui cumule un résultat dans une boucle (somme, produit, compteur) ; on l'initialise avant la boucle.</td></tr>
+  <tr><td>Affectation</td><td>Ranger une valeur dans une variable : <code>x &lt;- 5</code>.</td></tr>
+  <tr><td>Algorigramme</td><td>Représentation graphique normalisée d'un algorithme (organigramme).</td></tr>
+  <tr><td>Appelant</td><td>Le bloc (programme principal ou routine) qui appelle une fonction ou une procédure.</td></tr>
+  <tr><td>Cadre (de pile)</td><td>Zone mémoire créée à chaque appel de routine, qui contient ses paramètres et ses variables locales.</td></tr>
+  <tr><td>Cas de base</td><td>Dans une fonction récursive, la situation qui se résout sans nouvel appel ; sans lui, la récursion ne s'arrête pas.</td></tr>
+  <tr><td>Compteur</td><td>Variable de contrôle d'une boucle <code>Pour</code>.</td></tr>
+  <tr><td>Constante</td><td>Nom donné à une valeur qui ne change jamais (section <code>Constantes</code>).</td></tr>
+  <tr><td>Diagnostic</td><td>Erreur ou avertissement signalé par la vérification, avec sa ligne, sa colonne, un conseil et parfois une correction.</td></tr>
+  <tr><td>File</td><td>Collection « premier entré, premier sorti » (FIFO), comme une file d'attente.</td></tr>
+  <tr><td>Indice</td><td>Numéro d'une case de tableau ou de liste ; le premier est 0.</td></tr>
+  <tr><td>Passage par valeur</td><td>La routine reçoit une copie de l'argument ; l'original ne change pas.</td></tr>
+  <tr><td>Passage par référence</td><td>La routine reçoit la variable elle-même (modes <code>E/S</code> et <code>S</code>) ; ses modifications sont visibles de l'appelant.</td></tr>
+  <tr><td>Pile</td><td>Collection « dernier entré, premier sorti » (LIFO), comme une pile d'assiettes.</td></tr>
+  <tr><td>Point d'arrêt</td><td>Ligne où l'exécution se met en pause pour observer les variables.</td></tr>
+  <tr><td>Procédure</td><td>Routine qui ne renvoie pas de valeur ; elle s'appelle comme une instruction.</td></tr>
+  <tr><td>Fonction</td><td>Routine qui renvoie une valeur avec <code>Retourne</code> ; elle s'utilise dans une expression.</td></tr>
+  <tr><td>Récursivité</td><td>Une routine qui s'appelle elle-même, sur un problème plus petit.</td></tr>
+  <tr><td>Structure</td><td>Type composé de plusieurs champs nommés (<code>p.x</code>, <code>p.y</code>).</td></tr>
+  <tr><td>Tableau de suivi</td><td>Tableau qui montre la valeur des variables après chaque instruction (fenêtre de pas-à-pas).</td></tr>
 </table>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <section id="apropos">
-<h2><span class="num">19</span>À propos</h2>
-<p>AlgoCraft a été conçu et développé pendant 3 ans par les étudiants de TIPAM et TIPDA dans le cadre du cours de Programmation Multicouches sous .NET, sous la responsabilité de leur enseignant, M. NDJE MAN. La liste complète de l'équipe figure dans <b>Aide › À propos d'AlgoCraft</b>.</p>
+<h2><span class="num">22</span>À propos</h2>
+<p>AlgoCraft a été conçu et développé pendant 3 ans par les étudiants de CDWFS (TI-PAM) et TIPDA dans le cadre du cours de Programmation Multicouches sous .NET, sous la responsabilité de leur enseignant, M. NDJE MAN. La liste complète de l'équipe, avec photos, figure sur le <a href="https://algocraft-wheat.vercel.app/#equipe">site</a> et dans <b>Aide › À propos d'AlgoCraft</b>.</p>
+<p><b>Signaler un problème.</b> <b>Aide › Signaler un problème…</b> (ou le bouton proposé après une erreur) prépare un rapport (version, système, fin du journal, dossier personnel remplacé par « ~ ») et ouvre un ticket GitHub pré-rempli, que vous relisez avant de l'envoyer. Le code de l'algorithme n'est jamais joint. Vous pouvez aussi écrire à l'équipe depuis le <a href="https://algocraft-wheat.vercel.app/#contact">formulaire de contact</a> du site.</p>
+<p><b>Journal.</b> Les erreurs internes sont enregistrées dans <code>%LOCALAPPDATA%\AlgoCraft\algocraft.log</code> (plafonné à environ 1 Mo).</p>
+<p><b>Crédits.</b> Éditeur : Scintilla / ScintillaNET (Windows), AvaloniaEdit (macOS). Icônes : Codicons de Visual Studio Code (© Microsoft, CC BY 4.0). Export PDF : iTextSharp.</p>
 <p>Site web, téléchargements, exemples et formulaire de contact : <a href="https://algocraft-wheat.vercel.app/">algocraft-wheat.vercel.app</a>.</p>
 </section>
 
-<footer>AlgoCraft · Manuel d'utilisation · version 5.0 — ce manuel est livré avec l'application et s'ouvre avec <kbd>F1</kbd>.</footer>
+<footer>AlgoCraft · Manuel d'utilisation · version 5.0 — livré avec l'application (touche <kbd>F1</kbd>) et en ligne sur <a href="https://algocraft-wheat.vercel.app/manuel">algocraft-wheat.vercel.app/manuel</a>. <a href="manual.html" hreflang="en">English version</a>.</footer>
 </main>
 </div>
 <a class="haut" href="#" aria-label="Revenir en haut">↑</a>
-<script>
-  // Sommaire : section visible mise en évidence
-  const liens = [...document.querySelectorAll('#sommaire a')];
-  const cibles = liens.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const obs = new IntersectionObserver(entrees => {
-    entrees.forEach(e => {
-      if (e.isIntersecting) {
-        liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id));
-      }
-    });
-  }, { rootMargin: '-10% 0px -80% 0px' });
-  cibles.forEach(c => obs.observe(c));
-
-  // Recherche : masque les sections qui ne contiennent pas le texte
-  const sansAccents = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  document.getElementById('filtre').addEventListener('input', e => {
-    const q = sansAccents(e.target.value.trim());
-    document.querySelectorAll('main section').forEach(s => s.classList.toggle('cache', q.length > 1 && !sansAccents(s.textContent).includes(q)));
-  });
-</script>
+<script src="js/manuel.js?v=53" defer></script>
 </body>
 </html>
+

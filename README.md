@@ -4,10 +4,14 @@ Site statique de présentation (HTML, CSS, JavaScript sans dépendance), prêt p
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page d'accueil : fonctionnalités, étapes, exemples, téléchargement, équipe, questions fréquentes, contact |
-| `manuel.html` | Manuel d'utilisation complet (le même que celui livré avec l'application, touche F1) |
-| `css/style.css` | Styles. La direction artistique (typographies, couleurs, grille) est décrite en tête du fichier |
-| `js/config.js` | **Réglages à compléter** : adresse du formulaire de contact, e-mail, lien de téléchargement |
+| `index.html` | Page d'accueil bilingue (FR / EN) : fonctionnalités, nouveautés, étapes, exemples, téléchargement Windows / macOS / VS Code, équipe avec photos, questions fréquentes, contact |
+| `manuel.html`, `manual.html` | Manuel d'utilisation complet en français et en anglais (les mêmes fichiers sont livrés avec l'application, touche F1, selon la langue de l'interface) |
+| `css/manuel.css`, `js/manuel.js` | Style et comportements du manuel (sommaire, recherche, progression) |
+| `js/i18n.js` | Bilinguisme de la page d'accueil : textes anglais (`data-i18n`), choix mémorisé, `?lang=en` |
+| `js/exemples-en.js` | Version anglaise des exemples : commentaires, textes affichés et sorties traduits |
+| `img/equipe/` | **Photos de l'équipe** : déposer les JPG avec les noms indiqués dans `img/equipe/LISEZMOI.txt` (sinon, initiales) |
+| `css/style.css` | Styles. Identité beige et noir ; la direction artistique (typographies, couleurs, mouvement) est décrite en tête du fichier |
+| `js/config.js` | **Réglages à compléter** : WhatsApp, e-mail, liens de téléchargement Windows et macOS (`LIEN_MAC_ARM`, `LIEN_MAC_INTEL`) |
 | `js/exemples.js` | Exemples générés par l'application (code, sortie, Python, Java, algorigramme SVG) |
 | `js/main.js` | Comportements : menu sur petit écran, exemples, formulaire |
 | `telechargements/` | Emplacement de `AlgoCraft-5.0-win-x64.zip` (créé par `publier-application.ps1`) |
