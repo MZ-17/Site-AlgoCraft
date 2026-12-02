@@ -19,11 +19,13 @@ window.ALGOCRAFT_CONFIG = {
 
   // Lien de téléchargement de l'installateur. Il pointe vers la dernière « Release » GitHub :
   // publiez une nouvelle Release avec un fichier nommé exactement Setup_AlgoCraft.exe et le lien suit tout seul.
-  LIEN_TELECHARGEMENT: "https://github.com/Zut17/AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe",
+
+  LIEN_TELECHARGEMENT: "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe",
 
   // Liens de téléchargement de la version macOS (archives produites par AlgoCraft.Mac/macOS/publier-mac.sh,
   // ou par le workflow GitHub « AlgoCraft », artefact AlgoCraft-macOS). Joignez-les à la même Release
   // avec exactement ces noms, et changez le numéro ici à chaque nouvelle version.
-  LIEN_MAC_ARM: "https://github.com/Zut17/AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-arm64.zip",
-  LIEN_MAC_INTEL: "https://github.com/Zut17/AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-x64.zip"
+  LIEN_MAC_ARM: "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-arm64.zip",
+  LIEN_MAC_INTEL: "https://github.com/Zut17/Site-AlgoCraft/releases/latest/download/AlgoCraft-5.0.0-osx-x64.zip"
+
 };
