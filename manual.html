@@ -185,8 +185,9 @@ Algorithm Factorial
   <tr><td>Live translation (6 languages), copy and export</td><td>✔</td><td>✔</td></tr>
   <tr><td>Insertion palette, project templates, examples, recent files</td><td>✔</td><td>✔</td></tr>
   <tr><td>French / English interface, light / dark theme</td><td>✔</td><td>✔</td></tr>
-  <tr><td>Stepping with memory, arrays, call tree, going back</td><td>✔</td><td>—</td></tr>
-  <tr><td>Auto-graded exercises (.agcexo), flowchart, array visualization, sharing</td><td>✔</td><td>—</td></tr>
+  <tr><td>Stepping with memory, arrays, call tree, going back</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Auto-graded exercises (.agcexo), flowchart</td><td>✔</td><td>✔ (text report)</td></tr>
+  <tr><td>Array visualization as a video, sharing, trace table</td><td>✔</td><td>—</td></tr>
   <tr><td>Quick fixes, rename, command palette, minimap</td><td>✔</td><td>—</td></tr>
 </table>
 <p>The software is aimed at pupils and students learning algorithms, and at teachers who want to illustrate their lessons.</p>
@@ -1117,6 +1118,10 @@ Template :
   <li><b>Check</b>: errors are underlined in red and warnings in orange as you type; the <b>Problems</b> panel lists them (a click goes to the line).</li>
   <li><b>Run</b>: <kbd>F5</kbd> (or <kbd>fn</kbd>+<kbd>F5</kbd> depending on your keyboard settings), input in the console, <code>Pause()</code>, drawings in the <b>Graphics</b> tab; <kbd>⇧</kbd>+<kbd>F5</kbd> stops.</li>
   <li><b>Translate</b>: Python, C, C++, C#, Java, JavaScript live; copy or export the file.</li>
+  <li><b>Step by step</b> (<kbd>F10</kbd>, <b>Run › Step-by-step execution</b>): the current line is highlighted; <b>Variables</b>, <b>Memory</b> (one frame per call, “copy” or “→ original”), <b>Arrays</b> (cell read in blue, written in orange) and <b>Calls</b> (recursion tree) tabs. <b>Next</b> (<kbd>F10</kbd>), <b>Back</b> (<kbd>⇧</kbd>+<kbd>F10</kbd>, by replaying with the same inputs and random numbers), <b>Continue</b> (<kbd>F5</kbd>).</li>
+  <li><b>Flowchart</b> (<kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>L</kbd>): the same diagram as on Windows, for the program and each routine; zoom, pan, double-click → code line, PNG export.</li>
+  <li><b>Auto-graded exercises</b> (<kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>E</kbd>): bundled exercises or <code>.agcexo</code> files, hints, checking of the editor's code, mark out of 20, text report.</li>
+  <li><b>Help › User manual</b> (<kbd>F1</kbd>) opens this manual online.</li>
   <li><b>Examples, recent files, light / dark theme, French / English</b>, settings kept in <code>~/.config/AlgoCraft/reglages-mac.json</code>.</li>
 </ul>
 <h3>Mac shortcuts</h3>
@@ -1128,11 +1133,13 @@ Template :
   <tr><td>Save as…</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>S</kbd></td><td>Format the code</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>F</kbd></td></tr>
   <tr><td>Quit</td><td><kbd>⌘</kbd>+<kbd>Q</kbd></td><td>Comment / uncomment</td><td><kbd>⌘</kbd>+<kbd>K</kbd></td></tr>
   <tr><td>Run</td><td><kbd>F5</kbd></td><td>Larger / smaller text</td><td><kbd>⌘</kbd>+<kbd>+</kbd> / <kbd>⌘</kbd>+<kbd>−</kbd></td></tr>
-  <tr><td>Stop</td><td><kbd>⇧</kbd>+<kbd>F5</kbd></td><td></td><td></td></tr>
+  <tr><td>Stop</td><td><kbd>⇧</kbd>+<kbd>F5</kbd></td><td>Step by step</td><td><kbd>F10</kbd> (back: <kbd>⇧</kbd>+<kbd>F10</kbd>)</td></tr>
+  <tr><td>Flowchart</td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>L</kbd></td><td>Exercises</td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>E</kbd></td></tr>
+  <tr><td>Manual</td><td><kbd>F1</kbd></td><td></td><td></td></tr>
 </table>
 <div class="mac"><b>Function keys</b> On Apple keyboards, <kbd>F5</kbd> sometimes controls the backlight. Press <kbd>fn</kbd>+<kbd>F5</kbd>, or tick <b>System Settings › Keyboard › Use F1, F2, etc. keys as standard function keys</b>.</div>
-<h3>Windows-only features</h3>
-<p>Step-by-step mode (memory, arrays, calls, going back), auto-graded exercises, the flowchart, array visualization, sharing, quick fixes, rename and the command palette are only available on Windows for now. <code>.agc</code> files are identical on both systems: an algorithm written on a Mac opens as is on Windows, and vice versa.</p>
+<h3>Features specific to Windows</h3>
+<p>Since version 5.1, step-by-step mode, exercises and the flowchart also exist on Mac. Array visualization as a video, the trace table, sharing, quick fixes, rename, the command palette and the VS Code-style interface (activity bar, folder explorer) are only available on Windows for now. <code>.agc</code> files are identical on both systems: an algorithm written on a Mac opens as is on Windows, and vice versa.</p>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->

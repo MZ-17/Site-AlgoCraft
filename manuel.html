@@ -182,8 +182,9 @@ Algorithme Factorielle
   <tr><td>Traduction en direct (6 langages), copie et export</td><td>✔</td><td>✔</td></tr>
   <tr><td>Palette d'insertion, modèles de projet, exemples, fichiers récents</td><td>✔</td><td>✔</td></tr>
   <tr><td>Interface français / anglais, thème clair / sombre</td><td>✔</td><td>✔</td></tr>
-  <tr><td>Pas-à-pas avec mémoire, tableaux, arbre des appels, retour en arrière</td><td>✔</td><td>—</td></tr>
-  <tr><td>Exercices corrigés (.agcexo), algorigramme, visualisation des tableaux, partage</td><td>✔</td><td>—</td></tr>
+  <tr><td>Pas-à-pas avec mémoire, tableaux, arbre des appels, retour en arrière</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Exercices corrigés (.agcexo), algorigramme</td><td>✔</td><td>✔ (compte rendu en texte)</td></tr>
+  <tr><td>Visualisation des tableaux en vidéo, partage, tableau de suivi</td><td>✔</td><td>—</td></tr>
   <tr><td>Corrections automatiques, renommage, palette de commandes, minimap</td><td>✔</td><td>—</td></tr>
 </table>
 <p>Le logiciel s'adresse aux élèves et étudiants qui apprennent l'algorithmique, et aux enseignants qui veulent illustrer leurs cours.</p>
@@ -1106,6 +1107,10 @@ Modele :
   <li><b>Vérifier</b> : les erreurs sont soulignées en rouge et les avertissements en orange pendant la frappe ; le panneau <b>Problèmes</b> les liste (un clic va à la ligne).</li>
   <li><b>Exécuter</b> : <kbd>F5</kbd> (ou <kbd>fn</kbd>+<kbd>F5</kbd> selon le réglage du clavier), saisies dans la console, <code>Pause()</code>, dessins dans l'onglet <b>Graphique</b> ; <kbd>⇧</kbd>+<kbd>F5</kbd> arrête.</li>
   <li><b>Traduire</b> : Python, C, C++, C#, Java, JavaScript en direct ; copier ou exporter le fichier.</li>
+  <li><b>Pas à pas</b> (<kbd>F10</kbd>, <b>Exécution › Exécution pas à pas</b>) : la ligne en cours est surlignée ; onglets <b>Variables</b>, <b>Mémoire</b> (un cadre par appel, « copie » ou « → original »), <b>Tableaux</b> (case lue en bleu, écrite en orange) et <b>Appels</b> (arbre de la récursivité). <b>Suivant</b> (<kbd>F10</kbd>), <b>Précédent</b> (<kbd>⇧</kbd>+<kbd>F10</kbd>, par rejeu avec les mêmes saisies et le même hasard), <b>Continuer</b> (<kbd>F5</kbd>).</li>
+  <li><b>Algorigramme</b> (<kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>L</kbd>) : même diagramme que sous Windows, pour le programme et chaque routine ; zoom, déplacement, double-clic → ligne du code, export PNG.</li>
+  <li><b>Exercices corrigés</b> (<kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>E</kbd>) : exercices livrés ou fichiers <code>.agcexo</code>, indices, correction du code de l'éditeur, note sur 20, compte rendu en texte.</li>
+  <li><b>Aide › Manuel d'utilisation</b> (<kbd>F1</kbd>) ouvre ce manuel en ligne.</li>
   <li><b>Exemples, fichiers récents, thème clair / sombre, français / anglais</b>, réglages conservés dans <code>~/.config/AlgoCraft/reglages-mac.json</code>.</li>
 </ul>
 <h3>Raccourcis sur Mac</h3>
@@ -1117,11 +1122,13 @@ Modele :
   <tr><td>Enregistrer sous…</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>S</kbd></td><td>Mettre en forme le code</td><td><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>F</kbd></td></tr>
   <tr><td>Quitter</td><td><kbd>⌘</kbd>+<kbd>Q</kbd></td><td>Commenter / décommenter</td><td><kbd>⌘</kbd>+<kbd>K</kbd></td></tr>
   <tr><td>Exécuter</td><td><kbd>F5</kbd></td><td>Agrandir / réduire le texte</td><td><kbd>⌘</kbd>+<kbd>+</kbd> / <kbd>⌘</kbd>+<kbd>−</kbd></td></tr>
-  <tr><td>Arrêter</td><td><kbd>⇧</kbd>+<kbd>F5</kbd></td><td></td><td></td></tr>
+  <tr><td>Arrêter</td><td><kbd>⇧</kbd>+<kbd>F5</kbd></td><td>Pas à pas</td><td><kbd>F10</kbd> (précédent : <kbd>⇧</kbd>+<kbd>F10</kbd>)</td></tr>
+  <tr><td>Algorigramme</td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>L</kbd></td><td>Exercices</td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>E</kbd></td></tr>
+  <tr><td>Manuel</td><td><kbd>F1</kbd></td><td></td><td></td></tr>
 </table>
 <div class="mac"><b>Touches de fonction</b> Sur les claviers Apple, <kbd>F5</kbd> commande parfois le rétroéclairage. Appuyez sur <kbd>fn</kbd>+<kbd>F5</kbd>, ou cochez <b>Réglages Système › Clavier › Utiliser les touches F1, F2, etc. comme touches de fonction standard</b>.</div>
-<h3>Fonctions réservées à Windows</h3>
-<p>Le pas-à-pas (mémoire, tableaux, appels, retour), les exercices corrigés, l'algorigramme, la visualisation des tableaux, le partage, les corrections automatiques, le renommage et la palette de commandes n'existent pour l'instant que sur Windows. Les fichiers <code>.agc</code> sont identiques sur les deux systèmes : un algorithme écrit sur Mac s'ouvre tel quel sur Windows, et inversement.</p>
+<h3>Fonctions propres à Windows</h3>
+<p>Depuis la version 5.1, le pas-à-pas, les exercices et l'algorigramme existent aussi sur Mac. La visualisation des tableaux en vidéo, le tableau de suivi, le partage, les corrections automatiques, le renommage, la palette de commandes et l'interface façon VS Code (barre d'activité, explorateur de dossier) n'existent pour l'instant que sur Windows. Les fichiers <code>.agc</code> sont identiques sur les deux systèmes : un algorithme écrit sur Mac s'ouvre tel quel sur Windows, et inversement.</p>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
