@@ -319,8 +319,13 @@ a:hover { text-decoration-color: var(--sable); }
 .membre figcaption { padding-top: var(--e2); }
 .membre figcaption strong { display: block; font: 600 var(--t-s)/1.35 var(--sans); letter-spacing: .01em; }
 .membre figcaption span { font-size: var(--t-xs); color: var(--texte-2); }
-.membre-enseignant { grid-column: span 2; }
-.membre-enseignant .photo { aspect-ratio: 8 / 5; }
+/* Enseignant : portrait vertical (comme les étudiants) avec le nom à côté, au lieu d'un cadre paysage qui coupait la tête */
+.membre-enseignant { grid-column: 1 / -1; }
+.membre-enseignant figure { display: grid; grid-template-columns: minmax(160px, 280px) minmax(0, 1fr); gap: var(--e4); align-items: end; }
+.membre-enseignant .photo { aspect-ratio: 4 / 5; }
+.membre-enseignant .photo img { object-position: 50% 15%; }
+.membre-enseignant figcaption strong { font: 600 1.6rem/1.2 var(--serif); }
+.membre-enseignant figcaption span { font-size: var(--t-s); }
 .aide-photos { margin-top: var(--e6); font-size: var(--t-xs); color: var(--texte-2); }
 
 /* ── Questions fréquentes ────────────────────────────────── */
@@ -404,7 +409,9 @@ a:hover { text-decoration-color: var(--sable); }
   .exemples { grid-template-columns: minmax(0, 1fr); }
   .formulaire .deux { grid-template-columns: 1fr; }
   .membres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); }
-  .membre-enseignant { grid-column: span 2; }
+  .membre-enseignant { grid-column: 1 / -1; }
+  .membre-enseignant figure { grid-template-columns: minmax(0, 1fr); }
+  .membre-enseignant .photo { max-width: 320px; }
   .photo-groupe { aspect-ratio: 4 / 3; }
   .pied-int { grid-template-columns: 1fr; }
   .os-carte, .formulaire { padding: var(--e3); }
