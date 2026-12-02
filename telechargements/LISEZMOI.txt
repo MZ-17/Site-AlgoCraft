@@ -1,4 +1,4 @@
-Déposez ici l'archive de l'application : AlgoCraft-2.19-win-x64.zip
+Déposez ici l'archive de l'application : AlgoCraft-5.0-win-x64.zip
 
 Pour la fabriquer, lancez depuis la racine de la solution (PowerShell) :
     .\publier-application.ps1

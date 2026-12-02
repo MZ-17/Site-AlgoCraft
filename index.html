@@ -2,15 +2,145 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlgoCraft — l'éditeur d'algorithmes en pseudo-code français</title>
-<meta name="description" content="AlgoCraft : écrivez vos algorithmes en pseudo-code français, exécutez-les, suivez-les pas à pas, visualisez l'algorigramme et traduisez-les en Python, C, C++, C#, Java ou JavaScript.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AlgoCraft 5.0 — éditeur d'algorithmes en pseudo-code français, pas à pas et traduction</title>
+<meta name="description" content="AlgoCraft : écrivez vos algorithmes en pseudo-code français, suivez-les pas à pas (mémoire, passage par valeur, récursivité), entraînez-vous avec des exercices corrigés et traduisez-les en Python, C, C++, C#, Java ou JavaScript. Gratuit.">
+<meta name="keywords" content="algorithmique, pseudo-code, pseudo code français, algorigramme, organigramme, apprendre l'algorithmique, passage par valeur, passage par référence, récursivité, exercices d'algorithmique, AlgoBox">
+<meta name="author" content="Équipe AlgoCraft (CDWFS et TIPDA)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://algocraft-wheat.vercel.app/">
+<link rel="alternate" hreflang="fr" href="https://algocraft-wheat.vercel.app/">
+<link rel="alternate" hreflang="x-default" href="https://algocraft-wheat.vercel.app/">
 <meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="light">
+<!-- Partage sur les réseaux (Open Graph, X/Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AlgoCraft">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="AlgoCraft 5.0 — apprenez l'algorithmique en pseudo-code français">
+<meta property="og:description" content="Exécution pas à pas avec la mémoire, algorigramme, exercices corrigés et traduction en six langages.">
+<meta property="og:url" content="https://algocraft-wheat.vercel.app/">
+<meta property="og:image" content="https://algocraft-wheat.vercel.app/img/og-algocraft.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AlgoCraft 5.0 : apprenez l'algorithmique en pseudo-code français">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AlgoCraft 5.0 — l'algorithmique en pseudo-code français">
+<meta name="twitter:description" content="Pas à pas avec la mémoire, algorigramme, exercices corrigés, traduction en Python, C, Java…">
+<meta name="twitter:image" content="https://algocraft-wheat.vercel.app/img/og-algocraft.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=5">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AlgoCraft",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Éditeur de pseudo-code",
+  "operatingSystem": "Windows 10, Windows 11, macOS",
+  "softwareVersion": "5.0",
+  "inLanguage": [
+   "fr",
+   "en"
+  ],
+  "url": "https://algocraft-wheat.vercel.app/",
+  "downloadUrl": "https://github.com/Zut17/AlgoCraft/releases/latest/download/Setup_AlgoCraft.exe",
+  "image": "https://algocraft-wheat.vercel.app/img/og-algocraft.png",
+  "description": "Éditeur pédagogique d'algorithmes en pseudo-code français : exécution pas à pas avec la mémoire, algorigramme, exercices corrigés et traduction en Python, C, C++, C#, Java et JavaScript.",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "EUR"
+  },
+  "featureList": [
+   "Exécution pas à pas avec retour en arrière",
+   "Visualisation de la mémoire et du passage par valeur ou par référence",
+   "Algorigramme",
+   "Traduction en six langages",
+   "Listes, piles, files et fichiers texte",
+   "Exercices corrigés automatiquement avec compte rendu PDF"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Faut-il une connexion Internet ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Non : l'édition, l'exécution, la traduction et l'algorigramme fonctionnent entièrement hors ligne. Internet ne sert qu'au partage et aux liens vers ce site."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Quelle syntaxe de pseudo-code est acceptée ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "La syntaxe française classique (Algorithme, Variables, Debut, Fin, Si… Alors, Pour… allant de… à, TantQue, Répéter… Jusqu'à, Fonction, Procedure, Structure), plus les listes, piles et files. Majuscules et accents sont ignorés, et les mots-clés anglais sont aussi acceptés."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Comment voir la différence entre passage par valeur et par référence ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Lancez le pas-à-pas (F10) et ouvrez l'onglet Mémoire : chaque appel de routine ajoute un cadre ; un paramètre par valeur est marqué « copie », un paramètre E/S affiche une flèche vers la variable de l'appelant."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Le code traduit est-il vraiment exécutable ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Oui : AlgoCraft génère un programme complet (déclarations, lectures au clavier, fonctions) que l'on peut compiler ou lancer directement. Chaque traduction est vérifiée par des tests automatiques qui la compilent et l'exécutent."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Fonctionne-t-il sur macOS ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Oui, en version bêta : AlgoCraft pour macOS reprend l'éditeur, l'exécution, la vérification et la traduction. La version Windows reste la plus complète (pas-à-pas avec mémoire, exercices, algorigramme)."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Comment créer des exercices pour ma classe ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Un exercice est un fichier texte .agcexo : un titre, un énoncé, des indices, des tests visibles et des tests cachés. AlgoCraft corrige le code de l'élève, donne une note sur 20 et produit un compte rendu PDF."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Mes fichiers sont-ils envoyés sur Internet ?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Non. Tout fonctionne hors ligne ; le partage n'a lieu que lorsque vous cliquez sur un bouton de partage."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AlgoCraft",
+  "url": "https://algocraft-wheat.vercel.app/",
+  "logo": "https://algocraft-wheat.vercel.app/img/icone-512.png",
+  "sameAs": [
+   "https://github.com/Zut17/AlgoCraft"
+  ]
+ }
+]
+</script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -21,6 +151,7 @@
     <button class="bouton-menu" id="boutonMenu" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Navigation principale">
       <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#nouveautes">Nouveautés</a>
       <a href="#exemples">Exemples</a>
       <a href="manuel.html">Manuel</a>
       <a href="#equipe">Équipe</a>
@@ -36,16 +167,16 @@
 <section id="accueil" class="accueil">
   <div class="cadre grille">
     <div class="accueil-texte">
-      <p class="surtitre">Version 4.11 · Windows 10 et 11</p>
+      <p class="surtitre">Version 5.0 · Windows 10 et 11 · macOS (bêta)</p>
       <h1>Apprenez l'algorithmique en l'écrivant comme en cours.</h1>
-      <p class="chapo">AlgoCraft exécute votre pseudo-code français, le dessine en algorigramme, montre vos tableaux évoluer case par case et le traduit en Python, C, C++, C#, Java ou JavaScript.</p>
+      <p class="chapo">AlgoCraft exécute votre pseudo-code français pas à pas, montre la mémoire de chaque appel, le dessine en algorigramme et le traduit en Python, C, C++, C#, Java ou JavaScript.</p>
       <p class="actions">
         <a class="bouton" href="#telecharger">Télécharger pour Windows</a>
         <a class="lien-fleche" href="#exemples">Voir des exemples</a>
       </p>
     </div>
     <figure class="feuille" aria-label="Extrait : l'algorithme Moyenne et sa sortie">
-      <figcaption>Moyenne.agc</figcaption>
+      <figcaption><img class="icone-fichier" src="img/fichier-agc.svg" alt="" width="16" height="16"> Moyenne.agc</figcaption>
       <pre class="listing" id="codeAccueil"></pre>
       <div class="sortie-accueil">
         <p class="etiquette">Console</p>
@@ -63,22 +194,54 @@
       <h2>Tout ce qu'il faut pour écrire, comprendre et partager un algorithme.</h2>
     </header>
     <dl class="fonctions">
-      <div><dt>Éditeur moderne</dt><dd>Coloration syntaxique, indentation automatique, pliage des blocs, recherche et remplacement, onglets pour plusieurs fichiers.</dd></div>
+      <div><dt>Éditeur façon VS Code</dt><dd>Coloration syntaxique, pliage des blocs, recherche flottante (Ctrl+F) avec expressions régulières, minimap, renommage (F2), définition (F12) et références (Maj+F12), mise en forme à l'enregistrement.</dd></div>
       <div><dt>Autocomplétion selon le contexte</dt><dd>La fermeture du bloc ouvert, vos variables, vos fonctions avec leur signature, les champs de vos structures, et des modèles de code dont on remplit les champs avec Tab.</dd></div>
       <div><dt>Exécution immédiate</dt><dd>Lancez avec F5 : saisies dans la console, contrôle des types, arrêt à tout moment, valeur finale de chaque variable.</dd></div>
       <div><dt>Erreurs expliquées</dt><dd>Les erreurs sont soulignées pendant la frappe, à la ligne et à la colonne exactes, et expliquées en français avec un conseil de correction.</dd></div>
       <div><dt>Traduction en six langages</dt><dd>Python, C, C++, C#, Java et JavaScript, mis à jour en direct, prêts à compiler. Mots-clés anglais en un clic.</dd></div>
       <div><dt>Algorigramme</dt><dd>Un organigramme construit à partir de l'algorithme : branches des conditions, retours de boucles, un diagramme par fonction. Export PNG et SVG.</dd></div>
-      <div><dt>Visualisation des tableaux</dt><dd>Rejouez l'exécution : les cases modifiées s'allument, en avant comme en arrière.</dd></div>
+      <div><dt>Pas à pas pédagogique</dt><dd>Avancez ligne par ligne… ou revenez en arrière. Les onglets Mémoire, Tableaux et Appels montrent les cadres de la pile, les cases lues et écrites, et l'arbre des appels récursifs.</dd></div>
       <div><dt>Partage et export</dt><dd>Envoyez le code ou sa traduction par WhatsApp, Telegram, Gmail ou e-mail, ou exportez-le en PDF, HTML ou LaTeX.</dd></div>
     </dl>
   </div>
 </section>
 
+<!-- Nouveautés 5.0 : cartes en grille fluide -->
+<section id="nouveautes" class="section section-teinte" aria-labelledby="titre-nouveautes">
+  <div class="cadre">
+    <header class="section-titre section-titre-ligne">
+      <div>
+        <p class="surtitre">Nouveautés de la version 5</p>
+        <h2 id="titre-nouveautes">Voir ce qui se passe dans la mémoire, enfin.</h2>
+      </div>
+      <p class="note">Pensée avec les enseignants : chaque nouveauté sert à comprendre un point du cours d'algorithmique.</p>
+    </header>
+    <ul class="cartes">
+      <li><h3>Passage par valeur ou par référence</h3><p>L'onglet <strong>Mémoire</strong> du pas-à-pas affiche un cadre par appel. Un paramètre par valeur porte l'étiquette « copie » ; un paramètre <code>E/S</code> pointe vers la variable de l'appelant.</p></li>
+      <li><h3>Retour en arrière</h3><p><kbd>Maj</kbd>+<kbd>F10</kbd> revient à l'étape précédente : AlgoCraft rejoue l'algorithme avec les mêmes saisies et le même hasard.</p></li>
+      <li><h3>Récursivité visible</h3><p>L'arbre des appels montre chaque appel avec ses arguments et son résultat : <code>Fact(3) → 6</code>, puis <code>Fact(2) → 2</code>…</p></li>
+      <li><h3>Tableaux animés</h3><p>Pendant un tri, la case lue s'allume en bleu, la case écrite en orange : on voit les bulles remonter.</p></li>
+      <li><h3>Listes, piles et files</h3><p><code>liste de entier</code>, <code>pile de chaine</code>, <code>file de Client</code> : des structures qui grandissent, avec <code>Empiler</code>, <code>Defiler</code>, <code>Inserer</code>…</p></li>
+      <li><h3>Fichiers texte et Importer</h3><p>Lisez et écrivez des fichiers <code>.txt</code> ou <code>.csv</code>, et réutilisez vos fonctions avec <code>Importer "outils.agc"</code>.</p></li>
+      <li><h3>Exercices corrigés</h3><p>Tests visibles et cachés, indices progressifs, note sur 20 et compte rendu PDF à rendre au professeur.</p></li>
+      <li class="carte-fichiers">
+        <h3>Vos fichiers ont leur icône</h3>
+        <p>Comme les extensions d'icônes de VS Code pour <code>.html</code> ou <code>.css</code> : les algorithmes et les exercices se reconnaissent d'un coup d'œil, dans l'Explorateur Windows et dans VS Code.</p>
+        <ul class="explorateur" aria-label="Exemples de fichiers AlgoCraft">
+          <li><img src="img/fichier-agc.svg" alt="" width="20" height="20"> V5_Piles_Files_Listes.agc</li>
+          <li><img src="img/fichier-agc.svg" alt="" width="20" height="20"> V5_Recursivite_Hanoi.agc</li>
+          <li><img src="img/fichier-agc.svg" alt="" width="20" height="20"> V5_BibliothequeOutils.agc</li>
+          <li><img src="img/fichier-agcexo.svg" alt="" width="20" height="20"> 03_Parentheses_Pile.agcexo</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <!-- Trois étapes : section étroite -->
-<section class="section section-etroite">
+<section class="section section-etroite" aria-labelledby="titre-etapes">
   <div class="cadre colonne-texte">
-    <p class="surtitre">De l'énoncé au programme</p>
+    <h2 class="surtitre" id="titre-etapes">De l'énoncé au programme</h2>
     <ol class="etapes">
       <li><strong>Écrivez</strong> en pseudo-code français, comme au tableau. L'éditeur complète les blocs et signale les erreurs au fil de la frappe.</li>
       <li><strong>Comprenez</strong> : exécutez, avancez pas à pas, regardez l'algorigramme et l'évolution de vos tableaux.</li>
@@ -103,22 +266,22 @@
 
       <div class="ex-code">
         <div class="ex-barre">
-          <span class="ex-fichier" id="exNom">Algorithme.agc</span>
+          <span class="ex-fichier"><img class="icone-fichier" src="img/fichier-agc.svg" alt="" width="16" height="16"> <span id="exNom">Algorithme.agc</span></span>
           <div class="bascule" role="group" aria-label="Langue des mots-clés">
             <button type="button" aria-pressed="true" data-langue="fr">FR</button><button type="button" aria-pressed="false" data-langue="en">EN</button>
           </div>
         </div>
-        <pre class="listing" id="exCode"></pre>
+        <pre class="listing" id="exCode" role="tabpanel" tabindex="0" aria-label="Code de l'exemple"></pre>
       </div>
 
       <div class="ex-resultat">
         <div class="ex-onglets" role="tablist" aria-label="Résultat">
-          <button type="button" role="tab" aria-selected="true" data-vue="sortie">Console</button>
-          <button type="button" role="tab" aria-selected="false" data-vue="python">Python</button>
-          <button type="button" role="tab" aria-selected="false" data-vue="java">Java</button>
-          <button type="button" role="tab" aria-selected="false" data-vue="algo">Algorigramme</button>
+          <button type="button" role="tab" aria-selected="true" aria-controls="exVue" id="ongletSortie" data-vue="sortie">Console</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="exVue" id="ongletPython" data-vue="python">Python</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="exVue" id="ongletJava" data-vue="java">Java</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="exVue" id="ongletAlgo" data-vue="algo">Algorigramme</button>
         </div>
-        <div class="ex-vue" id="exVue" role="tabpanel"></div>
+        <div class="ex-vue" id="exVue" role="tabpanel" tabindex="0" aria-labelledby="ongletSortie"></div>
         <div class="ex-pied">
           <span id="exEntrees"></span>
           <button type="button" class="lien-bouton" id="exCopier">Copier le code</button>
@@ -145,6 +308,12 @@
         <li>Appuyez sur <kbd>F1</kbd> pour ouvrir le manuel.</li>
       </ol>
       <p class="note">Windows peut afficher « Windows a protégé votre ordinateur » pour une application non signée : cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+
+      <h3>Autres plateformes et outils</h3>
+      <ul class="simple">
+        <li><strong>macOS (bêta)</strong> : éditeur, exécution, vérification et traduction, sur Mac Intel et Apple Silicon. À compiler depuis le dossier <code>AlgoCraft.Mac</code> du <a href="https://github.com/Zut17/AlgoCraft">dépôt GitHub</a>.</li>
+        <li><strong>Extension VS Code</strong> : coloration, extraits et icônes des fichiers <code>.agc</code> et <code>.agcexo</code>. <a href="telechargements/algocraft-5.0.0.vsix" download>Télécharger algocraft-5.0.0.vsix</a>, puis <code>code --install-extension algocraft-5.0.0.vsix</code>.</li>
+      </ul>
 
       <h3>Configuration</h3>
       <ul class="simple">
@@ -200,9 +369,11 @@
     <p class="surtitre">Questions fréquentes</p>
     <h2>Bon à savoir</h2>
     <details><summary>Faut-il une connexion Internet ?</summary><p>Non : l'édition, l'exécution, la traduction et l'algorigramme fonctionnent entièrement hors ligne. Internet ne sert qu'au partage et aux liens vers ce site.</p></details>
-    <details><summary>Quelle syntaxe de pseudo-code est acceptée ?</summary><p>La syntaxe française classique (Algorithme, Variables, Debut, Fin, Si… Alors, Pour… allant de… à, TantQue, Répéter… Jusqu'à, Fonction, Procedure, Structure). Majuscules et accents sont ignorés, et les mots-clés anglais sont aussi acceptés. Tout est détaillé dans le <a href="manuel.html#langage">manuel</a>.</p></details>
-    <details><summary>Le code traduit est-il vraiment exécutable ?</summary><p>Oui : AlgoCraft génère un programme complet (déclarations, lectures au clavier, fonctions) que l'on peut compiler ou lancer directement.</p></details>
-    <details><summary>Fonctionne-t-il sur macOS ou Linux ?</summary><p>Pas pour l'instant : AlgoCraft est une application Windows (.NET 8, Windows Forms).</p></details>
+    <details><summary>Quelle syntaxe de pseudo-code est acceptée ?</summary><p>La syntaxe française classique (Algorithme, Variables, Debut, Fin, Si… Alors, Pour… allant de… à, TantQue, Répéter… Jusqu'à, Fonction, Procedure, Structure), plus les listes, piles et files. Majuscules et accents sont ignorés, et les mots-clés anglais sont aussi acceptés.</p></details>
+    <details><summary>Comment voir la différence entre passage par valeur et par référence ?</summary><p>Lancez le pas-à-pas (F10) et ouvrez l'onglet Mémoire : chaque appel de routine ajoute un cadre ; un paramètre par valeur est marqué « copie », un paramètre E/S affiche une flèche vers la variable de l'appelant.</p></details>
+    <details><summary>Le code traduit est-il vraiment exécutable ?</summary><p>Oui : AlgoCraft génère un programme complet (déclarations, lectures au clavier, fonctions) que l'on peut compiler ou lancer directement. Chaque traduction est vérifiée par des tests automatiques qui la compilent et l'exécutent.</p></details>
+    <details><summary>Fonctionne-t-il sur macOS ?</summary><p>Oui, en version bêta : AlgoCraft pour macOS reprend l'éditeur, l'exécution, la vérification et la traduction. La version Windows reste la plus complète (pas-à-pas avec mémoire, exercices, algorigramme).</p></details>
+    <details><summary>Comment créer des exercices pour ma classe ?</summary><p>Un exercice est un fichier texte .agcexo : un titre, un énoncé, des indices, des tests visibles et des tests cachés. AlgoCraft corrige le code de l'élève, donne une note sur 20 et produit un compte rendu PDF.</p></details>
     <details><summary>Mes fichiers sont-ils envoyés sur Internet ?</summary><p>Non. Tout fonctionne hors ligne ; le partage n'a lieu que lorsque vous cliquez sur un bouton de partage.</p></details>
   </div>
 </section>
@@ -239,6 +410,7 @@
     <p><span class="marque">AlgoCraft</span><br>Éditeur pédagogique de pseudo-code algorithmique.</p>
     <nav aria-label="Liens du pied de page">
       <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#nouveautes">Nouveautés</a>
       <a href="#exemples">Exemples</a>
       <a href="#telecharger">Télécharger</a>
       <a href="manuel.html">Manuel</a>
@@ -249,8 +421,8 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=4"></script>
-<script src="js/exemples.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
+<script src="js/config.js?v=5" defer></script>
+<script src="js/exemples.js?v=5" defer></script>
+<script src="js/main.js?v=5" defer></script>
 </body>
 </html>

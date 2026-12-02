@@ -320,3 +320,120 @@ details p { color: var(--texte-2); padding-bottom: var(--e2); margin: 0; max-wid
   .equipe { grid-template-columns: 1fr; }
   .formulaire .deux { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* ── Petits téléphones (version 4.12) ─────────────────────────────────
+   La grille à 12 colonnes garde 11 espacements : sous ~560 px ils dépassaient la largeur de l'écran
+   (la page défilait de côté). Une seule colonne, et les blocs larges défilent à l'intérieur d'eux-mêmes. */
+@media (max-width: 560px) {
+  :root { --t-3xl: 2.125rem; --t-2xl: 1.625rem; }
+  .grille, .section-titre-ligne, .pied-int { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .grille > *, .section-titre-ligne > *, .pied-int > * { grid-column: 1 / -1; min-width: 0; }
+  .accueil h1 { max-width: none; overflow-wrap: break-word; }
+  .chapo { max-width: none; }
+  .actions .bouton { width: 100%; text-align: center; }
+  .listing, pre { overflow-x: auto; max-width: 100%; }
+  .feuille .listing, .ex-code .listing { font-size: 12px; }
+  table { display: block; overflow-x: auto; }
+  .bouton { white-space: normal; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Version 5 — mise à jour du site
+   • Typographie fluide : les tailles suivent la largeur de l'écran (clamp) au lieu de sauter
+     à chaque point de rupture, du petit téléphone (320 px) à l'écran 4K.
+   • Section « Nouveautés » en cartes (grille auto-adaptative, sans point de rupture).
+   • Icônes des fichiers .agc / .agcexo (les mêmes que dans Windows et VS Code).
+   • Confort tactile : zones cliquables d'au moins 44 px sur écran tactile.
+   • Encoches (iPhone) : marges sûres ; impression propre.
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --t-l: clamp(1.0625rem, 0.95rem + 0.55vw, 1.3125rem);
+  --t-xl: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  --t-2xl: clamp(1.625rem, 1.2rem + 1.9vw, 2.5rem);
+  --t-3xl: clamp(2.125rem, 1.2rem + 4.2vw, 4.25rem);
+}
+/* Les tailles fixes des anciens points de rupture sont remplacées par les valeurs fluides */
+@media (max-width: 980px) { :root { --t-3xl: clamp(2.125rem, 1.2rem + 4.2vw, 3rem); --t-2xl: clamp(1.625rem, 1.2rem + 1.9vw, 2rem); } }
+@media (max-width: 760px) { :root { --t-3xl: clamp(2rem, 1.3rem + 3.6vw, 2.5rem); --t-l: clamp(1.0625rem, 1rem + 0.3vw, 1.125rem); } }
+@media (max-width: 560px) { :root { --t-3xl: clamp(1.875rem, 1.2rem + 3.4vw, 2.125rem); --t-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 1.625rem); } }
+
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); overflow-wrap: break-word; }
+.entete { padding-top: env(safe-area-inset-top); -webkit-backdrop-filter: saturate(1.4) blur(6px); backdrop-filter: saturate(1.4) blur(6px); }
+
+/* Icônes de fichiers */
+.icone-fichier { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
+.ex-fichier { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ── Nouveautés : cartes ──────────────────────────────────────────── */
+.cartes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--e3); }
+.cartes > li {
+  background: var(--blanc); border: 1px solid var(--filet); border-top: 3px solid var(--or);
+  padding: var(--e3); display: flex; flex-direction: column; gap: var(--e1);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.cartes > li:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(20, 33, 61, .08); }
+.cartes h3 { font-size: 1.1875rem; line-height: 1.3; }
+.cartes p { margin: 0; color: var(--texte-2); font-size: var(--t-s); }
+.cartes .carte-fichiers { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--e4); align-items: start; }
+.cartes .carte-fichiers h3, .cartes .carte-fichiers > p { grid-column: 1; }
+.explorateur { grid-column: 2; grid-row: 1 / span 2; list-style: none; margin: 0; padding: var(--e1) 0; background: #1e1e1e; border-radius: 4px; font: 13px/1.2 var(--mono); color: #d4d4d4; }
+.explorateur li { display: flex; align-items: center; gap: var(--e1); padding: 6px var(--e2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.explorateur li:first-child { background: #37373d; }
+.explorateur img { flex: none; }
+@media (max-width: 760px) {
+  .cartes .carte-fichiers { grid-template-columns: minmax(0, 1fr); }
+  .explorateur { grid-column: 1; grid-row: auto; margin-top: var(--e2); }
+}
+
+/* ── Écran tactile : cibles confortables ─────────────────────────── */
+@media (pointer: coarse) {
+  #menu a, .ex-liste button, .ex-onglets button, .bascule button, .lien-bouton, summary { min-height: 44px; }
+  .ex-onglets button, .ex-liste button { display: inline-flex; align-items: center; }
+  .bascule button { min-width: 44px; }
+  .cartes > li:hover { transform: none; box-shadow: none; }
+}
+
+/* ── Très petits écrans (≤ 380 px : iPhone SE, anciens Android) ─── */
+@media (max-width: 380px) {
+  .cadre { width: calc(100% - 2 * var(--e2)); }
+  .entete-int { height: 56px; }
+  #menu { top: 56px; }
+  .marque { font-size: 1.2rem; }
+  .accueil { padding: var(--e6) 0 var(--e8); }
+  .section, .section-large { padding: var(--e6) 0; }
+  .feuille .listing, .ex-code .listing, .ex-vue pre { font-size: 11.5px; }
+  .listing .l { padding-left: var(--e5); }
+  .listing .l::before { width: 28px; }
+  .ex-pied { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Téléphone tenu à l'horizontale : pas d'en-tête collant qui mange l'écran ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .entete { position: static; }
+  html { scroll-padding-top: 0; }
+  .accueil { padding: var(--e5) 0; }
+}
+
+/* ── Grands écrans ──────────────────────────────────────────────── */
+@media (min-width: 1600px) {
+  :root { --largeur: 1360px; }
+  body { font-size: 1.125rem; }
+  .ex-code .listing, .ex-vue { max-height: 680px; }
+}
+
+/* ── Mouvement réduit ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ── Impression : le contenu, sans la navigation ni le formulaire ── */
+@media print {
+  .entete, .bouton-menu, #contact, .actions, .ex-liste, .ex-onglets, .ex-pied, .evitement { display: none !important; }
+  body { background: #fff; color: #000; }
+  .section { border: 0; padding: 24px 0; break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
+  .cartes > li { break-inside: avoid; }
+}
+h2.surtitre { font: 500 var(--t-xs)/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--texte-2); }
+.cartes code { white-space: nowrap; }

@@ -10,8 +10,23 @@ Site statique de présentation (HTML, CSS, JavaScript sans dépendance), prêt p
 | `js/config.js` | **Réglages à compléter** : adresse du formulaire de contact, e-mail, lien de téléchargement |
 | `js/exemples.js` | Exemples générés par l'application (code, sortie, Python, Java, algorigramme SVG) |
 | `js/main.js` | Comportements : menu sur petit écran, exemples, formulaire |
-| `telechargements/` | Emplacement de `AlgoCraft-2.19-win-x64.zip` (créé par `publier-application.ps1`) |
-| `vercel.json` | Réglages Vercel (URL propres, téléchargement forcé des archives) |
+| `telechargements/` | Emplacement de `AlgoCraft-5.0-win-x64.zip` (créé par `publier-application.ps1`) |
+| `vercel.json` | Réglages Vercel (URL propres, téléchargement forcé des archives, en-têtes de sécurité, cache des images) |
+| `robots.txt`, `sitemap.xml` | Référencement : pages à indexer (adresse `https://algocraft-wheat.vercel.app/`) |
+| `site.webmanifest`, `img/icone-*.png`, `img/apple-touch-icon.png` | Icônes d'application (écran d'accueil mobile, onglets) |
+| `img/og-algocraft.png` | Image d'aperçu lors d'un partage (WhatsApp, LinkedIn, X…) |
+| `img/fichier-agc.svg`, `img/fichier-agcexo.svg` | Icônes des fichiers AlgoCraft (les mêmes que dans Windows et VS Code) |
+| `telechargements/algocraft-5.0.0.vsix` | Extension VS Code (coloration, extraits, icônes de fichiers) |
+
+## Qualité (version 5)
+
+- **W3C** : `index.html`, `manuel.html` et `css/style.css` passent le validateur Nu (aucune erreur) :
+  `npx vnu-jar` ou https://validator.w3.org/nu/.
+- **Référencement** : titre et description par page, URL canonique, Open Graph / X, données structurées
+  JSON-LD (`SoftwareApplication`, `FAQPage`, `Organization`), sitemap et robots.txt.
+- **Responsive** : typographie fluide (`clamp`), grilles auto-adaptatives, cibles tactiles de 44 px,
+  très petits écrans (≤ 380 px), téléphone à l'horizontale, grands écrans (≥ 1600 px), impression.
+- **Accessibilité** : onglets ARIA utilisables au clavier (flèches, Début, Fin), lien d'évitement, mouvement réduit.
 
 ## Mise en ligne
 

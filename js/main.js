@@ -70,6 +70,8 @@
     b.type = "button";
     b.textContent = ex.titre;
     b.setAttribute("role", "tab");
+    b.id = "exemple-" + i;
+    b.setAttribute("aria-controls", "exCode");
     b.addEventListener("click", () => { courant = i; afficherExemple(); });
     liste.appendChild(b);
   });
@@ -83,8 +85,18 @@
     const nom = (code.match(/^\s*(Algorithme|Algorithm)\s+(\S+)/m) || [])[2] || ex.titre;
     $("#exNom").textContent = nom + ".agc";
     $("#exEntrees").textContent = ex.entrees ? "Saisies utilisées : " + ex.entrees : "Aucune saisie";
-    $$(".ex-onglets button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.vue === vue)));
+    // L'algorigramme n'existe que pour les exemples exportés depuis l'application
+    const ongletAlgo = $('.ex-onglets button[data-vue="algo"]');
+    ongletAlgo.hidden = !ex.svg;
+    if (vue === "algo" && !ex.svg) vue = "sortie";
+    $$(".ex-onglets button").forEach(b => {
+      const actif = b.dataset.vue === vue;
+      b.setAttribute("aria-selected", String(actif));
+      b.tabIndex = actif ? 0 : -1;
+    });
+    $$("#exListe button").forEach((b, i) => { b.tabIndex = i === courant ? 0 : -1; });
     const zone = $("#exVue");
+    zone.setAttribute("aria-labelledby", $(`.ex-onglets button[data-vue="${vue}"]`).id);
     if (vue === "sortie") {
       zone.innerHTML = `<pre class="console-sortie">${echapper(ex.sortie.trimEnd())}</pre>`;
     } else if (vue === "algo") {
@@ -94,6 +106,26 @@
     }
   }
   $$(".ex-onglets button").forEach(b => b.addEventListener("click", () => { vue = b.dataset.vue; afficherExemple(); }));
+
+  // Onglets au clavier (flèches, Début, Fin), comme le recommande le W3C (motif « tabs » de l'ARIA APG)
+  function clavierOnglets(conteneur) {
+    conteneur.addEventListener("keydown", e => {
+      const onglets = $$('[role="tab"]', conteneur).filter(b => !b.hidden);
+      const i = onglets.indexOf(document.activeElement);
+      if (i < 0) return;
+      let j = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % onglets.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + onglets.length) % onglets.length;
+      else if (e.key === "Home") j = 0;
+      else if (e.key === "End") j = onglets.length - 1;
+      if (j === null) return;
+      e.preventDefault();
+      onglets[j].click();
+      onglets[j].focus();
+    });
+  }
+  clavierOnglets($("#exListe"));
+  clavierOnglets($(".ex-onglets"));
   $$(".bascule button").forEach(b => b.addEventListener("click", () => {
     langue = b.dataset.langue;
     $$(".bascule button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
